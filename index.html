@@ -35,7 +35,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', Helvetica, Arial, sans-serif;
         }
 
         body {
@@ -227,7 +227,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             gap: 10px;
             flex-wrap: wrap;
             border: 1px solid var(--border-color);
@@ -262,15 +262,16 @@
         .btn-smart-voice {
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: white;
-            padding: 7px 12px;
+            padding: 8px 14px;
             border: none;
-            border-radius: 5px;
-            font-size: 13px;
+            border-radius: 6px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
         }
 
         .btn-smart-voice.listening {
@@ -280,7 +281,7 @@
 
         @keyframes pulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+            50% { transform: scale(1.03); }
             100% { transform: scale(1); }
         }
 
@@ -316,14 +317,23 @@
             max-width: 840px;
             background: #fef3c7;
             color: #92400e;
-            padding: 10px 15px;
-            border-radius: 6px;
+            padding: 11px 16px;
+            border-radius: 8px;
             margin-bottom: 12px;
             font-size: 13.5px;
             font-weight: 600;
             text-align: center;
             display: none;
-            border: 1px solid #f59e0b;
+            border: 1.5px solid #f59e0b;
+            line-height: 1.5;
+        }
+
+        #voiceInterimText {
+            display: block;
+            font-size: 12.5px;
+            color: #b45309;
+            font-style: italic;
+            margin-top: 3px;
         }
 
         /* ================= HISOB BILL CARD ================= */
@@ -401,18 +411,18 @@
         .account-strip {
             background: #f8fafc;
             border-bottom: 1px solid var(--border-color);
-            padding: 14px 30px;
+            padding: 12px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
 
         .account-pill {
             background: white;
             border: 1px solid var(--border-color);
-            padding: 7px 14px;
+            padding: 6px 14px;
             border-radius: 6px;
             font-size: 13.5px;
             font-weight: 700;
@@ -771,6 +781,15 @@
             color: var(--text-muted);
         }
 
+        .pdf-mirror-span {
+            display: inline-block;
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 2px 0;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
         @media (max-width: 720px) {
             .kpi-summary-grid {
                 grid-template-columns: 1fr;
@@ -795,20 +814,6 @@
         .export-mode .add-row-container,
         .export-mode .upload-label {
             display: none !important;
-        }
-
-        .export-mode input {
-            border: none !important;
-            background: transparent !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-        }
-
-        .export-mode .paid-inline-input {
-            width: auto !important;
-            border: none !important;
-            background: transparent !important;
-            padding: 0 !important;
         }
 
         .export-mode .date-picker-wrapper {
@@ -873,11 +878,11 @@
                 <div class="voice-controls">
                     <label for="voiceLang">भाषा:</label>
                     <select id="voiceLang" onchange="persistDraftState()">
-                        <option value="mr-IN">Marathi + English</option>
+                        <option value="mr-IN">Marathi + English (सर्वोत्तम)</option>
                         <option value="en-IN">English + Marathi</option>
                     </select>
                     <button type="button" class="btn-smart-voice" id="smartVoiceBtn" onclick="toggleSmartVoice(this)">
-                        🎙️ Smart Voice Entry
+                        🎙️ Smart Voice Assistant
                     </button>
                 </div>
             </div>
@@ -891,7 +896,10 @@
             </div>
         </div>
 
-        <div id="voiceStatus">🎙️ Mic ON — काहीही सेवा + नंबर बोला (उदा. "पीक विमा 120" किंवा "500 दिले"). बंद करण्यासाठी पुन्हा क्लिक करा.</div>
+        <div id="voiceStatus">
+            <span id="voiceMainMsg">🎙️ AI Smart Voice ON — ग्राहकाचे नाव, काम किंवा हजारपर्यंत कोणतीही रक्कम बोला.</span>
+            <span id="voiceInterimText"></span>
+        </div>
 
         <div class="invoice-container" id="invoiceCaptureArea">
             <header class="header-banner">
@@ -912,8 +920,8 @@
 
             <div class="account-strip">
                 <div class="account-pill">खाते प्रकार: कस्टमर (Customer)</div>
-                <div style="font-size: 13px; color: var(--text-muted);">
-                    💡 टिप: व्हॉइसमध्ये <em>"500 दिले"</em> किंवा <em>"जमा 500"</em> बोलल्यास जमा रकमेत आपोआप नोंद होईल.
+                <div style="font-size: 12.5px; color: var(--text-muted);">
+                    🎙️ बोला: <em>"रमेश पाटील"</em> • <em>"पीक विमा बाराशे"</em> • <em>"पॅन कार्ड दीड हजार"</em> • <em>"500 दिले"</em>
                 </div>
             </div>
 
@@ -1028,6 +1036,7 @@
         const firebaseConfig = {
             apiKey: "AIzaSyCeeSPkvK9QAzoMQZkKXG4S6hgn1EsxXJU",
             authDomain: "csc-bill-753d6.firebaseapp.com",
+            databaseURL: "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "csc-bill-753d6",
             storageBucket: "csc-bill-753d6.firebasestorage.app",
             messagingSenderId: "950747829933",
@@ -1040,13 +1049,12 @@
             if (typeof firebase.analytics === 'function') firebase.analytics();
         } catch (e) {}
 
-        // Exact Firebase Realtime Database URL (Singapore asia-southeast1)
         const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-        const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v1';
-        const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v1';
-        const PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v1';
-        const GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v1';
+        const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v3';
+        const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v3';
+        const PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v3';
+        const GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v3';
 
         let allSavedBills = [];
         let currentEditingBillId = null;
@@ -1217,7 +1225,7 @@
                 badge.style.color = '#6ee7b7';
             } catch (err) {
                 loadBillsFromLocal();
-                badge.textContent = '📱 Bill saved locally • Enable Realtime Database Test Mode in Firebase if cross-device sync fails';
+                badge.textContent = '📱 Local Mode • इंटरनेट किंवा Firebase Rules तपासा';
                 badge.style.color = '#fde68a';
             }
             document.getElementById('savedCountBadge').textContent = allSavedBills.length;
@@ -1279,7 +1287,7 @@
                 if (!res.ok) throw new Error('Firebase write error');
                 alert('✅ बिल सेव्ह झाले आणि Firebase वर सिंक झाले!');
             } catch (err) {
-                alert('✅ Bill saved locally. Enable Realtime Database Test Mode in Firebase if cross-device sync fails.');
+                alert('✅ बिल मोबाईलवर सेव्ह झाले (इंटरनेट आल्यावर Firebase वर सिंक होईल).');
             }
         }
 
@@ -1290,6 +1298,7 @@
             if (currentEditingBillId) {
                 allSavedBills = allSavedBills.filter(b => b.id !== currentEditingBillId);
                 localStorage.setItem(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
+                document.getElementById('savedCountBadge').textContent = allSavedBills.length;
                 try {
                     await fetch(`${FIREBASE_DB_URL}/bills/${currentEditingBillId}.json`, { method: 'DELETE' });
                 } catch (e) {}
@@ -1357,6 +1366,7 @@
             if (!confirm('हे बिल कायमचे डिलीट करायचे का?')) return;
             allSavedBills = allSavedBills.filter(b => b.id !== billId);
             localStorage.setItem(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
+            document.getElementById('savedCountBadge').textContent = allSavedBills.length;
             try {
                 await fetch(`${FIREBASE_DB_URL}/bills/${billId}.json`, { method: 'DELETE' });
             } catch (e) {}
@@ -1423,9 +1433,26 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
-                localStorage.setItem(GLOBAL_QR_KEY, e.target.result);
-                loadSavedGlobalQR();
-                saveCenterProfile();
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 320;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedData = canvas.toDataURL('image/png', 0.9);
+                    localStorage.setItem(GLOBAL_QR_KEY, compressedData);
+                    loadSavedGlobalQR();
+                    saveCenterProfile();
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -1460,6 +1487,7 @@
             refreshSerialNumbers();
             calculateTotals();
             if (shouldSave) persistDraftState();
+            return tr;
         }
 
         function deleteRow(btn) {
@@ -1501,7 +1529,9 @@
             return { totalBill, paidAmount, balanceDue };
         }
 
-        // ================= UNIVERSAL MARATHI + ENGLISH VOICE ENGINE =================
+        // =========================================================================
+        // ADVANCED AI-STYLE MARATHI + ENGLISH SMART VOICE ASSISTANT ENGINE
+        // =========================================================================
         let voiceState = {
             recognition: null,
             activeBtn: null,
@@ -1511,6 +1541,13 @@
             processedKeys: new Set()
         };
 
+        function setVoiceStatus(mainText, interimText = '') {
+            const box = document.getElementById('voiceStatus');
+            box.style.display = 'block';
+            document.getElementById('voiceMainMsg').textContent = mainText;
+            document.getElementById('voiceInterimText').textContent = interimText ? `ऐकत आहे: "${interimText}"...` : '';
+        }
+
         function stopAnyVoice() {
             voiceState.manualStop = true;
             if (voiceState.recognition) {
@@ -1519,10 +1556,11 @@
             if (voiceState.activeBtn) {
                 voiceState.activeBtn.classList.remove('listening');
                 if (voiceState.mode === 'smart') {
-                    voiceState.activeBtn.innerHTML = '🎙️ Smart Voice Entry';
+                    voiceState.activeBtn.innerHTML = '🎙️ Smart Voice Assistant';
                 }
             }
             document.getElementById('voiceStatus').style.display = 'none';
+            document.getElementById('voiceInterimText').textContent = '';
             voiceState.recognition = null;
             voiceState.activeBtn = null;
             voiceState.mode = null;
@@ -1545,7 +1583,7 @@
             const recognition = new SpeechRecognition();
             recognition.lang = document.getElementById('voiceLang').value;
             recognition.continuous = true;
-            recognition.interimResults = false;
+            recognition.interimResults = true;
 
             voiceState.recognition = recognition;
             voiceState.activeBtn = btnElement;
@@ -1553,25 +1591,30 @@
             voiceState.manualStop = false;
             voiceState.processedKeys.clear();
 
-            const statusBanner = document.getElementById('voiceStatus');
-
             recognition.onstart = () => {
                 btnElement.classList.add('listening');
-                btnElement.innerHTML = '⏹️ Stop Voice';
-                statusBanner.style.display = 'block';
-                statusBanner.textContent = '🎙️ Smart Voice ON — काहीही बोला + नंबर सांगा (उदा. "पीक विमा 120", "500 दिले"). बंद करण्यासाठी पुन्हा क्लिक करा.';
+                btnElement.innerHTML = '⏹️ Stop Assistant';
+                setVoiceStatus('🎙️ AI Smart Voice ON — ग्राहकाचे नाव, काम किंवा हजारपर्यंत कोणतीही रक्कम बोला.');
             };
 
             recognition.onresult = (event) => {
+                let interim = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript.trim();
                     if (event.results[i].isFinal) {
-                        const transcript = event.results[i][0].transcript.trim();
                         const key = `${i}:${transcript.toLowerCase()}`;
                         if (transcript && !voiceState.processedKeys.has(key)) {
                             voiceState.processedKeys.add(key);
-                            handleUniversalVoiceCommand(transcript, statusBanner);
+                            processSmartAssistantSpeech(transcript);
                         }
+                    } else {
+                        interim += transcript + ' ';
                     }
+                }
+                if (interim.trim()) {
+                    document.getElementById('voiceInterimText').textContent = `ऐकत आहे: "${interim.trim()}"...`;
+                } else {
+                    document.getElementById('voiceInterimText').textContent = '';
                 }
             };
 
@@ -1615,13 +1658,11 @@
             voiceState.targetInputId = inputId;
             voiceState.manualStop = false;
 
-            const statusBanner = document.getElementById('voiceStatus');
             const targetInput = document.getElementById(inputId);
 
             recognition.onstart = () => {
                 btnElement.classList.add('listening');
-                statusBanner.style.display = 'block';
-                statusBanner.textContent = '🎙️ Mic ON — बोला. बंद करण्यासाठी लाल 🎤 बटणावर पुन्हा क्लिक करा.';
+                setVoiceStatus('🎙️ Mic ON — बोला. बंद करण्यासाठी लाल 🎤 बटणावर पुन्हा क्लिक करा.');
             };
 
             recognition.onresult = (event) => {
@@ -1629,7 +1670,7 @@
                     if (event.results[i].isFinal) {
                         let spoken = event.results[i][0].transcript.trim();
                         if (inputId === 'custPhone') {
-                            spoken = convertAllNumbersToDigits(spoken).replace(/\D+/g, '');
+                            spoken = normalizeMarathiEnglishNumbers(spoken).replace(/\D+/g, '');
                         }
                         targetInput.value = (targetInput.value.trim() && inputId !== 'custPhone')
                             ? targetInput.value.trim() + ' ' + spoken
@@ -1655,73 +1696,276 @@
             recognition.start();
         }
 
-        function convertAllNumbersToDigits(text) {
-            const devMap = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
-            let out = text.replace(/[०-९]/g, ch => devMap[ch]);
+        // Converts Devanagari digits, Marathi number words (1 to 99,999+), compound hundreds (बाराशे, पंधराशे, अठराशे...), and English numbers into exact digits
+        function normalizeMarathiEnglishNumbers(rawText) {
+            // 1. Convert Devanagari digits ०-९ to 0-9
+            const devDigits = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
+            let text = rawText.replace(/[०-९]/g, ch => devDigits[ch]);
 
-            const marathiHundreds = [
-                ['नऊशे', '900'], ['आठशे', '800'], ['सातशे', '700'], ['सहाशे', '600'],
-                ['पाचशे', '500'], ['चारशे', '400'], ['तीनशे', '300'], ['दोनशे', '200'],
-                ['एकशे', '100'], ['शंभर', '100'], ['पन्नास', '50'], ['चाळीस', '40'],
-                ['तीस', '30'], ['वीस', '20'], ['दहा', '10']
+            // 2. Merge comma-formatted numbers like 1,500 or 25,000 -> 1500, 25000 BEFORE cleaning commas
+            text = text.replace(/(\d),(\d)/g, '$1$2');
+
+            // 3. Protect domain terms containing numbers (7/12, 8A)
+            text = text
+                .replace(/\b7\s*[\/\-]?\s*12\b/g, '__SATBARA__')
+                .replace(/सात\s*बारा|सातबारा/g, '__SATBARA__')
+                .replace(/\b8\s*[aAअ]\b/g, '__AATH_A__')
+                .replace(/आठ\s*अ\b/g, '__AATH_A__');
+
+            // 4. Separate glued Marathi number words (e.g. "दोनशेवीस" -> "दोनशे वीस", "पाचहजार" -> "पाच हजार")
+            text = text
+                .replace(/(एकशे|दोनशे|तीनशे|चारशे|पाचशे|सहाशे|सातशे|आठशे|नऊशे|अकराशे|बाराशे|तेराशे|चौदाशे|पंधराशे|सोळाशे|सतराशे|अठराशे|एकोणीसशे)(?=[^\s])/g, '$1 ')
+                .replace(/([^\s])(हजार)/g, '$1 $2')
+                .replace(/(हजार)(?=[^\s])/g, '$1 ');
+
+            // 5. Common Marathi fractional / colloquial money terms up to thousands
+            const colloquialMap = [
+                [/साडे\s*नऊ\s*हजार/g, ' 9500 '],
+                [/साडे\s*आठ\s*हजार/g, ' 8500 '],
+                [/साडे\s*सात\s*हजार/g, ' 7500 '],
+                [/साडे\s*सहा\s*हजार/g, ' 6500 '],
+                [/साडे\s*पाच\s*हजार/g, ' 5500 '],
+                [/साडे\s*चार\s*हजार/g, ' 4500 '],
+                [/साडे\s*तीन\s*हजार/g, ' 3500 '],
+                [/अडीच\s*हजार/g, ' 2500 '],
+                [/सव्वा\s*दोन\s*हजार/g, ' 2250 '],
+                [/पावणे\s*दोन\s*हजार/g, ' 1750 '],
+                [/दीड\s*हजार/g, ' 1500 '],
+                [/सव्वा\s*हजार/g, ' 1250 '],
+                [/साडे\s*नऊशे/g, ' 950 '],
+                [/साडे\s*आठशे/g, ' 850 '],
+                [/साडे\s*सातशे/g, ' 750 '],
+                [/साडे\s*सहाशे/g, ' 650 '],
+                [/साडे\s*पाचशे/g, ' 550 '],
+                [/साडे\s*चारशे/g, ' 450 '],
+                [/साडे\s*तीनशे/g, ' 350 '],
+                [/अडीचशे/g, ' 250 '],
+                [/पावणे\s*दोनशे/g, ' 175 '],
+                [/दीडशे/g, ' 150 '],
+                [/सव्वाशे/g, ' 125 ']
             ];
-            marathiHundreds.forEach(([word, num]) => {
-                out = out.replace(new RegExp(word, 'g'), ` ${num} `);
-            });
+            colloquialMap.forEach(([re, val]) => { text = text.replace(re, val); });
 
-            const engWords = {
-                'zero': '0', 'one': '1', 'two': '2', 'three': '3', 'four': '4',
-                'five': '5', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9',
-                'ten': '10', 'twenty': '20', 'thirty': '30', 'forty': '40',
-                'fifty': '50', 'sixty': '60', 'seventy': '70', 'eighty': '80',
-                'ninety': '90', 'hundred': '100'
+            // 6. Complete Marathi 1-99 dictionary
+            const mrUnits = {
+                'शून्य': 0, 'एक': 1, 'दोन': 2, 'तीन': 3, 'चार': 4, 'पाच': 5, 'सहा': 6, 'सात': 7, 'आठ': 8, 'नऊ': 9,
+                'दहा': 10, 'अकरा': 11, 'बारा': 12, 'तेरा': 13, 'चौदा': 14, 'पंधरा': 15, 'सोळा': 16, 'सतरा': 17, 'अठरा': 18, 'एकोणीस': 19,
+                'वीस': 20, 'एकवीस': 21, 'बावीस': 22, 'तेवीस': 23, 'चोवीस': 24, 'पंचवीस': 25, 'सव्वीस': 26, 'सत्तावीस': 27, 'अठ्ठावीस': 28, 'एकोणतीस': 29,
+                'तीस': 30, 'एकतीस': 31, 'बत्तीस': 32, 'तेहतीस': 33, 'चौतीस': 34, 'पस्तीस': 35, 'छत्तीस': 36, 'सदतीस': 37, 'अडतीस': 38, 'एकोणचाळीस': 39,
+                'चाळीस': 40, 'एक्केचाळीस': 41, 'बेचाळीस': 42, 'त्रेचाळीस': 43, 'चव्वेचाळीस': 44, 'पंचेचाळीस': 45, 'शेहेचाळीस': 46, 'सत्तेचाळीस': 47, 'अठ्ठेचाळीस': 48, 'एकोणपन्नास': 49,
+                'पन्नास': 50, 'एक्कावन्न': 51, 'बावन्न': 52, 'त्रेपन्न': 53, 'चोपन्न': 54, 'पंचावन्न': 55, 'छप्पन्न': 56, 'सत्तावन्न': 57, 'अठ्ठावन्न': 58, 'एकोणसाठ': 59,
+                'साठ': 60, 'एकसष्ठ': 61, 'बासष्ठ': 62, 'त्रेसष्ठ': 63, 'चौसष्ठ': 64, 'पासष्ठ': 65, 'सहासष्ठ': 66, 'सदुसष्ठ': 67, 'अडुसष्ठ': 68, 'एकोणसत्तर': 69,
+                'सत्तर': 70, 'एक्काहत्तर': 71, 'बहात्तर': 72, 'त्र्याहत्तर': 73, 'चौऱ्याहत्तर': 74, 'पंच्याहत्तर': 75, 'शहात्तर': 76, 'सत्याहत्तर': 77, 'अठ्ठ्याहत्तर': 78, 'एकोणऐंशी': 79,
+                'ऐंशी': 80, 'एक्क्याऐंशी': 81, 'ब्याऐंशी': 82, 'त्र्याऐंशी': 83, 'चौऱ्याऐंशी': 84, 'पंच्याऐंशी': 85, 'शहाऐंशी': 86, 'सत्याऐंशी': 87, 'अठ्ठ्याऐंशी': 88, 'एकोणनव्वद': 89,
+                'नव्वद': 90, 'एक्क्याण्णव': 91, 'ब्याण्णव': 92, 'त्र्याण्णव': 93, 'चौऱ्याण्णव': 94, 'पंच्याण्णव': 95, 'शहाण्णव': 96, 'सत्याण्णव': 97, 'अठ्ठ्याण्णव': 98, 'नव्व्याण्णव': 99
             };
 
-            return out.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b/gi,
-                m => ` ${engWords[m.toLowerCase()] || m} `
-            );
-        }
+            // Includes compound Marathi hundreds (बाराशे=1200, पंधराशे=1500, अठराशे=1800, पंचवीसशे=2500 etc.)
+            const mrHundreds = {
+                'एकशे': 100, 'शंभर': 100, 'दोनशे': 200, 'तीनशे': 300, 'चारशे': 400,
+                'पाचशे': 500, 'सहाशे': 600, 'सातशे': 700, 'आठशे': 800, 'नऊशे': 900,
+                'अकराशे': 1100, 'बाराशे': 1200, 'तेराशे': 1300, 'चौदाशे': 1400, 'पंधराशे': 1500,
+                'सोळाशे': 1600, 'सतराशे': 1700, 'अठराशे': 1800, 'एकोणीसशे': 1900,
+                'एकवीसशे': 2100, 'बावीसशे': 2200, 'तेवीसशे': 2300, 'चोवीसशे': 2400, 'पंचवीसशे': 2500,
+                'तीसशे': 3000, 'पस्तीसशे': 3500, 'चाळीसशे': 4000, 'पंचेचाळीसशे': 4500, 'पन्नासशे': 5000
+            };
 
-        function checkPaidPaymentVoice(normalizedText) {
-            const paidPattern = /(?:जमा|दिले|दिलं|दिली|पावती\s*जमा|paid|advance|deposit|jama)\s*(?:रक्कम|रुपये|rs\.?|₹)?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:रुपये|₹|rs\.?)?\s*(?:जमा|दिले|दिलं|दिली|paid|advance|jama)/i;
-            const match = normalizedText.match(paidPattern);
-            if (match) {
-                const amt = parseFloat(match[1] || match[2]);
-                if (!isNaN(amt) && amt > 0) return amt;
+            const enNumbers = {
+                'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9,
+                'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19,
+                'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90
+            };
+
+            // Token-level number accumulator (handles "2 हजार 500" -> 2500, "दोन हजार तीनशे पासष्ठ" -> 2365, "15 हजार" -> 15000)
+            const tokens = text.split(/\s+/);
+            const resultTokens = [];
+            let currentNum = 0;
+            let inNumberSequence = false;
+
+            for (let i = 0; i < tokens.length; i++) {
+                const rawTok = tokens[i];
+                const cleanTok = rawTok.replace(/[.,!?]/g, '');
+                const lowerTok = cleanTok.toLowerCase();
+
+                if (mrHundreds[cleanTok] !== undefined) {
+                    currentNum += mrHundreds[cleanTok];
+                    inNumberSequence = true;
+                } else if (mrUnits[cleanTok] !== undefined) {
+                    currentNum += mrUnits[cleanTok];
+                    inNumberSequence = true;
+                } else if (cleanTok === 'हजार' || lowerTok === 'thousand') {
+                    currentNum = (currentNum === 0 ? 1 : currentNum) * 1000;
+                    inNumberSequence = true;
+                } else if (lowerTok === 'hundred' || cleanTok === 'शे') {
+                    currentNum = (currentNum === 0 ? 1 : currentNum) * 100;
+                    inNumberSequence = true;
+                } else if (enNumbers[lowerTok] !== undefined) {
+                    currentNum += enNumbers[lowerTok];
+                    inNumberSequence = true;
+                } else if (/^\d+(\.\d+)?$/.test(cleanTok)) {
+                    const numVal = parseFloat(cleanTok);
+                    if (inNumberSequence) {
+                        currentNum += numVal;
+                    } else {
+                        currentNum = numVal;
+                        inNumberSequence = true;
+                    }
+                } else {
+                    if (inNumberSequence) {
+                        resultTokens.push(String(currentNum));
+                        currentNum = 0;
+                        inNumberSequence = false;
+                    }
+                    resultTokens.push(rawTok);
+                }
             }
-            return null;
+            if (inNumberSequence) {
+                resultTokens.push(String(currentNum));
+            }
+
+            return resultTokens.join(' ');
         }
 
-        function handleUniversalVoiceCommand(rawTranscript, statusBanner) {
-            const converted = convertAllNumbersToDigits(rawTranscript)
+        function restoreProtectedTerms(str) {
+            return str
+                .replace(/__SATBARA__/g, 'सातबारा (7/12)')
+                .replace(/__AATH_A__/g, 'आठ अ (8A)');
+        }
+
+        // Checks if spoken words look like a CSC/document service rather than a person's name
+        function looksLikeServiceWork(text) {
+            const serviceKeywords = /(झेरॉक्स|xerox|प्रिंट|print|विमा|bima|उतारा|दाखला|प्रमाणपत्र|certificate|पंचनामा|पॅन|pan|आधार|aadhaar|आयुष्मान|ayushman|रेशन|ration|पासपोर्ट|passport|लायसन्स|license|फार्म|form|ऑनलाईन|online|अर्ज|application|स्कॅन|scan|लॅमिनेशन|lamination|तिकीट|ticket|बँक|bank|मनी|transfer|रिचार्ज|recharge|ईडब्ल्यूएस|ews|जात|caste|उत्पन्न|income|रहिवासी|domicile|नॉन|creamy|गॅझेट|gazette|फेरफार|चतुःसीमा|नकाशा|map|पीएम|pm|किसान|kisan|पिक|पीक|शेतकरी|फसल|नोंदणी|registration|दुरुस्ती|correction|अपडेट|update|उतारे|खर्च|फी|fee|चार्ज)/i;
+            return serviceKeywords.test(text);
+        }
+
+        // Intelligent NLU Router: separates Names, Service Descriptions (Words), and Amounts (Numbers)
+        function processSmartAssistantSpeech(rawTranscript) {
+            const normalized = normalizeMarathiEnglishNumbers(rawTranscript)
                 .replace(/,/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            const paidAmt = checkPaidPaymentVoice(converted);
-            if (paidAmt !== null) {
-                document.getElementById('paidAmountInput').value = paidAmt;
-                calculateTotals();
-                persistDraftState();
-                statusBanner.textContent = `🎙️ जमा रक्कम नोंदवली: ₹${paidAmt.toFixed(2)} (बाकी रक्कम अपडेट झाली)`;
+            // 1. UNDO / DELETE LAST ROW COMMAND
+            if (/(?:शेवटची\s*ओळ\s*(?:काढा|डिलीट)|मागील\s*(?:काढा|डिलीट)|delete\s*last|remove\s*last|undo)/i.test(normalized)) {
+                const tbody = document.getElementById('tableBody');
+                if (tbody.rows.length > 0) {
+                    const lastRow = tbody.rows[tbody.rows.length - 1];
+                    deleteRow(lastRow.querySelector('.delete-row-btn'));
+                    setVoiceStatus('🗑️ शेवटची ओळ काढून टाकली.');
+                }
                 return;
             }
 
-            const cleanedForParse = converted
+            // 2. EXPLICIT CUSTOMER NAME COMMAND (e.g., "नाव रमेश पाटील", "कस्टमर रमेश", "name Suresh")
+            const explicitNameMatch = normalized.match(/^(?:ग्राहकाचे\s*नाव|कस्टमर\s*नाव|कस्टमर\s*नेम|ग्राहक\s*नाव|ग्राहक|कस्टमर|नाव|customer\s*name|name)\s*[:\-]?\s*(.+)$/i);
+            if (explicitNameMatch && explicitNameMatch[1].trim().length > 0) {
+                const candidate = explicitNameMatch[1].trim();
+                // Check if user said "नाव रमेश पाटील पीक विमा 1200" in one sentence
+                const trailingServiceMatch = candidate.match(/^([^\d]+?)\s+(\d+(?:\.\d+)?)$/);
+                if (trailingServiceMatch && looksLikeServiceWork(trailingServiceMatch[1])) {
+                    const words = trailingServiceMatch[1].trim().split(/\s+/);
+                    if (words.length >= 3) {
+                        const possibleName = words.slice(0, 2).join(' ');
+                        const possibleWork = restoreProtectedTerms(words.slice(2).join(' '));
+                        document.getElementById('custName').value = possibleName;
+                        addRow(possibleWork, trailingServiceMatch[2], true);
+                        setVoiceStatus(`✅ नाव: "${possibleName}" | तपशील: "${possibleWork}" → रक्कम: ₹${trailingServiceMatch[2]}`);
+                        return;
+                    }
+                }
+                const cleanName = restoreProtectedTerms(candidate.replace(/\d+/g, '').trim());
+                if (cleanName) {
+                    document.getElementById('custName').value = cleanName;
+                    persistDraftState();
+                    setVoiceStatus(`✅ ग्राहकाचे नाव नोंदवले: "${cleanName}"`);
+                    return;
+                }
+            }
+
+            // 3. MOBILE NUMBER INTENT (e.g., "मोबाईल नंबर 9822123456" or standalone 10-digit number)
+            const phonePrefixMatch = normalized.match(/^(?:व्हॉट्सॲप\s*नंबर|मोबाईल\s*नंबर|फोन\s*नंबर|मोबाईल|नंबर|mobile\s*number|phone\s*number|mobile|phone)\s*[:\-]?\s*([\d\s\-]+)$/i);
+            if (phonePrefixMatch) {
+                const digits = phonePrefixMatch[1].replace(/\D/g, '').slice(-10);
+                if (digits.length >= 10) {
+                    document.getElementById('custPhone').value = digits;
+                    persistDraftState();
+                    setVoiceStatus(`✅ मोबाईल नंबर नोंदवला: ${digits}`);
+                    return;
+                }
+            }
+            const pureDigits = normalized.replace(/\D/g, '');
+            if (pureDigits.length === 10 && normalized.replace(/[\d\s\-]/g, '').length === 0) {
+                document.getElementById('custPhone').value = pureDigits;
+                persistDraftState();
+                setVoiceStatus(`✅ मोबाईल नंबर नोंदवला: ${pureDigits}`);
+                return;
+            }
+
+            // 4. PAID / ADVANCE PAYMENT INTENT (e.g., "500 दिले", "जमा 1500", "अॅडव्हान्स 1000")
+            const paidMatch = normalized.match(/(?:जमा|दिले|दिलं|दिली|अॅडव्हान्स|ॲडव्हान्स|पावती\s*जमा|paid|advance|deposit|jama)\s*(?:रक्कम|रुपये|rs\.?|₹)?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:रुपये|₹|rs\.?)?\s*(?:जमा|दिले|दिलं|दिली|अॅडव्हान्स|ॲडव्हान्स|paid|advance|jama)/i);
+            if (paidMatch) {
+                const paidVal = parseFloat(paidMatch[1] || paidMatch[2]);
+                if (!isNaN(paidVal) && paidVal > 0) {
+                    document.getElementById('paidAmountInput').value = paidVal;
+                    calculateTotals();
+                    persistDraftState();
+                    setVoiceStatus(`✅ जमा रक्कम नोंदवली: ₹${paidVal.toFixed(2)} (बाकी रक्कम अपडेट झाली)`);
+                    return;
+                }
+            }
+
+            // Clean currency & filler words for service/amount separation
+            const cleaned = normalized
                 .replace(/₹|रुपये|रुपया|रु\.?|rs\.?|rupees|rupee/gi, ' ')
                 .replace(/\b(for|only|and|sathi|amount|charges?|charge)\b/gi, ' ')
-                .replace(/\b(साठी|आणि|चार्ज|अमाउंट)\b/g, ' ')
+                .replace(/\b(साठी|आणि|चार्ज|अमाउंट|रक्कम|झाले|झाला|झाली)\b/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
+            // 5. STANDALONE NUMBER SPOKEN (e.g., user first said "उत्पन्नाचा दाखला" and now says "बाराशे" / "1500")
+            if (/^\d+(?:\.\d+)?$/.test(cleaned)) {
+                const amtVal = parseFloat(cleaned);
+                const tbody = document.getElementById('tableBody');
+                if (tbody.rows.length > 0) {
+                    const lastRow = tbody.rows[tbody.rows.length - 1];
+                    const lastDesc = lastRow.querySelector('.desc-input').value.trim();
+                    const lastAmt = lastRow.querySelector('.amount-input').value.trim();
+                    if (lastDesc && !lastAmt) {
+                        lastRow.querySelector('.amount-input').value = amtVal;
+                        calculateTotals();
+                        persistDraftState();
+                        setVoiceStatus(`✅ "${lastDesc}" च्या पुढे रक्कम ₹${amtVal} नोंदवली!`);
+                        return;
+                    }
+                }
+                addRow('इतर सेवा', amtVal, true);
+                setVoiceStatus(`✅ रक्कम नोंदवली: ₹${amtVal}`);
+                return;
+            }
+
+            // 6. SEPARATE WORDS (DESCRIPTION) & NUMBERS (AMOUNT)
             const items = [];
-            const regex = /([^\d]+?)\s*(\d+(?:\.\d+)?)/g;
-            let m;
-            while ((m = regex.exec(cleanedForParse)) !== null) {
-                const desc = m[1].replace(/^[\s\-–:,]+|[\s\-–:,]+$/g, '').trim();
-                const amt = m[2].trim();
+            // Pattern A: [Words] [Number] (supports multiple pairs in one sentence)
+            const descFirstRegex = /([^\d]+?)\s+(\d+(?:\.\d+)?)(?=\s+[^\d]|\s*$)/g;
+            let match;
+            while ((match = descFirstRegex.exec(cleaned)) !== null) {
+                const desc = restoreProtectedTerms(match[1].replace(/^[\s\-–:,]+|[\s\-–:,]+$/g, '').trim());
+                const amt = match[2].trim();
                 if (desc.length > 0 && parseFloat(amt) > 0) {
                     items.push({ desc, amount: amt });
+                }
+            }
+
+            // Pattern B fallback: [Number] [Words] (e.g., "1200 पॅन कार्ड")
+            if (items.length === 0) {
+                const numFirstRegex = /^(\d+(?:\.\d+)?)\s+([^\d]+)$/;
+                const m2 = cleaned.match(numFirstRegex);
+                if (m2) {
+                    const amt = m2[1].trim();
+                    const desc = restoreProtectedTerms(m2[2].replace(/^[\s\-–:,]+|[\s\-–:,]+$/g, '').trim());
+                    if (desc.length > 0 && parseFloat(amt) > 0) {
+                        items.push({ desc, amount: amt });
+                    }
                 }
             }
 
@@ -1733,23 +1977,70 @@
                     if (!d0 && !a0) tbody.innerHTML = '';
                 }
 
-                items.forEach(item => addRow(item.desc, item.amount, false));
+                items.forEach(item => {
+                    const formattedDesc = item.desc.charAt(0).toUpperCase() + item.desc.slice(1);
+                    addRow(formattedDesc, item.amount, false);
+                });
+
                 refreshSerialNumbers();
                 calculateTotals();
                 persistDraftState();
-                statusBanner.textContent = `🎙️ नोंदवले: ${items.map(i => `${i.desc} = ₹${i.amount}`).join(', ')}`;
-            } else {
-                addRow(rawTranscript, '', true);
-                statusBanner.textContent = `🎙️ तपशील नोंदवला: "${rawTranscript}"`;
+                setVoiceStatus(`✅ वेगळे केले: ${items.map(i => `तपशील: "${i.desc}" | रक्कम: ₹${i.amount}`).join(' • ')}`);
+                return;
+            }
+
+            // 7. ONLY WORDS SPOKEN WITHOUT NUMBER:
+            // Decide smartly: Is it a Customer Name (when custName is empty and words are 2-3 non-service words) OR a Service Description?
+            const pureWords = restoreProtectedTerms(cleaned);
+            if (pureWords.length > 0) {
+                const currentCustName = document.getElementById('custName').value.trim();
+                const wordCount = pureWords.split(/\s+/).length;
+
+                if (!currentCustName && wordCount >= 2 && wordCount <= 3 && !looksLikeServiceWork(pureWords)) {
+                    document.getElementById('custName').value = pureWords;
+                    persistDraftState();
+                    setVoiceStatus(`✅ ग्राहकाचे नाव ओळखले: "${pureWords}" — आता काम आणि रक्कम बोला.`);
+                    return;
+                }
+
+                const tbody = document.getElementById('tableBody');
+                if (tbody.rows.length === 1 && !tbody.rows[0].querySelector('.desc-input').value.trim() && !tbody.rows[0].querySelector('.amount-input').value.trim()) {
+                    tbody.rows[0].querySelector('.desc-input').value = pureWords;
+                } else {
+                    addRow(pureWords, '', false);
+                }
+                refreshSerialNumbers();
+                persistDraftState();
+                setVoiceStatus(`✅ काम (Description) लिहिले: "${pureWords}" — आता या कामाचे किती पैसे झाले ते बोला.`);
             }
         }
 
+        // Generates clean PDF without clipping Marathi Devanagari characters
         async function generatePDFFile() {
             const element = document.getElementById('invoiceCaptureArea');
             const custName = (document.getElementById('custName').value.trim() || 'Customer').replace(/\s+/g, '_');
             const fileName = `Hisob_Bill_${custName}.pdf`;
 
             element.classList.add('export-mode');
+
+            const swappedInputs = [];
+            element.querySelectorAll('input').forEach(inp => {
+                if (inp.type === 'file') return;
+                const span = document.createElement('span');
+                span.className = 'pdf-mirror-span';
+                span.textContent = inp.value || (inp.id === 'paidAmountInput' ? '0' : '—');
+                if (inp.classList.contains('amount-input') || inp.classList.contains('paid-inline-input')) {
+                    span.style.fontWeight = '700';
+                    span.style.display = 'inline';
+                }
+                if (inp.id === 'billDate') {
+                    span.style.color = '#ffffff';
+                    span.style.fontWeight = '700';
+                }
+                inp.style.display = 'none';
+                inp.parentNode.insertBefore(span, inp.nextSibling);
+                swappedInputs.push({ inp, span });
+            });
 
             const opt = {
                 margin: 0.25,
@@ -1761,6 +2052,11 @@
 
             const worker = html2pdf().set(opt).from(element);
             const pdfBlob = await worker.outputPdf('blob');
+
+            swappedInputs.forEach(({ inp, span }) => {
+                span.remove();
+                inp.style.display = '';
+            });
             element.classList.remove('export-mode');
 
             const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
@@ -1778,29 +2074,11 @@
             setTimeout(() => URL.revokeObjectURL(url), 3000);
         }
 
+        // Downloads PDF and opens the exact customer's WhatsApp chat directly
         async function sharePDFOnWhatsApp() {
             stopAnyVoice();
             await saveCurrentBillToDatabase();
             const { pdfFile, fileName } = await generatePDFFile();
-
-            const custName = document.getElementById('custName').value.trim() || 'ग्राहक';
-            const rawPhone = document.getElementById('custPhone').value.replace(/\D/g, '');
-            const { totalBill, paidAmount, balanceDue } = calculateTotals();
-
-            const shareText = `कस्टमर हिशोब बिल (${custName})\nएकूण रक्कम: ${formatINR(totalBill)}\nजमा रक्कम: - ${formatINR(paidAmount)}\nबाकी रक्कम: ${formatINR(balanceDue)}`;
-
-            if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-                try {
-                    await navigator.share({
-                        title: fileName,
-                        text: shareText,
-                        files: [pdfFile]
-                    });
-                    return;
-                } catch (err) {
-                    if (err.name === 'AbortError') return;
-                }
-            }
 
             const url = URL.createObjectURL(pdfFile);
             const a = document.createElement('a');
@@ -1809,9 +2087,21 @@
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 3000);
 
+            const custName = document.getElementById('custName').value.trim() || 'ग्राहक';
+            const rawPhone = document.getElementById('custPhone').value.replace(/\D/g, '');
+            const { totalBill, paidAmount, balanceDue } = calculateTotals();
+
+            const messageText =
+                `कस्टमर हिशोब बिल (${custName})\n` +
+                `एकूण रक्कम: ${formatINR(totalBill)}\n` +
+                `जमा रक्कम: - ${formatINR(paidAmount)}\n` +
+                `बाकी रक्कम: ${formatINR(balanceDue)}\n` +
+                `(PDF बिल "${fileName}" डाउनलोड झाले आहे.)`;
+
             const waUrl = rawPhone.length >= 10
-                ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(shareText + '\n(PDF डाउनलोड झाली आहे, कृपया अटॅच करा.)')}`
-                : `https://wa.me/?text=${encodeURIComponent(shareText + '\n(PDF डाउनलोड झाली आहे, कृपया अटॅच करा.)')}`;
+                ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(messageText)}`
+                : `https://wa.me/?text=${encodeURIComponent(messageText)}`;
+
             window.open(waUrl, '_blank');
         }
 
