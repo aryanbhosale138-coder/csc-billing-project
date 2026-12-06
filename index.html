@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>कस्टमर हिशोब बिल / तपशील - Digital Seva Kendra</title>
+    <title>Customer Bill / Statement - Digital Seva Kendra</title>
 
     <!-- Modern Calendar UI (Flatpickr) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -349,7 +349,7 @@
             margin-top: 3px;
         }
 
-        /* ================= HISOB BILL CARD ================= */
+        /* ================= BILL CARD ================= */
         .invoice-container {
             width: 100%;
             max-width: 960px;
@@ -372,9 +372,10 @@
         }
 
         .center-info h1 {
-            font-size: 23px;
+            font-size: 24px;
             margin-bottom: 4px;
             outline: none;
+            letter-spacing: 0.2px;
         }
 
         .center-info p {
@@ -393,10 +394,11 @@
         }
 
         .invoice-badge h2 {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
             color: var(--accent-gold);
             margin-bottom: 8px;
+            letter-spacing: 0.4px;
         }
 
         .date-picker-wrapper {
@@ -495,9 +497,9 @@
 
         .input-group label {
             display: block;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--primary-navy);
             margin-bottom: 5px;
         }
 
@@ -586,7 +588,7 @@
         }
 
         .table-heading-bar h3 {
-            font-size: 16px;
+            font-size: 16.5px;
             font-weight: 800;
             color: var(--primary-navy);
         }
@@ -614,13 +616,13 @@
         }
 
         thead th.sr-col {
-            width: 54px;
+            width: 62px;
             text-align: center;
         }
 
         thead th.amt-col {
             text-align: right;
-            width: 155px;
+            width: 160px;
         }
 
         thead th.del-col {
@@ -739,7 +741,7 @@
 
         .qr-box h4 {
             color: var(--primary-navy);
-            font-size: 13.5px;
+            font-size: 14px;
         }
 
         .qr-preview {
@@ -917,7 +919,6 @@
                 padding: 10px 16px;
             }
 
-            /* Compact 3-column KPI strip on mobile so all 3 fit on one row */
             .kpi-summary-grid {
                 padding: 12px 14px 4px 14px;
                 grid-template-columns: repeat(3, 1fr);
@@ -958,11 +959,11 @@
             }
 
             thead th.sr-col {
-                width: 38px;
+                width: 44px;
             }
 
             thead th.amt-col {
-                width: 105px;
+                width: 108px;
             }
 
             thead th.del-col {
@@ -1031,7 +1032,7 @@
             }
         }
 
-        /* Clean PDF / Export Mode (Forces crisp A4 desktop proportions even when exported from a phone) */
+        /* Clean PDF / Export Mode */
         .export-mode {
             width: 794px !important;
             max-width: 794px !important;
@@ -1117,16 +1118,16 @@
     <!-- ================= 1. HOME SCREEN ================= -->
     <div class="home-container" id="homeSection">
         <div class="home-header">
-            <h1 id="homeCenterTitle">कस्टमर हिशोब बिल / तपशील</h1>
-            <p id="homeCenterSubtitle">सेवा व कागदपत्रे खर्चाचा सविस्तर तपशील</p>
-            <div class="sync-badge" id="cloudStatusBadge">Firebase तपासत आहे...</div>
+            <h1 id="homeCenterTitle">Customer Bill / Statement</h1>
+            <p id="homeCenterSubtitle">Service & Documentation Expense Details • Digital Seva Kendra</p>
+            <div class="sync-badge" id="cloudStatusBadge">Checking Firebase...</div>
         </div>
         <div class="home-buttons">
             <button class="big-nav-btn btn-new-entry" onclick="openNewBillScreen()">
-                ➕ नवीन बिल तयार करा
+                ➕ Create New Bill
             </button>
             <button class="big-nav-btn btn-view-saved" onclick="openSavedBillsScreen()">
-                📂 सेव्ह केलेली बिले (<span id="savedCountBadge">0</span>)
+                📂 Saved Bills (<span id="savedCountBadge">0</span>)
             </button>
         </div>
     </div>
@@ -1134,14 +1135,14 @@
     <!-- ================= 2. SAVED BILLS HISTORY SCREEN ================= -->
     <div class="history-container" id="historySection">
         <div class="section-topbar">
-            <h2>📂 सेव्ह केलेली बिले</h2>
+            <h2>📂 Saved Bills</h2>
             <div style="display: flex; gap: 8px;">
-                <button class="btn btn-save" onclick="openNewBillScreen()">➕ नवीन बिल</button>
-                <button class="btn btn-back" onclick="goHome()">🏠 होम</button>
+                <button class="btn btn-save" onclick="openNewBillScreen()">➕ New Bill</button>
+                <button class="btn btn-back" onclick="goHome()">🏠 Home</button>
             </div>
         </div>
         <div class="search-bar-box">
-            <input type="text" id="searchSavedInput" placeholder="🔍 ग्राहकाचे नाव, मोबाईल नंबर किंवा तारीख शोधा..." oninput="renderSavedBillsList()">
+            <input type="text" id="searchSavedInput" placeholder="🔍 Search customer name, mobile number, or date..." oninput="renderSavedBillsList()">
         </div>
         <div class="saved-list" id="savedBillsList"></div>
     </div>
@@ -1150,9 +1151,9 @@
     <div id="billingSection">
         <div class="toolbar no-print">
             <div class="toolbar-left">
-                <button class="btn btn-back" onclick="goHome()">⬅️ होम</button>
+                <button class="btn btn-back" onclick="goHome()">⬅️ Home</button>
                 <div class="voice-controls">
-                    <label for="voiceLang">भाषा:</label>
+                    <label for="voiceLang">Language:</label>
                     <select id="voiceLang" onchange="persistDraftState()">
                         <option value="mr-IN">Marathi + English</option>
                         <option value="en-IN">English + Marathi</option>
@@ -1180,22 +1181,22 @@
         <div class="invoice-container" id="invoiceCaptureArea">
             <header class="header-banner">
                 <div class="center-info">
-                    <h1 id="centerName" contenteditable="true" class="editable-hint" oninput="saveCenterProfile()">कस्टमर हिशोब बिल / तपशील</h1>
-                    <p id="centerDetails" contenteditable="true" class="editable-hint" oninput="saveCenterProfile()">सेवा व कागदपत्रे खर्चाचा सविस्तर तपशील • डिजिटल सेवा केंद्र</p>
+                    <h1 id="centerName" contenteditable="true" class="editable-hint" oninput="saveCenterProfile()">Customer Bill / Statement</h1>
+                    <p id="centerDetails" contenteditable="true" class="editable-hint" oninput="saveCenterProfile()">Service & Documentation Expense Details • Digital Seva Kendra</p>
                 </div>
                 <div class="invoice-badge">
-                    <h2>हिशोब पावती</h2>
+                    <h2>Bill Receipt</h2>
                     <div class="invoice-meta">
-                        <span style="font-size: 13px; margin-right: 6px;">📅 तारीख:</span>
+                        <span style="font-size: 13px; margin-right: 6px;">📅 Date:</span>
                         <div class="date-picker-wrapper">
-                            <input type="text" id="billDate" placeholder="तारीख निवडा" readonly>
+                            <input type="text" id="billDate" placeholder="Select Date" readonly>
                         </div>
                     </div>
                 </div>
             </header>
 
             <div class="account-strip">
-                <div class="account-pill">खाते प्रकार: कस्टमर (Customer)</div>
+                <div class="account-pill">Account Type: Customer</div>
                 <div class="voice-tip-text">
                     🎙️ बोला: <em>"रमेश पाटील"</em> • <em>"पीक विमा बाराशे"</em> • <em>"पॅन कार्ड दीड हजार"</em> • <em>"500 दिले"</em>
                 </div>
@@ -1203,32 +1204,32 @@
 
             <section class="kpi-summary-grid">
                 <div class="kpi-card">
-                    <div class="kpi-title">एकूण बिल</div>
+                    <div class="kpi-title">Total Bill (एकूण बिल)</div>
                     <div class="kpi-val" id="kpiTotalBill">₹0.00</div>
                 </div>
                 <div class="kpi-card paid">
-                    <div class="kpi-title">जमा रक्कम</div>
+                    <div class="kpi-title">जमा रक्कम (Paid)</div>
                     <div class="kpi-val" id="kpiPaidAmount">- ₹0.00</div>
                 </div>
                 <div class="kpi-card balance">
-                    <div class="kpi-title">बाकी रक्कम</div>
+                    <div class="kpi-title">एकूण बाकी रक्कम (Balance Due)</div>
                     <div class="kpi-val" id="kpiBalanceDue">₹0.00</div>
                 </div>
             </section>
 
             <section class="customer-section">
                 <div class="input-group">
-                    <label>ग्राहकाचे नाव (Customer Name)</label>
+                    <label>Customer Name</label>
                     <div class="input-with-mic">
-                        <input type="text" id="custName" placeholder="ग्राहकाचे नाव टाका किंवा बोला" oninput="persistDraftState()">
+                        <input type="text" id="custName" placeholder="Enter or speak customer name" oninput="persistDraftState()">
                         <button type="button" class="mic-btn no-print" onclick="toggleFieldVoice('custName', this)">🎤</button>
                     </div>
                 </div>
                 <div class="input-group">
-                    <label>व्हॉट्सॲप / मोबाईल नंबर</label>
+                    <label>WhatsApp / Mobile Number</label>
                     <div class="phone-field-container">
                         <div class="phone-input-wrap">
-                            <input type="tel" id="custPhone" inputmode="numeric" placeholder="10 अंकी मोबाईल नंबर" oninput="persistDraftState()">
+                            <input type="tel" id="custPhone" inputmode="numeric" placeholder="10-digit mobile number" oninput="persistDraftState()">
                             <button type="button" class="mic-btn no-print" onclick="toggleFieldVoice('custPhone', this)">🎤</button>
                         </div>
                         <button type="button" class="import-contact-btn no-print" onclick="importFromContacts()">📱 Contacts</button>
@@ -1238,16 +1239,16 @@
 
             <div class="table-heading-bar">
                 <div class="bar"></div>
-                <h3>कामाचा व खर्चाचा तपशील</h3>
+                <h3>Service & Expense Details</h3>
             </div>
 
             <section class="table-wrapper">
                 <table id="billingTable">
                     <thead>
                         <tr>
-                            <th class="sr-col">अ. क्र.</th>
-                            <th>तपशील (Description)</th>
-                            <th class="amt-col">रक्कम (₹)</th>
+                            <th class="sr-col">Sr. No.</th>
+                            <th>Description</th>
+                            <th class="amt-col">Amount (₹)</th>
                             <th class="del-col no-print"></th>
                         </tr>
                     </thead>
@@ -1255,13 +1256,13 @@
                     <tfoot>
                         <tr class="summary-row">
                             <td>—</td>
-                            <td>एकूण रक्कम</td>
+                            <td>Total Amount (एकूण रक्कम)</td>
                             <td style="text-align: right;" id="footTotalAmount">₹0.00</td>
                             <td class="delete-cell no-print"></td>
                         </tr>
                         <tr class="summary-row paid-row">
                             <td>—</td>
-                            <td>वजा: जमा रक्कम (दिलेले पैसे)</td>
+                            <td>वजा: जमा रक्कम (Paid Amount)</td>
                             <td style="text-align: right;">
                                 <div class="paid-inline-wrap">
                                     <span>-₹</span>
@@ -1272,7 +1273,7 @@
                         </tr>
                         <tr class="summary-row balance-row">
                             <td>—</td>
-                            <td>एकूण बाकी रक्कम (येणे बाकी)</td>
+                            <td>एकूण बाकी रक्कम (Balance Due)</td>
                             <td style="text-align: right;" id="footBalanceAmount">₹0.00</td>
                             <td class="delete-cell no-print"></td>
                         </tr>
@@ -1281,31 +1282,31 @@
             </section>
 
             <div class="add-row-container no-print">
-                <button type="button" class="btn btn-outline" onclick="addRow('', '', true)">+ नवीन तपशील जोडा</button>
+                <button type="button" class="btn btn-outline" onclick="addRow('', '', true)">+ Add New Item</button>
             </div>
 
             <section class="bottom-section">
                 <div class="qr-box">
-                    <h4>UPI QR कोडवरून पेमेंट करा</h4>
+                    <h4>Pay via UPI QR Code</h4>
                     <div class="qr-preview" id="qrPreview">
-                        <span style="font-size: 12px; color: var(--text-muted); padding: 10px;">QR कोड अपलोड केलेला नाही<br>(एकदाच अपलोड करा)</span>
+                        <span style="font-size: 12px; color: var(--text-muted); padding: 10px;">No QR Uploaded<br>(Upload once)</span>
                     </div>
-                    <label for="qrInput" id="qrUploadLabel" class="upload-label no-print">📤 Payment QR अपलोड करा</label>
+                    <label for="qrInput" id="qrUploadLabel" class="upload-label no-print">📤 Upload Payment QR</label>
                     <input type="file" id="qrInput" accept="image/*" onchange="handleQRUpload(event)">
                     <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">GPay / PhonePe / Paytm / BHIM</p>
                 </div>
 
                 <div class="summary-box">
-                    <div class="line">एकूण बिल: <strong id="boxTotalBill">₹0.00</strong></div>
-                    <div class="line">जमा रक्कम: <strong id="boxPaidAmount">- ₹0.00</strong></div>
-                    <div class="line" style="margin-top: 8px; color: #fde68a; font-weight: 700;">येणे बाकी रक्कम</div>
+                    <div class="line">Total Bill (एकूण बिल): <strong id="boxTotalBill">₹0.00</strong></div>
+                    <div class="line">जमा रक्कम (Paid): <strong id="boxPaidAmount">- ₹0.00</strong></div>
+                    <div class="line" style="margin-top: 8px; color: #fde68a; font-weight: 700;">एकूण बाकी रक्कम (Balance Due)</div>
                     <div class="total-value" id="boxBalanceDue">₹0.00</div>
-                    <div class="note">कस्टमर बिल तपशील • सर्व रक्कम भारतीय रुपयांमध्ये (₹)</div>
+                    <div class="note">Customer Bill Statement • All amounts in INR (₹)</div>
                 </div>
             </section>
 
             <footer class="invoice-footer">
-                कस्टमर बिल तपशील • सर्व रक्कम भारतीय रुपयांमध्ये (₹)
+                Customer Bill Statement • All amounts in Indian Rupees (₹)
             </footer>
         </div>
     </div>
@@ -1334,6 +1335,9 @@
         const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4';
         const PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4';
         const GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
+
+        const DEFAULT_EN_TITLE = 'Customer Bill / Statement';
+        const DEFAULT_EN_SUBTITLE = 'Service & Documentation Expense Details • Digital Seva Kendra';
 
         let allSavedBills = [];
         let currentEditingBillId = null;
@@ -1487,7 +1491,7 @@
                     }
                 } catch (e) {}
             } else {
-                alert('मोबाईल ब्राउझर (उदा. Android Chrome) वर Contacts बटण काम करते. कृपया नंबर टाईप करा.');
+                alert('Contacts button works on mobile browsers (e.g., Android Chrome). Please type the number.');
             }
         }
 
@@ -1504,7 +1508,7 @@
                 badge.style.color = '#6ee7b7';
             } catch (err) {
                 loadBillsFromLocal();
-                badge.textContent = '📱 Local Mode • इंटरनेट किंवा Firebase Rules तपासा';
+                badge.textContent = '📱 Local Mode • Check internet or Firebase Rules';
                 badge.style.color = '#fde68a';
             }
             document.getElementById('savedCountBadge').textContent = allSavedBills.length;
@@ -1517,7 +1521,7 @@
         }
 
         async function saveCurrentBillToDatabase(silent = false) {
-            const custName = document.getElementById('custName').value.trim() || 'ग्राहक (Unnamed)';
+            const custName = document.getElementById('custName').value.trim() || 'Customer (Unnamed)';
             const custPhone = document.getElementById('custPhone').value.trim();
             const billDate = document.getElementById('billDate').value;
             const totals = calculateTotals();
@@ -1531,7 +1535,7 @@
             });
 
             if (rows.length === 0 && paidAmount === 0) {
-                if (!silent) alert('कृपया किमान एक तपशील/रक्कम किंवा जमा रक्कम टाका.');
+                if (!silent) alert('Please enter at least one item/amount or paid amount.');
                 return;
             }
 
@@ -1564,15 +1568,15 @@
                     body: JSON.stringify(billRecord)
                 });
                 if (!res.ok) throw new Error('Firebase write error');
-                if (!silent) alert('✅ बिल सेव्ह झाले आणि Firebase वर सिंक झाले!');
+                if (!silent) alert('✅ Bill saved and synced to Firebase!');
             } catch (err) {
-                if (!silent) alert('✅ बिल मोबाईलवर सेव्ह झाले (इंटरनेट आल्यावर Firebase वर सिंक होईल).');
+                if (!silent) alert('✅ Bill saved locally (will sync to Firebase when online).');
             }
         }
 
         async function deleteCurrentBillFromEditor() {
-            const custName = document.getElementById('custName').value.trim() || 'हे बिल';
-            if (!confirm(`${custName} डिलीट करायचे का?`)) return;
+            const custName = document.getElementById('custName').value.trim() || 'this bill';
+            if (!confirm(`Delete ${custName}?`)) return;
 
             if (currentEditingBillId) {
                 allSavedBills = allSavedBills.filter(b => b.id !== currentEditingBillId);
@@ -1596,7 +1600,7 @@
             );
 
             if (filtered.length === 0) {
-                listContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding: 28px;">कोणतेही सेव्ह केलेले बिल सापडले नाही.</p>`;
+                listContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding: 28px;">No saved bills found.</p>`;
                 return;
             }
 
@@ -1606,11 +1610,11 @@
                 <div class="saved-card">
                     <div class="saved-info">
                         <h3>${escapeHtml(bill.custName)}</h3>
-                        <p>📅 ${bill.billDate} | 📞 ${bill.custPhone || 'नंबर नाही'} | जमा: ₹${parseFloat(bill.paidAmount || 0).toFixed(2)}</p>
+                        <p>📅 ${bill.billDate} | 📞 ${bill.custPhone || 'No Number'} | Paid: ₹${parseFloat(bill.paidAmount || 0).toFixed(2)}</p>
                     </div>
                     <div class="saved-actions">
-                        <span class="saved-amount">बाकी: ${formatINR(bal)}</span>
-                        <button class="btn btn-primary" onclick="loadBillForEdit('${bill.id}')">👁️ उघडा</button>
+                        <span class="saved-amount">Balance: ${formatINR(bal)}</span>
+                        <button class="btn btn-primary" onclick="loadBillForEdit('${bill.id}')">👁️ Open</button>
                         <button class="btn btn-danger" onclick="deleteSavedBill('${bill.id}')">🗑️</button>
                     </div>
                 </div>`;
@@ -1642,7 +1646,7 @@
         }
 
         async function deleteSavedBill(billId) {
-            if (!confirm('हे बिल कायमचे डिलीट करायचे का?')) return;
+            if (!confirm('Delete this bill permanently?')) return;
             allSavedBills = allSavedBills.filter(b => b.id !== billId);
             localStorage.setItem(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
             document.getElementById('savedCountBadge').textContent = allSavedBills.length;
@@ -1684,14 +1688,23 @@
             }
 
             if (profile) {
-                if (profile.centerName) {
-                    document.getElementById('centerName').innerHTML = profile.centerName;
-                    document.getElementById('homeCenterTitle').innerText = document.getElementById('centerName').innerText;
+                // Automatically upgrade old Marathi default headings to English headings
+                let titleHtml = profile.centerName || DEFAULT_EN_TITLE;
+                let subHtml = profile.centerDetails || DEFAULT_EN_SUBTITLE;
+
+                if (titleHtml.includes('कस्टमर हिशोब बिल')) {
+                    titleHtml = DEFAULT_EN_TITLE;
                 }
-                if (profile.centerDetails) {
-                    document.getElementById('centerDetails').innerHTML = profile.centerDetails;
-                    document.getElementById('homeCenterSubtitle').innerText = document.getElementById('centerDetails').innerText;
+                if (subHtml.includes('सेवा व कागदपत्रे खर्चाचा सविस्तर तपशील')) {
+                    subHtml = DEFAULT_EN_SUBTITLE;
                 }
+
+                document.getElementById('centerName').innerHTML = titleHtml;
+                document.getElementById('homeCenterTitle').innerText = document.getElementById('centerName').innerText;
+
+                document.getElementById('centerDetails').innerHTML = subHtml;
+                document.getElementById('homeCenterSubtitle').innerText = document.getElementById('centerDetails').innerText;
+
                 if (profile.qrImage) {
                     localStorage.setItem(GLOBAL_QR_KEY, profile.qrImage);
                 }
@@ -1703,7 +1716,7 @@
             const savedQR = localStorage.getItem(GLOBAL_QR_KEY);
             if (savedQR) {
                 document.getElementById('qrPreview').innerHTML = `<img src="${savedQR}" alt="Payment QR">`;
-                document.getElementById('qrUploadLabel').textContent = '🔄 QR बदला';
+                document.getElementById('qrUploadLabel').textContent = '🔄 Change QR';
             }
         }
 
@@ -1751,7 +1764,7 @@
                 <td class="sr-cell"></td>
                 <td>
                     <div class="input-with-mic desc-wrapper">
-                        <input type="text" id="${uniqueId}" class="desc-input" placeholder="तपशील / सेवा" value="${escapeHtml(descValue)}" oninput="persistDraftState()">
+                        <input type="text" id="${uniqueId}" class="desc-input" placeholder="Service / Item Description" value="${escapeHtml(descValue)}" oninput="persistDraftState()">
                         <button type="button" class="mic-btn no-print" onclick="toggleFieldVoice('${uniqueId}', this)">🎤</button>
                     </div>
                 </td>
@@ -1825,7 +1838,7 @@
             const box = document.getElementById('voiceStatus');
             box.style.display = 'block';
             document.getElementById('voiceMainMsg').textContent = mainText;
-            document.getElementById('voiceInterimText').textContent = interimText ? `ऐकत आहे: "${interimText}"...` : '';
+            document.getElementById('voiceInterimText').textContent = interimText ? `Listening: "${interimText}"...` : '';
         }
 
         function stopAnyVoice() {
@@ -1856,7 +1869,7 @@
 
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-                alert('कृपया Google Chrome किंवा Microsoft Edge वापरा.');
+                alert('Please use Google Chrome or Microsoft Edge.');
                 return;
             }
 
@@ -1885,7 +1898,6 @@
                     if (event.results[i].isFinal) {
                         const now = Date.now();
                         const normKey = transcript.toLowerCase();
-                        // Prevents Android Chrome duplicate event firing within 1.5s while allowing genuine repeats later
                         if (transcript && !(normKey === voiceState.lastSpokenText && (now - voiceState.lastSpokenTime) < 1500)) {
                             voiceState.lastSpokenText = normKey;
                             voiceState.lastSpokenTime = now;
@@ -1896,7 +1908,7 @@
                     }
                 }
                 if (interim.trim()) {
-                    document.getElementById('voiceInterimText').textContent = `ऐकत आहे: "${interim.trim()}"...`;
+                    document.getElementById('voiceInterimText').textContent = `Listening: "${interim.trim()}"...`;
                 } else {
                     document.getElementById('voiceInterimText').textContent = '';
                 }
@@ -1904,7 +1916,7 @@
 
             recognition.onerror = (event) => {
                 if (event.error === 'not-allowed') {
-                    alert('मायक्रोफोन परवानगी द्या.');
+                    alert('Please allow microphone permission.');
                     stopAnyVoice();
                 }
             };
@@ -1931,7 +1943,7 @@
 
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-                alert('कृपया Google Chrome किंवा Microsoft Edge वापरा.');
+                alert('Please use Google Chrome or Microsoft Edge.');
                 return;
             }
 
@@ -1952,7 +1964,7 @@
 
             recognition.onstart = () => {
                 btnElement.classList.add('listening');
-                setVoiceStatus('🎙️ Mic ON — बोला. बंद करण्यासाठी लाल 🎤 बटणावर पुन्हा क्लिक करा.');
+                setVoiceStatus('🎙️ Mic ON — Speak now. Click red 🎤 button again to stop.');
             };
 
             recognition.onresult = (event) => {
@@ -1977,7 +1989,7 @@
 
             recognition.onerror = (event) => {
                 if (event.error === 'not-allowed') {
-                    alert('मायक्रोफोन परवानगी द्या.');
+                    alert('Please allow microphone permission.');
                     stopAnyVoice();
                 }
             };
@@ -2138,7 +2150,7 @@
                 if (tbody.rows.length > 0) {
                     const lastRow = tbody.rows[tbody.rows.length - 1];
                     deleteRow(lastRow.querySelector('.delete-row-btn'));
-                    setVoiceStatus('🗑️ शेवटची ओळ काढून टाकली.');
+                    setVoiceStatus('🗑️ Last row removed.');
                 }
                 return;
             }
@@ -2154,7 +2166,7 @@
                         const possibleWork = restoreProtectedTerms(words.slice(2).join(' '));
                         document.getElementById('custName').value = possibleName;
                         addRow(possibleWork, trailingServiceMatch[2], true);
-                        setVoiceStatus(`✅ नाव: "${possibleName}" | तपशील: "${possibleWork}" → रक्कम: ₹${trailingServiceMatch[2]}`);
+                        setVoiceStatus(`✅ Customer Name: "${possibleName}" | Item: "${possibleWork}" → ₹${trailingServiceMatch[2]}`);
                         return;
                     }
                 }
@@ -2162,7 +2174,7 @@
                 if (cleanName) {
                     document.getElementById('custName').value = cleanName;
                     persistDraftState();
-                    setVoiceStatus(`✅ ग्राहकाचे नाव नोंदवले: "${cleanName}"`);
+                    setVoiceStatus(`✅ Customer Name saved: "${cleanName}"`);
                     return;
                 }
             }
@@ -2173,7 +2185,7 @@
                 if (digits.length >= 10) {
                     document.getElementById('custPhone').value = digits;
                     persistDraftState();
-                    setVoiceStatus(`✅ मोबाईल नंबर नोंदवला: ${digits}`);
+                    setVoiceStatus(`✅ Mobile Number saved: ${digits}`);
                     return;
                 }
             }
@@ -2181,7 +2193,7 @@
             if (pureDigits.length === 10 && normalized.replace(/[\d\s\-]/g, '').length === 0) {
                 document.getElementById('custPhone').value = pureDigits;
                 persistDraftState();
-                setVoiceStatus(`✅ मोबाईल नंबर नोंदवला: ${pureDigits}`);
+                setVoiceStatus(`✅ Mobile Number saved: ${pureDigits}`);
                 return;
             }
 
@@ -2192,7 +2204,7 @@
                     document.getElementById('paidAmountInput').value = paidVal;
                     calculateTotals();
                     persistDraftState();
-                    setVoiceStatus(`✅ जमा रक्कम नोंदवली: ₹${paidVal.toFixed(2)} (बाकी रक्कम अपडेट झाली)`);
+                    setVoiceStatus(`✅ जमा रक्कम (Paid) नोंदवली: ₹${paidVal.toFixed(2)}`);
                     return;
                 }
             }
@@ -2215,12 +2227,12 @@
                         lastRow.querySelector('.amount-input').value = amtVal;
                         calculateTotals();
                         persistDraftState();
-                        setVoiceStatus(`✅ "${lastDesc}" च्या पुढे रक्कम ₹${amtVal} नोंदवली!`);
+                        setVoiceStatus(`✅ "${lastDesc}" → Amount: ₹${amtVal}`);
                         return;
                     }
                 }
-                addRow('इतर सेवा', amtVal, true);
-                setVoiceStatus(`✅ रक्कम नोंदवली: ₹${amtVal}`);
+                addRow('Service Charge', amtVal, true);
+                setVoiceStatus(`✅ Amount added: ₹${amtVal}`);
                 return;
             }
 
@@ -2263,7 +2275,7 @@
                 refreshSerialNumbers();
                 calculateTotals();
                 persistDraftState();
-                setVoiceStatus(`✅ वेगळे केले: ${items.map(i => `तपशील: "${i.desc}" | रक्कम: ₹${i.amount}`).join(' • ')}`);
+                setVoiceStatus(`✅ Added: ${items.map(i => `Description: "${i.desc}" | Amount: ₹${i.amount}`).join(' • ')}`);
                 return;
             }
 
@@ -2275,7 +2287,7 @@
                 if (!currentCustName && wordCount >= 2 && wordCount <= 3 && !looksLikeServiceWork(pureWords)) {
                     document.getElementById('custName').value = pureWords;
                     persistDraftState();
-                    setVoiceStatus(`✅ ग्राहकाचे नाव ओळखले: "${pureWords}" — आता काम आणि रक्कम बोला.`);
+                    setVoiceStatus(`✅ Customer Name detected: "${pureWords}" — आता काम आणि रक्कम बोला.`);
                     return;
                 }
 
@@ -2287,15 +2299,14 @@
                 }
                 refreshSerialNumbers();
                 persistDraftState();
-                setVoiceStatus(`✅ काम (Description) लिहिले: "${pureWords}" — आता या कामाचे किती पैसे झाले ते बोला.`);
+                setVoiceStatus(`✅ Description: "${pureWords}" — आता रक्कम बोला.`);
             }
         }
 
-        // Generates clean A4-proportioned PDF from both Mobile and Laptop screens
         async function generatePDFFile() {
             const element = document.getElementById('invoiceCaptureArea');
             const custName = (document.getElementById('custName').value.trim() || 'Customer').replace(/\s+/g, '_');
-            const fileName = `Hisob_Bill_${custName}.pdf`;
+            const fileName = `Bill_${custName}.pdf`;
 
             element.classList.add('export-mode');
 
@@ -2366,16 +2377,16 @@
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-            const custName = document.getElementById('custName').value.trim() || 'ग्राहक';
+            const custName = document.getElementById('custName').value.trim() || 'Customer';
             const rawPhone = document.getElementById('custPhone').value.replace(/\D/g, '');
             const { totalBill, paidAmount, balanceDue } = calculateTotals();
 
             const messageText =
-                `कस्टमर हिशोब बिल (${custName})\n` +
-                `एकूण रक्कम: ${formatINR(totalBill)}\n` +
-                `जमा रक्कम: - ${formatINR(paidAmount)}\n` +
-                `बाकी रक्कम: ${formatINR(balanceDue)}\n` +
-                `(PDF बिल "${fileName}" डाउनलोड झाले आहे.)`;
+                `Customer Bill Statement (${custName})\n` +
+                `Total Bill: ${formatINR(totalBill)}\n` +
+                `जमा रक्कम (Paid): - ${formatINR(paidAmount)}\n` +
+                `एकूण बाकी रक्कम (Balance Due): ${formatINR(balanceDue)}\n` +
+                `(PDF "${fileName}" downloaded.)`;
 
             const waUrl = rawPhone.length >= 10
                 ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(messageText)}`
