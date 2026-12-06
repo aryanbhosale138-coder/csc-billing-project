@@ -1040,7 +1040,8 @@
             if (typeof firebase.analytics === 'function') firebase.analytics();
         } catch (e) {}
 
-        const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.firebaseio.com";
+        // Exact Firebase Realtime Database URL (Singapore asia-southeast1)
+        const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 
         const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v1';
         const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v1';
@@ -1681,7 +1682,6 @@
             );
         }
 
-        // Detects if user spoke a Paid/Advance payment (e.g., "500 दिले", "जमा 500", "paid 500")
         function checkPaidPaymentVoice(normalizedText) {
             const paidPattern = /(?:जमा|दिले|दिलं|दिली|पावती\s*जमा|paid|advance|deposit|jama)\s*(?:रक्कम|रुपये|rs\.?|₹)?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:रुपये|₹|rs\.?)?\s*(?:जमा|दिले|दिलं|दिली|paid|advance|jama)/i;
             const match = normalizedText.match(paidPattern);
@@ -1692,14 +1692,12 @@
             return null;
         }
 
-        // Accepts ANY spoken description + ANY number in Marathi or English
         function handleUniversalVoiceCommand(rawTranscript, statusBanner) {
             const converted = convertAllNumbersToDigits(rawTranscript)
                 .replace(/,/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            // 1. Check if this utterance is a "Paid / Advance" amount
             const paidAmt = checkPaidPaymentVoice(converted);
             if (paidAmt !== null) {
                 document.getElementById('paidAmountInput').value = paidAmt;
@@ -1709,7 +1707,6 @@
                 return;
             }
 
-            // 2. Clean currency/filler words so numbers stand out cleanly
             const cleanedForParse = converted
                 .replace(/₹|रुपये|रुपया|रु\.?|rs\.?|rupees|rupee/gi, ' ')
                 .replace(/\b(for|only|and|sathi|amount|charges?|charge)\b/gi, ' ')
@@ -1718,7 +1715,6 @@
                 .trim();
 
             const items = [];
-            // Match [any text] + [number] (e.g., "पीक विमा 120", "xerox 50", "इन्कम सर्टिफिकेट 250")
             const regex = /([^\d]+?)\s*(\d+(?:\.\d+)?)/g;
             let m;
             while ((m = regex.exec(cleanedForParse)) !== null) {
@@ -1743,13 +1739,11 @@
                 persistDraftState();
                 statusBanner.textContent = `🎙️ नोंदवले: ${items.map(i => `${i.desc} = ₹${i.amount}`).join(', ')}`;
             } else {
-                // If only words were spoken without a number, put in description
                 addRow(rawTranscript, '', true);
                 statusBanner.textContent = `🎙️ तपशील नोंदवला: "${rawTranscript}"`;
             }
         }
 
-        // Generates PDF Blob/File so it can be shared directly via WhatsApp
         async function generatePDFFile() {
             const element = document.getElementById('invoiceCaptureArea');
             const custName = (document.getElementById('custName').value.trim() || 'Customer').replace(/\s+/g, '_');
@@ -1795,7 +1789,6 @@
 
             const shareText = `कस्टमर हिशोब बिल (${custName})\nएकूण रक्कम: ${formatINR(totalBill)}\nजमा रक्कम: - ${formatINR(paidAmount)}\nबाकी रक्कम: ${formatINR(balanceDue)}`;
 
-            // Direct PDF file share on supported mobile/desktop browsers (e.g. Android Chrome -> WhatsApp)
             if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
                 try {
                     await navigator.share({
@@ -1809,7 +1802,6 @@
                 }
             }
 
-            // Fallback: Download PDF + open WhatsApp chat
             const url = URL.createObjectURL(pdfFile);
             const a = document.createElement('a');
             a.href = url;
