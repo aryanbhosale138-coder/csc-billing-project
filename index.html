@@ -31,9 +31,19 @@ body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-directi
 .sbar input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;font-size:16px}
 .sbar select{padding:10px;border-radius:8px;border:1px solid var(--bd);font-size:15px}
 .slist{padding:18px 24px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto}
-.scard{border:1px solid var(--bd);border-radius:8px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) 506px;align-items:center;gap:12px;flex-shrink:0}
-.scard h3{font-size:16px;color:var(--navy);margin-bottom:4px;overflow-wrap:anywhere}.scard p{font-size:13px;color:var(--mut);overflow-wrap:anywhere}.sno{display:inline-block;min-width:34px;color:var(--mut);font-size:12px;font-weight:800;margin-right:4px}
-.sact{display:grid;grid-template-columns:130px 96px 84px 112px 52px;gap:8px;align-items:center}.sact .btn{width:100%;padding:12px 4px}.samt{font-size:15px;font-weight:800;text-align:right;white-space:nowrap}
+.slist{scrollbar-gutter:stable}
+.scard{border:1px solid var(--bd);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) 170px 96px 88px 112px 52px;align-items:center;column-gap:8px;row-gap:10px}
+.scard .sinfo{min-width:0;padding-right:6px}
+.scard h3{font-size:16px;color:var(--navy);margin-bottom:4px;overflow-wrap:anywhere}.scard h3 small{font-size:12px;white-space:nowrap}
+.scard p{font-size:13px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+.scard .samt{font-size:15px;font-weight:800;text-align:right;white-space:nowrap;padding-right:6px}
+.scard .btn{width:100%;padding:10px 6px;min-height:44px;font-size:14px;white-space:nowrap}
+.scard .slot{display:block;min-height:1px}
+@media (max-width:820px){
+  .scard{grid-template-columns:1fr 1fr 1.2fr 52px}
+  .scard .sinfo,.scard .samt{grid-column:1/-1;padding-right:0}
+  .scard .samt{text-align:left}
+}
 #billingSection{width:100%;display:none;flex-direction:column;align-items:center}
 .toolbar{width:100%;max-width:960px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;margin-bottom:14px;border:1px solid var(--bd)}
 .trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -43,7 +53,7 @@ body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-directi
 .bvoice{flex:1;min-width:240px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 22px;min-height:54px;border:none;border-radius:9px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(79,70,229,.32)}
 .bvoice.listening{background:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.015)}}
-.acts{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.acts{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .btn{padding:12px 16px;min-height:48px;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .b-back{background:#e2e8f0;color:var(--tx)}.b-save{background:var(--grn);color:#fff}.b-del{background:var(--red);color:#fff}.b-dng{background:#fee2e2;color:var(--red)}.b-pri{background:var(--navy);color:#fff}.b-wa{background:var(--wa);color:#fff}.b-out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.b-call{background:#0284c7;color:#fff;text-decoration:none}
 #voiceStatus{width:100%;max-width:960px;background:#fef3c7;color:#92400e;padding:12px 16px;border-radius:9px;margin-bottom:12px;font-size:14px;font-weight:600;text-align:center;display:none;border:1.5px solid var(--gold);line-height:1.5}
@@ -100,10 +110,9 @@ tbody td .iwm input{padding-right:36px}
 .foot{background:#f8fafc;padding:13px 30px;border-top:1px solid var(--bd);text-align:center;font-size:12.5px;color:var(--mut)}
 .mir{display:block;width:100%;font-family:'Noto Sans Devanagari','Segoe UI',sans-serif!important;font-size:15px;font-weight:600;line-height:1.75!important;padding:4px 2px!important;color:var(--tx);white-space:normal!important;overflow-wrap:break-word!important}
 @media(max-width:768px){
-.scard{grid-template-columns:1fr}.sact{grid-template-columns:1fr 1fr 1fr 52px;gap:6px}.sact .samt{grid-column:1/-1;text-align:left}.sact .btn{font-size:13.5px;padding:10px 2px}
 body{padding:8px}.home{margin-top:10px}.top,.sbar,.slist{padding:12px 14px}.toolbar{padding:12px}.trow{flex-direction:column;align-items:stretch}
 .vc{width:100%;flex-direction:column;align-items:stretch}.vc select{width:100%}.bvoice{width:100%;min-height:56px}
-.acts{grid-template-columns:repeat(2,1fr);gap:8px}.acts .btn:last-child{grid-column:1/-1}.banner{padding:18px 16px;flex-direction:column;gap:12px}.cinfo h1{font-size:20px}
+.acts{grid-template-columns:repeat(2,1fr);gap:8px}.banner{padding:18px 16px;flex-direction:column;gap:12px}.cinfo h1{font-size:20px}
 .badge{text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}.badge h2{font-size:18px;margin:0}
 .strip{padding:10px 16px}.kpis{padding:12px 14px 4px;gap:8px}.kpi{padding:10px 8px;text-align:center}.kpi .t{font-size:11px}.kpi .v{font-size:14.5px}
 .cust{padding:14px 16px;grid-template-columns:1fr;gap:12px}.th{padding:14px 16px 4px}.chips{padding:4px 16px 0}.tw{padding:8px 10px}
@@ -165,7 +174,6 @@ thead th{padding:9px 6px;font-size:12px}th.sr{width:44px}th.amt{width:108px}th.d
       <button class="btn b-del" onclick="deleteCurrentBillFromEditor()">🗑️ Delete</button>
       <button class="btn b-out" onclick="downloadBillJPG()">🖼️ Download JPG</button>
       <button class="btn b-wa" onclick="shareJPGOnWhatsApp()">📲 Share on WhatsApp</button>
-      <button class="btn b-out" onclick="shareJPGOnWhatsApp(true)">📤 Share Image Only</button>
     </div>
   </div>
   <div id="voiceStatus"><span id="voiceMainMsg"></span><span id="voiceInterimText"></span></div>
@@ -252,9 +260,6 @@ let allSavedBills = [], currentEditingBillId = null, calendarInstance = null, di
 const $ = id => document.getElementById(id);
 const r2 = n => Math.round(n * 100) / 100;
 const PENDING_KEY = 'csc_pending_sync_v1';
-// fixed order = order of creation (newest bill on top); editing an old bill never moves it
-const createdOf = b => { const m = /^bill_(\d+)/.exec((b && b.id) || ''); return m ? +m[1] : ((b && b.updatedAt) || 0); };
-const byCreated = (a, b) => createdOf(b) - createdOf(a) || (a.id < b.id ? 1 : -1);
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 function fbFetch(path, opt = {}, ms = 8000) {   // Firebase REST call with timeout (never hangs offline)
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
@@ -399,7 +404,7 @@ async function _fetchAllBills(deep) {
     const data = await res.json(), pend = getPending(), map = new Map();
     (data ? Object.values(data) : []).forEach(b => { if (b && b.id && pend[b.id] !== 'del' && !delIds.has(b.id)) map.set(b.id, b); });
     allSavedBills.forEach(b => { if (b && b.id && !delIds.has(b.id) && (pend[b.id] === 'put' || (b.updatedAt || 0) >= t0)) map.set(b.id, b); });
-    allSavedBills = [...map.values()].sort(byCreated);
+    allSavedBills = [...map.values()].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     lsSet(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
     FB.read = true; FB.why = '';
     if (deep || FB.write === null) await testWrite();
@@ -411,7 +416,7 @@ async function _fetchAllBills(deep) {
 }
 function loadBillsFromLocal() {
   try { allSavedBills = JSON.parse(localStorage.getItem(BILLS_LOCAL_KEY)) || []; } catch (e) { allSavedBills = []; }
-  allSavedBills.sort(byCreated);
+  allSavedBills.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 function collectEditor() {
   const rows = [];
@@ -476,18 +481,25 @@ function renderSavedBillsList() {
     return !q || String(b.custName || '').toLowerCase().includes(q) || String(b.custPhone || '').includes(q) || String(b.billDate || '').includes(q);
   });
   if (!list.length) { $('savedBillsList').innerHTML = '<p style="text-align:center;color:var(--mut);padding:28px">No saved bills found.</p>'; return; }
-  const serial = new Map([...allSavedBills].sort((a, b) => createdOf(a) - createdOf(b) || (a.id < b.id ? -1 : 1)).map((b, i) => [b.id, i + 1]));   // #1 = oldest bill
-  $('savedBillsList').innerHTML = list.map(b => {
-    const bl = billBal(b), id = escapeHtml(b.id), st = bl > 0 ? ((+b.paidAmount || 0) > 0 ? '🟠 Partial' : '🔴 Unpaid') : '🟢 Paid';
-    const canRemind = bl > 0 && String(b.custPhone || '').replace(/\D/g, '').length >= 10;
-    return `<div class="scard"><div><h3><span class="sno">#${serial.get(b.id)}</span><span class="nm">${escapeHtml(b.custName)}</span> <small>${st}</small></h3>
-      <p>📅 ${escapeHtml(b.billDate)} | 📞 ${escapeHtml(b.custPhone) || 'No Number'} | Total: ${formatINR(+b.totalAmount || 0)} | Paid: ${formatINR(+b.paidAmount || 0)}</p></div>
-      <div class="sact"><span class="samt" style="color:${bl > 0 ? 'var(--red)' : 'var(--grn)'}">Balance: ${formatINR(bl)}</span>
+  const box = $('savedBillsList'), keepTop = box.scrollTop;
+  box.innerHTML = list.map(b => {
+    const bl = billBal(b), id = escapeHtml(b.id), paid = +b.paidAmount || 0, st = bl > 0 ? (paid > 0 ? '🟠 Partial' : '🔴 Unpaid') : '🟢 Paid';
+    const call = telLink(b.custPhone) || '<span class="slot"></span>';
+    const remind = (bl > 0 && b.custPhone) ? `<button class="btn b-wa" onclick="remindCustomer('${id}')">💬 Remind</button>` : '<span class="slot"></span>';
+    return `<div class="scard">
+      <div class="sinfo"><h3>${escapeHtml(b.custName)} <small>${st}</small></h3>
+        <p>📅 ${escapeHtml(b.billDate)} | 📞 ${escapeHtml(b.custPhone) || 'No Number'}</p>
+        <p>Total: ${formatINR(+b.totalAmount || 0)} | Paid: ${formatINR(paid)}</p></div>
+      <span class="samt" style="color:${bl > 0 ? 'var(--red)' : 'var(--grn)'}">Balance: ${formatINR(bl)}</span>
       <button class="btn b-pri" onclick="loadBillForEdit('${id}')">👁️ Open</button>
-      ${telLink(b.custPhone) || '<span></span>'}
-      ${canRemind ? `<button class="btn b-wa" onclick="remindCustomer('${id}')">💬 Remind</button>` : '<span></span>'}
-      <button class="btn b-dng" onclick="deleteSavedBill('${id}')">🗑️</button></div></div>`;
+      ${call}
+      ${remind}
+      <button class="btn b-dng" onclick="deleteSavedBill('${id}')">🗑️</button></div>`;
   }).join('');
+  box.scrollTop = keepTop;
+}
+function statementMsg(name, total, paid, bal) {
+  return `Customer Bill Statement - ${name}\nTotal Bill: ${formatINR(total)}\nPaid Amount (जमा): - ${formatINR(paid)}\nBalance Due (बाकी): ${formatINR(bal)}`;
 }
 function remindCustomer(id) {
   const b = allSavedBills.find(x => x.id === id); if (!b) return;
@@ -871,25 +883,25 @@ function toast(msg, ms = 9000) {
   t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:#0f294a;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;z-index:10000;box-shadow:0 6px 20px rgba(0,0,0,.3);text-align:center';
   t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms);
 }
-async function shareJPGOnWhatsApp(native = false) {   // default = customer's chat opens directly with the message; image is ready to send
+async function shareJPGOnWhatsApp() {
   stopAnyVoice(); saveCurrentBillToDatabase(true);
   const mobile = isMobile(), custName = $('custName').value.trim() || 'Customer', rawPhone = $('custPhone').value.replace(/\D/g, '');
   const { totalBill, paidAmount, balanceDue } = calculateTotals(), msg = statementMsg(custName, totalBill, paidAmount, balanceDue);
   const url = rawPhone.length >= 10 ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
   let img = (imgCache && imgCache.sig === billSig()) ? imgCache : null;   // ready image → share starts inside the same tap (no extra click)
-  const pop = (!native && !img) ? window.open('', '_blank') : null;        // reserve the tab now so popup-blockers stay quiet
+  const pop = (!mobile && !img) ? window.open('', '_blank') : null;       // desktop: reserve the tab now so popup-blockers stay quiet
   if (!img) { toast('⏳ इमेज तयार होत आहे...', 4000); try { img = await generateBillImageFiles(); } catch (e) { if (pop) pop.close(); alert('इमेज तयार झाली नाही: ' + e.message); return; } }
   const { jpgBlob, pngBlob, jpgFile, fileName } = img;
-  if (native && navigator.canShare && navigator.canShare({ files: [jpgFile] })) {   // only when 'Share Image Only' is pressed
+  if (mobile && navigator.canShare && navigator.canShare({ files: [jpgFile] })) {
     try { await navigator.share({ files: [jpgFile], title: `Bill - ${custName}`, text: msg }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; if (e && e.name === 'NotAllowedError') { await offerShare(jpgFile, msg, `Bill - ${custName}`); return; } }
   }
-  // default: image is saved on the device AND copied, then the customer's own chat opens with the statement message
-  triggerImmediateDownload(jpgBlob, fileName);
+  // desktop (or phone without file-share): image → clipboard, customer's own chat opens directly
   let copied = false;
   try { if (navigator.clipboard && window.ClipboardItem && pngBlob) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]); copied = true; } } catch (e) {}
+  if (!copied) triggerImmediateDownload(jpgBlob, fileName);
   if (pop) pop.location.href = url; else { const w = window.open(url, '_blank'); if (!w) window.location.href = url; }
-  toast(mobile ? '✅ बिल इमेज फोनमध्ये सेव्ह झाली. चॅटमध्ये 📎 दाबून ती इमेज निवडा आणि Send करा.' : (copied ? '✅ बिल इमेज कॉपी झाली. चॅटमध्ये Ctrl+V दाबा, मग Send.' : '✅ बिल इमेज डाउनलोड झाली. चॅटमध्ये 📎 वरून जोडा.'));
+  toast(copied ? '✅ बिल इमेज कॉपी झाली. WhatsApp चॅटमध्ये Ctrl+V (मोबाईलवर Paste) दाबा, मग Send.' : '✅ बिल इमेज डाउनलोड झाली. WhatsApp चॅटमध्ये 📎 वरून जोडा.');
 }
 </script>
 </body>
