@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Customer Bill / Statement - Digital Seva Kendra</title>
 
-    <!-- Google Font for Crisp Marathi Devanagari & English Rendering -->
+    <!-- Google Font for Crisp English & Unbroken Marathi Devanagari Rendering -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Noto Sans Devanagari', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -835,7 +835,7 @@
             line-height: 1.5;
         }
 
-        /* Mirror Span for Clean Unbroken Marathi & English JPG Export */
+        /* Mirror Span for Crisp Unbroken JPG Export */
         .img-mirror-span {
             display: block;
             width: 100%;
@@ -1061,7 +1061,7 @@
             }
         }
 
-        /* ================= CLEAN UNBROKEN DEVANAGARI JPG EXPORT MODE ================= */
+        /* ================= CLEAN UNBROKEN JPG EXPORT MODE ================= */
         .export-mode {
             width: 820px !important;
             max-width: 820px !important;
@@ -1225,12 +1225,12 @@
                 <button class="btn btn-delete-top" onclick="deleteCurrentBillFromEditor()">🗑️ Delete</button>
                 <button class="btn btn-outline" onclick="downloadBillJPG()">🖼️ Download JPG</button>
                 <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
-                <button class="btn btn-whatsapp" onclick="shareJPGOnWhatsApp()">📲 WhatsApp JPG</button>
+                <button class="btn btn-whatsapp" onclick="shareJPGOnWhatsApp()">📲 Share on WhatsApp</button>
             </div>
         </div>
 
         <div id="voiceStatus">
-            <span id="voiceMainMsg">🎙️ AI Smart Voice ON — ग्राहकाचे नाव, काम किंवा हजारपर्यंत कोणतीही रक्कम बोला.</span>
+            <span id="voiceMainMsg">🎙️ Smart Voice ON — Speak customer name, service item, or amount (मराठी / English).</span>
             <span id="voiceInterimText"></span>
         </div>
 
@@ -1254,21 +1254,21 @@
             <div class="account-strip">
                 <div class="account-pill">Account Type: Customer</div>
                 <div class="voice-tip-text">
-                    🎙️ बोला: <em>"रमेश पाटील"</em> • <em>"पीक विमा बाराशे"</em> • <em>"पॅन कार्ड दीड हजार"</em> • <em>"500 दिले"</em>
+                    🎙️ Say: <em>"Ramesh Patil"</em> • <em>"Pan Card 1500"</em> • <em>"पीक विमा बाराशे"</em> • <em>"500 Paid"</em>
                 </div>
             </div>
 
             <section class="kpi-summary-grid">
                 <div class="kpi-card">
-                    <div class="kpi-title">Total Bill (एकूण बिल)</div>
+                    <div class="kpi-title">Total Bill</div>
                     <div class="kpi-val" id="kpiTotalBill">₹0.00</div>
                 </div>
                 <div class="kpi-card paid">
-                    <div class="kpi-title">जमा रक्कम (Paid)</div>
+                    <div class="kpi-title">Paid Amount (जमा)</div>
                     <div class="kpi-val" id="kpiPaidAmount">- ₹0.00</div>
                 </div>
                 <div class="kpi-card balance">
-                    <div class="kpi-title">एकूण बाकी रक्कम (Balance Due)</div>
+                    <div class="kpi-title">Balance Due (बाकी)</div>
                     <div class="kpi-val" id="kpiBalanceDue">₹0.00</div>
                 </div>
             </section>
@@ -1312,13 +1312,13 @@
                     <tfoot>
                         <tr class="summary-row">
                             <td>—</td>
-                            <td>Total Amount (एकूण रक्कम)</td>
+                            <td>Total Amount</td>
                             <td style="text-align: right;" id="footTotalAmount">₹0.00</td>
                             <td class="delete-cell no-print"></td>
                         </tr>
                         <tr class="summary-row paid-row">
                             <td>—</td>
-                            <td>वजा: जमा रक्कम (Paid Amount)</td>
+                            <td>Less: Paid Amount (जमा)</td>
                             <td style="text-align: right;">
                                 <div class="paid-inline-wrap">
                                     <span>-₹</span>
@@ -1329,7 +1329,7 @@
                         </tr>
                         <tr class="summary-row balance-row">
                             <td>—</td>
-                            <td>एकूण बाकी रक्कम (Balance Due)</td>
+                            <td>Balance Due (बाकी)</td>
                             <td style="text-align: right;" id="footBalanceAmount">₹0.00</td>
                             <td class="delete-cell no-print"></td>
                         </tr>
@@ -1353,9 +1353,9 @@
                 </div>
 
                 <div class="summary-box">
-                    <div class="line">Total Bill (एकूण बिल): <strong id="boxTotalBill">₹0.00</strong></div>
-                    <div class="line">जमा रक्कम (Paid): <strong id="boxPaidAmount">- ₹0.00</strong></div>
-                    <div class="line" style="margin-top: 8px; color: #fde68a; font-weight: 700;">एकूण बाकी रक्कम (Balance Due)</div>
+                    <div class="line">Total Bill: <strong id="boxTotalBill">₹0.00</strong></div>
+                    <div class="line">Paid Amount (जमा): <strong id="boxPaidAmount">- ₹0.00</strong></div>
+                    <div class="line" style="margin-top: 8px; color: #fde68a; font-weight: 700;">Balance Due (बाकी)</div>
                     <div class="total-value" id="boxBalanceDue">₹0.00</div>
                     <div class="note">Customer Bill Statement • All amounts in INR (₹)</div>
                 </div>
@@ -1547,7 +1547,7 @@
                     }
                 } catch (e) {}
             } else {
-                alert('Contacts button works on mobile browsers (e.g., Android Chrome). Please type the number.');
+                alert('Contacts picker is supported on mobile browsers (Android Chrome). Please enter the number manually.');
             }
         }
 
@@ -1560,11 +1560,11 @@
                 allSavedBills = data ? Object.values(data) : [];
                 allSavedBills.sort((a, b) => b.updatedAt - a.updatedAt);
                 localStorage.setItem(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
-                badge.textContent = '☁️ Firebase Connected (csc-bill-753d6)';
+                badge.textContent = '☁️ Firebase Connected';
                 badge.style.color = '#6ee7b7';
             } catch (err) {
                 loadBillsFromLocal();
-                badge.textContent = '📱 Local Mode • Check internet or Firebase Rules';
+                badge.textContent = '📱 Local Mode • Check Internet Connection';
                 badge.style.color = '#fde68a';
             }
             document.getElementById('savedCountBadge').textContent = allSavedBills.length;
@@ -1577,7 +1577,7 @@
         }
 
         async function saveCurrentBillToDatabase(silent = false) {
-            const custName = document.getElementById('custName').value.trim() || 'Customer (Unnamed)';
+            const custName = document.getElementById('custName').value.trim() || 'Customer';
             const custPhone = document.getElementById('custPhone').value.trim();
             const billDate = document.getElementById('billDate').value;
             const totals = calculateTotals();
@@ -1591,7 +1591,7 @@
             });
 
             if (rows.length === 0 && paidAmount === 0) {
-                if (!silent) alert('Please enter at least one item/amount or paid amount.');
+                if (!silent) alert('Please enter at least one item or paid amount.');
                 return;
             }
 
@@ -1626,7 +1626,7 @@
                 if (!res.ok) throw new Error('Firebase write error');
                 if (!silent) alert('✅ Bill saved and synced to Firebase!');
             } catch (err) {
-                if (!silent) alert('✅ Bill saved locally (will sync to Firebase when online).');
+                if (!silent) alert('✅ Bill saved locally (will sync when online).');
             }
         }
 
@@ -1877,7 +1877,7 @@
         }
 
         // =========================================================================
-        // ADVANCED AI-STYLE MARATHI + ENGLISH SMART VOICE ASSISTANT ENGINE
+        // SMART VOICE ASSISTANT ENGINE (ENGLISH + MARATHI SUPPORT)
         // =========================================================================
         let voiceState = {
             recognition: null,
@@ -1943,7 +1943,7 @@
             recognition.onstart = () => {
                 btnElement.classList.add('listening');
                 btnElement.innerHTML = '⏹️ Stop Assistant';
-                setVoiceStatus('🎙️ AI Smart Voice ON — ग्राहकाचे नाव, काम किंवा हजारपर्यंत कोणतीही रक्कम बोला.');
+                setVoiceStatus('🎙️ Smart Voice ON — Speak customer name, service item, or amount (मराठी / English).');
             };
 
             recognition.onresult = (event) => {
@@ -2185,8 +2185,8 @@
 
         function restoreProtectedTerms(str) {
             return str
-                .replace(/__SATBARA__/g, 'सातबारा (7/12)')
-                .replace(/__AATH_A__/g, 'आठ अ (8A)');
+                .replace(/__SATBARA__/g, '7/12 Extract (सातबारा)')
+                .replace(/__AATH_A__/g, '8A Extract (आठ अ)');
         }
 
         function looksLikeServiceWork(text) {
@@ -2259,7 +2259,7 @@
                     document.getElementById('paidAmountInput').value = paidVal;
                     calculateTotals();
                     persistDraftState();
-                    setVoiceStatus(`✅ जमा रक्कम (Paid) नोंदवली: ₹${paidVal.toFixed(2)}`);
+                    setVoiceStatus(`✅ Paid Amount (जमा) updated: ₹${paidVal.toFixed(2)}`);
                     return;
                 }
             }
@@ -2330,7 +2330,7 @@
                 refreshSerialNumbers();
                 calculateTotals();
                 persistDraftState();
-                setVoiceStatus(`✅ Added: ${items.map(i => `Description: "${i.desc}" | Amount: ₹${i.amount}`).join(' • ')}`);
+                setVoiceStatus(`✅ Added: ${items.map(i => `${i.desc} → ₹${i.amount}`).join(' • ')}`);
                 return;
             }
 
@@ -2342,7 +2342,7 @@
                 if (!currentCustName && wordCount >= 2 && wordCount <= 3 && !looksLikeServiceWork(pureWords)) {
                     document.getElementById('custName').value = pureWords;
                     persistDraftState();
-                    setVoiceStatus(`✅ Customer Name detected: "${pureWords}" — आता काम आणि रक्कम बोला.`);
+                    setVoiceStatus(`✅ Customer Name: "${pureWords}" — Now speak service item & amount.`);
                     return;
                 }
 
@@ -2354,12 +2354,12 @@
                 }
                 refreshSerialNumbers();
                 persistDraftState();
-                setVoiceStatus(`✅ Description: "${pureWords}" — आता रक्कम बोला.`);
+                setVoiceStatus(`✅ Description: "${pureWords}" — Now speak the amount.`);
             }
         }
 
-        // Generates high-resolution JPG image without breaking Marathi Devanagari characters
-        async function generateJPGFile() {
+        // Generates crisp, high-resolution JPG & PNG blobs without breaking Marathi or English characters
+        async function generateBillImageFiles() {
             if (document.fonts && document.fonts.ready) {
                 await document.fonts.ready;
             }
@@ -2397,8 +2397,7 @@
                 swappedInputs.push({ inp, span });
             });
 
-            // Small frame delay so browser completes font shaping before capture
-            await new Promise(r => setTimeout(r, 80));
+            await new Promise(r => setTimeout(r, 60));
 
             const canvas = await html2canvas(element, {
                 scale: 2.5,
@@ -2410,7 +2409,6 @@
                 scrollY: 0
             });
 
-            // Restore live inputs immediately
             swappedInputs.forEach(({ inp, span }) => {
                 span.remove();
                 inp.style.display = '';
@@ -2418,7 +2416,10 @@
             element.classList.remove('export-mode');
 
             const jpgBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
-            return { jpgBlob, fileName };
+            const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            const jpgFile = new File([jpgBlob], fileName, { type: 'image/jpeg' });
+
+            return { jpgBlob, pngBlob, jpgFile, fileName };
         }
 
         function triggerImmediateDownload(blob, fileName) {
@@ -2437,40 +2438,63 @@
 
         async function downloadBillJPG() {
             stopAnyVoice();
-            const { jpgBlob, fileName } = await generateJPGFile();
+            const { jpgBlob, fileName } = await generateBillImageFiles();
             triggerImmediateDownload(jpgBlob, fileName);
         }
 
         async function shareJPGOnWhatsApp() {
             stopAnyVoice();
-            await saveCurrentBillToDatabase(true);
-            const { jpgBlob, fileName } = await generateJPGFile();
 
-            // 1. Immediately download the JPG image to device/computer
-            triggerImmediateDownload(jpgBlob, fileName);
+            // Save in background without blocking mobile browser's user-gesture share token
+            saveCurrentBillToDatabase(true);
+
+            const { jpgBlob, pngBlob, jpgFile, fileName } = await generateBillImageFiles();
 
             const custName = document.getElementById('custName').value.trim() || 'Customer';
             const rawPhone = document.getElementById('custPhone').value.replace(/\D/g, '');
             const { totalBill, paidAmount, balanceDue } = calculateTotals();
 
             const messageText =
-                `Customer Bill Statement (${custName})\n` +
+                `Customer Bill Statement - ${custName}\n` +
                 `Total Bill: ${formatINR(totalBill)}\n` +
-                `जमा रक्कम (Paid): - ${formatINR(paidAmount)}\n` +
-                `एकूण बाकी रक्कम (Balance Due): ${formatINR(balanceDue)}\n` +
-                `(Bill Image "${fileName}" downloaded.)`;
+                `Paid Amount (जमा): - ${formatINR(paidAmount)}\n` +
+                `Balance Due (बाकी): ${formatINR(balanceDue)}`;
+
+            // 1. Mobile Native Direct Image Share to WhatsApp (Android / iOS)
+            if (navigator.canShare && navigator.canShare({ files: [jpgFile] })) {
+                try {
+                    await navigator.share({
+                        files: [jpgFile],
+                        title: `Bill - ${custName}`,
+                        text: messageText
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            // 2. Desktop Fallback: Download JPG + Copy Image to Clipboard + Open Customer WhatsApp Chat
+            triggerImmediateDownload(jpgBlob, fileName);
+
+            try {
+                if (navigator.clipboard && window.ClipboardItem && pngBlob) {
+                    await navigator.clipboard.write([
+                        new ClipboardItem({ 'image/png': pngBlob })
+                    ]);
+                }
+            } catch (e) {}
 
             const waUrl = rawPhone.length >= 10
-                ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(messageText)}`
-                : `https://wa.me/?text=${encodeURIComponent(messageText)}`;
+                ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(messageText + '\n(Press Ctrl+V to paste the Bill Image)')}`
+                : `https://wa.me/?text=${encodeURIComponent(messageText + '\n(Press Ctrl+V to paste the Bill Image)')}`;
 
-            // 2. Short delay ensures browser starts the JPG download before opening customer's WhatsApp chat
             setTimeout(() => {
                 const win = window.open(waUrl, '_blank');
                 if (!win || win.closed || typeof win.closed === 'undefined') {
                     window.location.href = waUrl;
                 }
-            }, 450);
+            }, 400);
         }
 
         function escapeHtml(text) {
