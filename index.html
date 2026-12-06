@@ -2,7 +2,7 @@
 <html lang="mr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>कस्टमर हिशोब बिल / तपशील - Digital Seva Kendra</title>
 
     <!-- Modern Calendar UI (Flatpickr) -->
@@ -36,27 +36,28 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--light-bg);
             color: var(--text-dark);
-            padding: 15px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
         }
 
-        /* ================= HOME SCREEN ================= */
+        /* ================= 1. HOME SCREEN ================= */
         .home-container {
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             background: white;
             border-radius: 14px;
             box-shadow: 0 12px 30px rgba(15, 41, 74, 0.12);
             overflow: hidden;
-            margin-top: 25px;
+            margin-top: 24px;
             border: 1px solid var(--border-color);
             text-align: center;
         }
@@ -90,7 +91,7 @@
         }
 
         .home-buttons {
-            padding: 30px 24px;
+            padding: 28px 24px;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -98,6 +99,7 @@
 
         .big-nav-btn {
             padding: 17px;
+            min-height: 54px;
             border: none;
             border-radius: 10px;
             font-size: 17px;
@@ -126,12 +128,12 @@
             border: 2px solid var(--primary-navy);
         }
 
-        /* ================= SAVED BILLS VIEW ================= */
+        /* ================= 2. SAVED BILLS VIEW ================= */
         .history-container {
             width: 100%;
-            max-width: 840px;
+            max-width: 960px;
             background: white;
-            border-radius: 10px;
+            border-radius: 12px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
             border: 1px solid var(--border-color);
             overflow: hidden;
@@ -157,10 +159,10 @@
 
         .search-bar-box input {
             width: 100%;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 16px;
         }
 
         .saved-list {
@@ -168,7 +170,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            max-height: 70vh;
+            max-height: 72vh;
             overflow-y: auto;
         }
 
@@ -209,7 +211,7 @@
             margin-right: 6px;
         }
 
-        /* ================= BILLING EDITOR VIEW ================= */
+        /* ================= 3. BILLING EDITOR VIEW ================= */
         #billingSection {
             width: 100%;
             display: none;
@@ -219,10 +221,10 @@
 
         .toolbar {
             width: 100%;
-            max-width: 840px;
+            max-width: 960px;
             background: white;
             padding: 12px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             display: flex;
             justify-content: space-between;
@@ -233,13 +235,20 @@
             border: 1px solid var(--border-color);
         }
 
+        .toolbar-left {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
         .voice-controls {
             display: flex;
             align-items: center;
             gap: 8px;
             background: #eef2ff;
             padding: 6px 10px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid #c7d2fe;
             flex-wrap: wrap;
         }
@@ -251,10 +260,10 @@
         }
 
         .voice-controls select {
-            padding: 4px 8px;
-            border-radius: 4px;
+            padding: 6px 8px;
+            border-radius: 6px;
             border: 1px solid #a5b4fc;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             background: white;
         }
@@ -262,14 +271,16 @@
         .btn-smart-voice {
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: white;
-            padding: 8px 14px;
+            padding: 9px 14px;
+            min-height: 40px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
         }
@@ -281,7 +292,7 @@
 
         @keyframes pulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.02); }
             100% { transform: scale(1); }
         }
 
@@ -292,15 +303,17 @@
         }
 
         .btn {
-            padding: 8px 13px;
+            padding: 9px 13px;
+            min-height: 40px;
             border: none;
-            border-radius: 6px;
-            font-size: 13px;
+            border-radius: 7px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 5px;
         }
 
@@ -314,7 +327,7 @@
 
         #voiceStatus {
             width: 100%;
-            max-width: 840px;
+            max-width: 960px;
             background: #fef3c7;
             color: #92400e;
             padding: 11px 16px;
@@ -339,9 +352,9 @@
         /* ================= HISOB BILL CARD ================= */
         .invoice-container {
             width: 100%;
-            max-width: 840px;
+            max-width: 960px;
             background: #ffffff;
-            border-radius: 10px;
+            border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             overflow: hidden;
             border: 1px solid var(--border-color);
@@ -355,7 +368,7 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: 16px;
         }
 
         .center-info h1 {
@@ -392,7 +405,7 @@
             background: rgba(255, 255, 255, 0.18);
             border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 6px;
-            padding: 5px 10px;
+            padding: 6px 10px;
             cursor: pointer;
         }
 
@@ -400,9 +413,9 @@
             background: transparent;
             border: none;
             color: white;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 600;
-            width: 110px;
+            width: 105px;
             text-align: center;
             cursor: pointer;
             outline: none;
@@ -427,6 +440,11 @@
             font-size: 13.5px;
             font-weight: 700;
             color: var(--primary-navy);
+        }
+
+        .voice-tip-text {
+            font-size: 12.5px;
+            color: var(--text-muted);
         }
 
         /* 3-Card Summary Strip (Total / Paid / Balance) */
@@ -455,6 +473,7 @@
             font-size: 21px;
             font-weight: 800;
             color: var(--primary-navy);
+            word-break: break-word;
         }
 
         .kpi-card.paid .kpi-val {
@@ -470,13 +489,13 @@
             background-color: #ffffff;
             border-bottom: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
         }
 
         .input-group label {
             display: block;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--text-muted);
             margin-bottom: 5px;
@@ -490,10 +509,10 @@
 
         .input-with-mic input {
             width: 100%;
-            padding: 9px 36px 9px 12px;
+            padding: 10px 38px 10px 12px;
             border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-size: 14px;
+            border-radius: 6px;
+            font-size: 16px;
         }
 
         .mic-btn {
@@ -502,11 +521,11 @@
             background: #e0e7ff;
             color: var(--primary-navy);
             border: none;
-            width: 26px;
-            height: 26px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -520,7 +539,7 @@
 
         .phone-field-container {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             align-items: center;
         }
 
@@ -533,19 +552,20 @@
 
         .phone-input-wrap input {
             width: 100%;
-            padding: 9px 36px 9px 12px;
+            padding: 10px 38px 10px 12px;
             border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-size: 14px;
+            border-radius: 6px;
+            font-size: 16px;
         }
 
         .import-contact-btn {
             background-color: var(--secondary-blue);
             color: white;
             border: none;
-            padding: 9px 12px;
-            border-radius: 5px;
-            font-size: 13px;
+            padding: 10px 14px;
+            min-height: 42px;
+            border-radius: 6px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -573,12 +593,13 @@
 
         .table-wrapper {
             padding: 10px 30px 10px 30px;
-            overflow-x: auto;
+            width: 100%;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
         }
 
         thead th {
@@ -587,28 +608,28 @@
             border-top: 1px solid var(--border-color);
             border-bottom: 2px solid var(--border-color);
             text-align: left;
-            padding: 11px 12px;
+            padding: 11px 10px;
             font-size: 13px;
             font-weight: 700;
         }
 
         thead th.sr-col {
-            width: 65px;
+            width: 54px;
             text-align: center;
         }
 
         thead th.amt-col {
             text-align: right;
-            width: 160px;
+            width: 155px;
         }
 
         thead th.del-col {
-            width: 44px;
+            width: 42px;
             text-align: center;
         }
 
         tbody td {
-            padding: 8px 8px;
+            padding: 8px 6px;
             border-bottom: 1px solid #e2e8f0;
             vertical-align: middle;
         }
@@ -622,14 +643,14 @@
 
         tbody td input {
             width: 100%;
-            padding: 8px 10px;
+            padding: 9px 10px;
             border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            font-size: 14px;
+            border-radius: 6px;
+            font-size: 16px;
         }
 
         tbody td .desc-wrapper input {
-            padding-right: 34px;
+            padding-right: 36px;
         }
 
         .amount-input {
@@ -641,17 +662,18 @@
             background: #fee2e2;
             color: var(--danger);
             border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 16px;
         }
 
         .summary-row td {
             background-color: #f8fafc;
             font-weight: 700;
-            padding: 11px 12px;
+            padding: 11px 10px;
             font-size: 14px;
         }
 
@@ -668,15 +690,25 @@
             border-bottom: 2px solid var(--primary-navy);
         }
 
+        .paid-inline-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2px;
+            width: 100%;
+        }
+
         .paid-inline-input {
-            width: 120px !important;
+            width: 115px !important;
+            max-width: 100% !important;
             text-align: right !important;
-            padding: 5px 8px !important;
+            padding: 6px 8px !important;
+            font-size: 16px !important;
             font-weight: 800 !important;
             color: var(--success) !important;
             background: white !important;
             border: 1px solid #86efac !important;
-            border-radius: 4px !important;
+            border-radius: 6px !important;
         }
 
         .add-row-container {
@@ -732,9 +764,9 @@
         .upload-label {
             background-color: var(--secondary-blue);
             color: white;
-            padding: 7px 14px;
-            border-radius: 5px;
-            font-size: 12.5px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
         }
@@ -790,22 +822,221 @@
             word-break: break-word;
         }
 
-        @media (max-width: 720px) {
-            .kpi-summary-grid {
-                grid-template-columns: 1fr;
+        /* ================= MOBILE RESPONSIVE STYLES (PHONES) ================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
             }
-            .bottom-section {
-                grid-template-columns: 1fr;
+
+            .home-container {
+                margin-top: 10px;
             }
+
+            .home-header {
+                padding: 24px 16px;
+            }
+
+            .home-header h1 {
+                font-size: 21px;
+            }
+
+            .home-buttons {
+                padding: 20px 16px;
+            }
+
+            .section-topbar {
+                padding: 14px 14px;
+            }
+
+            .search-bar-box, .saved-list {
+                padding: 12px 14px;
+            }
+
+            .toolbar {
+                padding: 10px 12px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar-left {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .voice-controls {
+                flex: 1;
+                justify-content: space-between;
+            }
+
+            .btn-smart-voice {
+                width: 100%;
+                margin-top: 4px;
+            }
+
+            .action-buttons {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                width: 100%;
+            }
+
+            .action-buttons .btn-whatsapp {
+                grid-column: span 2;
+                font-size: 15px;
+                min-height: 44px;
+            }
+
+            .header-banner {
+                padding: 18px 16px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .center-info h1 {
+                font-size: 20px;
+            }
+
             .invoice-badge {
                 text-align: left;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+                border-top: 1px solid rgba(255, 255, 255, 0.18);
+                padding-top: 10px;
             }
+
+            .invoice-badge h2 {
+                font-size: 18px;
+                margin-bottom: 0;
+            }
+
+            .account-strip {
+                padding: 10px 16px;
+            }
+
+            /* Compact 3-column KPI strip on mobile so all 3 fit on one row */
+            .kpi-summary-grid {
+                padding: 12px 14px 4px 14px;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .kpi-card {
+                padding: 10px 8px;
+                text-align: center;
+            }
+
+            .kpi-card .kpi-title {
+                font-size: 11px;
+                margin-bottom: 4px;
+            }
+
+            .kpi-card .kpi-val {
+                font-size: 14.5px;
+            }
+
+            .customer-section {
+                padding: 14px 16px;
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .table-heading-bar {
+                padding: 14px 16px 4px 16px;
+            }
+
+            .table-wrapper {
+                padding: 8px 10px;
+            }
+
+            thead th {
+                padding: 9px 6px;
+                font-size: 12px;
+            }
+
+            thead th.sr-col {
+                width: 38px;
+            }
+
+            thead th.amt-col {
+                width: 105px;
+            }
+
+            thead th.del-col {
+                width: 34px;
+            }
+
+            tbody td {
+                padding: 6px 4px;
+            }
+
+            tbody td input {
+                padding: 8px 7px;
+            }
+
+            tbody td .desc-wrapper input {
+                padding-right: 32px;
+            }
+
+            .mic-btn {
+                width: 26px;
+                height: 26px;
+                right: 4px;
+                font-size: 12px;
+            }
+
+            .delete-row-btn {
+                width: 26px;
+                height: 26px;
+            }
+
+            .summary-row td {
+                padding: 9px 6px;
+                font-size: 13px;
+            }
+
+            .paid-inline-input {
+                width: 82px !important;
+                padding: 5px 6px !important;
+            }
+
+            .add-row-container {
+                padding: 8px 16px 12px 16px;
+            }
+
+            .add-row-container .btn {
+                width: 100%;
+            }
+
+            .bottom-section {
+                padding: 14px 16px 20px 16px;
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
             .summary-box {
                 text-align: center;
+                padding: 18px 16px;
+            }
+
+            .summary-box .total-value {
+                font-size: 28px;
+            }
+
+            .invoice-footer {
+                padding: 12px 16px;
             }
         }
 
-        /* Clean PDF / Export Mode */
+        /* Clean PDF / Export Mode (Forces crisp A4 desktop proportions even when exported from a phone) */
+        .export-mode {
+            width: 794px !important;
+            max-width: 794px !important;
+        }
+
         .export-mode .no-print,
         .export-mode .mic-btn,
         .export-mode .import-contact-btn,
@@ -824,6 +1055,51 @@
 
         .export-mode .editable-hint {
             border-bottom: none !important;
+        }
+
+        .export-mode .header-banner {
+            flex-direction: row !important;
+            padding: 24px 30px !important;
+        }
+
+        .export-mode .invoice-badge {
+            width: auto !important;
+            text-align: right !important;
+            border-top: none !important;
+            padding-top: 0 !important;
+            display: block !important;
+        }
+
+        .export-mode .customer-section {
+            grid-template-columns: repeat(2, 1fr) !important;
+            padding: 16px 30px !important;
+        }
+
+        .export-mode .kpi-summary-grid {
+            padding: 18px 30px 6px 30px !important;
+            gap: 14px !important;
+        }
+
+        .export-mode .kpi-card {
+            text-align: left !important;
+            padding: 14px 16px !important;
+        }
+
+        .export-mode .kpi-card .kpi-val {
+            font-size: 21px !important;
+        }
+
+        .export-mode .table-wrapper {
+            padding: 10px 30px !important;
+        }
+
+        .export-mode .bottom-section {
+            grid-template-columns: 1fr 1fr !important;
+            padding: 16px 30px 26px 30px !important;
+        }
+
+        .export-mode .summary-box {
+            text-align: right !important;
         }
 
         @media print {
@@ -873,12 +1149,12 @@
     <!-- ================= 3. BILLING EDITOR SCREEN ================= -->
     <div id="billingSection">
         <div class="toolbar no-print">
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <div class="toolbar-left">
                 <button class="btn btn-back" onclick="goHome()">⬅️ होम</button>
                 <div class="voice-controls">
                     <label for="voiceLang">भाषा:</label>
                     <select id="voiceLang" onchange="persistDraftState()">
-                        <option value="mr-IN">Marathi + English (सर्वोत्तम)</option>
+                        <option value="mr-IN">Marathi + English</option>
                         <option value="en-IN">English + Marathi</option>
                     </select>
                     <button type="button" class="btn-smart-voice" id="smartVoiceBtn" onclick="toggleSmartVoice(this)">
@@ -890,9 +1166,9 @@
             <div class="action-buttons">
                 <button class="btn btn-save" onclick="saveCurrentBillToDatabase()">💾 Save Bill</button>
                 <button class="btn btn-delete-top" onclick="deleteCurrentBillFromEditor()">🗑️ Delete</button>
-                <button class="btn btn-whatsapp" onclick="sharePDFOnWhatsApp()">📲 WhatsApp PDF</button>
                 <button class="btn btn-outline" onclick="downloadBillPDF()">📄 Download PDF</button>
                 <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+                <button class="btn btn-whatsapp" onclick="sharePDFOnWhatsApp()">📲 WhatsApp PDF</button>
             </div>
         </div>
 
@@ -920,22 +1196,22 @@
 
             <div class="account-strip">
                 <div class="account-pill">खाते प्रकार: कस्टमर (Customer)</div>
-                <div style="font-size: 12.5px; color: var(--text-muted);">
+                <div class="voice-tip-text">
                     🎙️ बोला: <em>"रमेश पाटील"</em> • <em>"पीक विमा बाराशे"</em> • <em>"पॅन कार्ड दीड हजार"</em> • <em>"500 दिले"</em>
                 </div>
             </div>
 
             <section class="kpi-summary-grid">
                 <div class="kpi-card">
-                    <div class="kpi-title">एकूण बिल रक्कम</div>
+                    <div class="kpi-title">एकूण बिल</div>
                     <div class="kpi-val" id="kpiTotalBill">₹0.00</div>
                 </div>
                 <div class="kpi-card paid">
-                    <div class="kpi-title">कस्टमरकडून जमा रक्कम</div>
+                    <div class="kpi-title">जमा रक्कम</div>
                     <div class="kpi-val" id="kpiPaidAmount">- ₹0.00</div>
                 </div>
                 <div class="kpi-card balance">
-                    <div class="kpi-title">कस्टमरकडील बाकी रक्कम</div>
+                    <div class="kpi-title">बाकी रक्कम</div>
                     <div class="kpi-val" id="kpiBalanceDue">₹0.00</div>
                 </div>
             </section>
@@ -952,7 +1228,7 @@
                     <label>व्हॉट्सॲप / मोबाईल नंबर</label>
                     <div class="phone-field-container">
                         <div class="phone-input-wrap">
-                            <input type="tel" id="custPhone" placeholder="10 अंकी मोबाईल नंबर" oninput="persistDraftState()">
+                            <input type="tel" id="custPhone" inputmode="numeric" placeholder="10 अंकी मोबाईल नंबर" oninput="persistDraftState()">
                             <button type="button" class="mic-btn no-print" onclick="toggleFieldVoice('custPhone', this)">🎤</button>
                         </div>
                         <button type="button" class="import-contact-btn no-print" onclick="importFromContacts()">📱 Contacts</button>
@@ -987,7 +1263,10 @@
                             <td>—</td>
                             <td>वजा: जमा रक्कम (दिलेले पैसे)</td>
                             <td style="text-align: right;">
-                                - ₹<input type="number" id="paidAmountInput" class="paid-inline-input" placeholder="0" min="0" step="any" oninput="calculateTotals(); persistDraftState();">
+                                <div class="paid-inline-wrap">
+                                    <span>-₹</span>
+                                    <input type="number" id="paidAmountInput" class="paid-inline-input" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculateTotals(); persistDraftState();">
+                                </div>
                             </td>
                             <td class="delete-cell no-print"></td>
                         </tr>
@@ -1051,10 +1330,10 @@
 
         const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-        const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v3';
-        const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v3';
-        const PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v3';
-        const GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v3';
+        const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4';
+        const DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4';
+        const PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4';
+        const GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
 
         let allSavedBills = [];
         let currentEditingBillId = null;
@@ -1237,7 +1516,7 @@
             allSavedBills.sort((a, b) => b.updatedAt - a.updatedAt);
         }
 
-        async function saveCurrentBillToDatabase() {
+        async function saveCurrentBillToDatabase(silent = false) {
             const custName = document.getElementById('custName').value.trim() || 'ग्राहक (Unnamed)';
             const custPhone = document.getElementById('custPhone').value.trim();
             const billDate = document.getElementById('billDate').value;
@@ -1252,7 +1531,7 @@
             });
 
             if (rows.length === 0 && paidAmount === 0) {
-                alert('कृपया किमान एक तपशील/रक्कम किंवा जमा रक्कम टाका.');
+                if (!silent) alert('कृपया किमान एक तपशील/रक्कम किंवा जमा रक्कम टाका.');
                 return;
             }
 
@@ -1285,9 +1564,9 @@
                     body: JSON.stringify(billRecord)
                 });
                 if (!res.ok) throw new Error('Firebase write error');
-                alert('✅ बिल सेव्ह झाले आणि Firebase वर सिंक झाले!');
+                if (!silent) alert('✅ बिल सेव्ह झाले आणि Firebase वर सिंक झाले!');
             } catch (err) {
-                alert('✅ बिल मोबाईलवर सेव्ह झाले (इंटरनेट आल्यावर Firebase वर सिंक होईल).');
+                if (!silent) alert('✅ बिल मोबाईलवर सेव्ह झाले (इंटरनेट आल्यावर Firebase वर सिंक होईल).');
             }
         }
 
@@ -1477,7 +1756,7 @@
                     </div>
                 </td>
                 <td>
-                    <input type="number" class="amount-input" placeholder="0.00" step="any" value="${amountValue}" oninput="calculateTotals(); persistDraftState();">
+                    <input type="number" class="amount-input" inputmode="decimal" placeholder="0.00" step="any" value="${amountValue}" oninput="calculateTotals(); persistDraftState();">
                 </td>
                 <td class="delete-cell no-print" style="text-align: center;">
                     <button type="button" class="delete-row-btn" onclick="deleteRow(this)">×</button>
@@ -1538,7 +1817,8 @@
             mode: null,
             targetInputId: null,
             manualStop: false,
-            processedKeys: new Set()
+            lastSpokenText: '',
+            lastSpokenTime: 0
         };
 
         function setVoiceStatus(mainText, interimText = '') {
@@ -1589,7 +1869,8 @@
             voiceState.activeBtn = btnElement;
             voiceState.mode = 'smart';
             voiceState.manualStop = false;
-            voiceState.processedKeys.clear();
+            voiceState.lastSpokenText = '';
+            voiceState.lastSpokenTime = 0;
 
             recognition.onstart = () => {
                 btnElement.classList.add('listening');
@@ -1602,9 +1883,12 @@
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const transcript = event.results[i][0].transcript.trim();
                     if (event.results[i].isFinal) {
-                        const key = `${i}:${transcript.toLowerCase()}`;
-                        if (transcript && !voiceState.processedKeys.has(key)) {
-                            voiceState.processedKeys.add(key);
+                        const now = Date.now();
+                        const normKey = transcript.toLowerCase();
+                        // Prevents Android Chrome duplicate event firing within 1.5s while allowing genuine repeats later
+                        if (transcript && !(normKey === voiceState.lastSpokenText && (now - voiceState.lastSpokenTime) < 1500)) {
+                            voiceState.lastSpokenText = normKey;
+                            voiceState.lastSpokenTime = now;
                             processSmartAssistantSpeech(transcript);
                         }
                     } else {
@@ -1627,7 +1911,11 @@
 
             recognition.onend = () => {
                 if (!voiceState.manualStop && voiceState.mode === 'smart') {
-                    try { recognition.start(); } catch (e) {}
+                    setTimeout(() => {
+                        if (!voiceState.manualStop && voiceState.mode === 'smart') {
+                            try { recognition.start(); } catch (e) {}
+                        }
+                    }, 250);
                 }
             };
 
@@ -1657,6 +1945,8 @@
             voiceState.mode = 'field';
             voiceState.targetInputId = inputId;
             voiceState.manualStop = false;
+            voiceState.lastSpokenText = '';
+            voiceState.lastSpokenTime = 0;
 
             const targetInput = document.getElementById(inputId);
 
@@ -1669,6 +1959,11 @@
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     if (event.results[i].isFinal) {
                         let spoken = event.results[i][0].transcript.trim();
+                        const now = Date.now();
+                        if (spoken.toLowerCase() === voiceState.lastSpokenText && (now - voiceState.lastSpokenTime) < 1500) continue;
+                        voiceState.lastSpokenText = spoken.toLowerCase();
+                        voiceState.lastSpokenTime = now;
+
                         if (inputId === 'custPhone') {
                             spoken = normalizeMarathiEnglishNumbers(spoken).replace(/\D+/g, '');
                         }
@@ -1689,36 +1984,34 @@
 
             recognition.onend = () => {
                 if (!voiceState.manualStop && voiceState.mode === 'field' && voiceState.targetInputId === inputId) {
-                    try { recognition.start(); } catch (e) {}
+                    setTimeout(() => {
+                        if (!voiceState.manualStop && voiceState.mode === 'field' && voiceState.targetInputId === inputId) {
+                            try { recognition.start(); } catch (e) {}
+                        }
+                    }, 250);
                 }
             };
 
             recognition.start();
         }
 
-        // Converts Devanagari digits, Marathi number words (1 to 99,999+), compound hundreds (बाराशे, पंधराशे, अठराशे...), and English numbers into exact digits
         function normalizeMarathiEnglishNumbers(rawText) {
-            // 1. Convert Devanagari digits ०-९ to 0-9
             const devDigits = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
             let text = rawText.replace(/[०-९]/g, ch => devDigits[ch]);
 
-            // 2. Merge comma-formatted numbers like 1,500 or 25,000 -> 1500, 25000 BEFORE cleaning commas
             text = text.replace(/(\d),(\d)/g, '$1$2');
 
-            // 3. Protect domain terms containing numbers (7/12, 8A)
             text = text
                 .replace(/\b7\s*[\/\-]?\s*12\b/g, '__SATBARA__')
                 .replace(/सात\s*बारा|सातबारा/g, '__SATBARA__')
                 .replace(/\b8\s*[aAअ]\b/g, '__AATH_A__')
                 .replace(/आठ\s*अ\b/g, '__AATH_A__');
 
-            // 4. Separate glued Marathi number words (e.g. "दोनशेवीस" -> "दोनशे वीस", "पाचहजार" -> "पाच हजार")
             text = text
                 .replace(/(एकशे|दोनशे|तीनशे|चारशे|पाचशे|सहाशे|सातशे|आठशे|नऊशे|अकराशे|बाराशे|तेराशे|चौदाशे|पंधराशे|सोळाशे|सतराशे|अठराशे|एकोणीसशे)(?=[^\s])/g, '$1 ')
                 .replace(/([^\s])(हजार)/g, '$1 $2')
                 .replace(/(हजार)(?=[^\s])/g, '$1 ');
 
-            // 5. Common Marathi fractional / colloquial money terms up to thousands
             const colloquialMap = [
                 [/साडे\s*नऊ\s*हजार/g, ' 9500 '],
                 [/साडे\s*आठ\s*हजार/g, ' 8500 '],
@@ -1746,7 +2039,6 @@
             ];
             colloquialMap.forEach(([re, val]) => { text = text.replace(re, val); });
 
-            // 6. Complete Marathi 1-99 dictionary
             const mrUnits = {
                 'शून्य': 0, 'एक': 1, 'दोन': 2, 'तीन': 3, 'चार': 4, 'पाच': 5, 'सहा': 6, 'सात': 7, 'आठ': 8, 'नऊ': 9,
                 'दहा': 10, 'अकरा': 11, 'बारा': 12, 'तेरा': 13, 'चौदा': 14, 'पंधरा': 15, 'सोळा': 16, 'सतरा': 17, 'अठरा': 18, 'एकोणीस': 19,
@@ -1760,7 +2052,6 @@
                 'नव्वद': 90, 'एक्क्याण्णव': 91, 'ब्याण्णव': 92, 'त्र्याण्णव': 93, 'चौऱ्याण्णव': 94, 'पंच्याण्णव': 95, 'शहाण्णव': 96, 'सत्याण्णव': 97, 'अठ्ठ्याण्णव': 98, 'नव्व्याण्णव': 99
             };
 
-            // Includes compound Marathi hundreds (बाराशे=1200, पंधराशे=1500, अठराशे=1800, पंचवीसशे=2500 etc.)
             const mrHundreds = {
                 'एकशे': 100, 'शंभर': 100, 'दोनशे': 200, 'तीनशे': 300, 'चारशे': 400,
                 'पाचशे': 500, 'सहाशे': 600, 'सातशे': 700, 'आठशे': 800, 'नऊशे': 900,
@@ -1776,7 +2067,6 @@
                 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90
             };
 
-            // Token-level number accumulator (handles "2 हजार 500" -> 2500, "दोन हजार तीनशे पासष्ठ" -> 2365, "15 हजार" -> 15000)
             const tokens = text.split(/\s+/);
             const resultTokens = [];
             let currentNum = 0;
@@ -1832,20 +2122,17 @@
                 .replace(/__AATH_A__/g, 'आठ अ (8A)');
         }
 
-        // Checks if spoken words look like a CSC/document service rather than a person's name
         function looksLikeServiceWork(text) {
             const serviceKeywords = /(झेरॉक्स|xerox|प्रिंट|print|विमा|bima|उतारा|दाखला|प्रमाणपत्र|certificate|पंचनामा|पॅन|pan|आधार|aadhaar|आयुष्मान|ayushman|रेशन|ration|पासपोर्ट|passport|लायसन्स|license|फार्म|form|ऑनलाईन|online|अर्ज|application|स्कॅन|scan|लॅमिनेशन|lamination|तिकीट|ticket|बँक|bank|मनी|transfer|रिचार्ज|recharge|ईडब्ल्यूएस|ews|जात|caste|उत्पन्न|income|रहिवासी|domicile|नॉन|creamy|गॅझेट|gazette|फेरफार|चतुःसीमा|नकाशा|map|पीएम|pm|किसान|kisan|पिक|पीक|शेतकरी|फसल|नोंदणी|registration|दुरुस्ती|correction|अपडेट|update|उतारे|खर्च|फी|fee|चार्ज)/i;
             return serviceKeywords.test(text);
         }
 
-        // Intelligent NLU Router: separates Names, Service Descriptions (Words), and Amounts (Numbers)
         function processSmartAssistantSpeech(rawTranscript) {
             const normalized = normalizeMarathiEnglishNumbers(rawTranscript)
                 .replace(/,/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            // 1. UNDO / DELETE LAST ROW COMMAND
             if (/(?:शेवटची\s*ओळ\s*(?:काढा|डिलीट)|मागील\s*(?:काढा|डिलीट)|delete\s*last|remove\s*last|undo)/i.test(normalized)) {
                 const tbody = document.getElementById('tableBody');
                 if (tbody.rows.length > 0) {
@@ -1856,11 +2143,9 @@
                 return;
             }
 
-            // 2. EXPLICIT CUSTOMER NAME COMMAND (e.g., "नाव रमेश पाटील", "कस्टमर रमेश", "name Suresh")
             const explicitNameMatch = normalized.match(/^(?:ग्राहकाचे\s*नाव|कस्टमर\s*नाव|कस्टमर\s*नेम|ग्राहक\s*नाव|ग्राहक|कस्टमर|नाव|customer\s*name|name)\s*[:\-]?\s*(.+)$/i);
             if (explicitNameMatch && explicitNameMatch[1].trim().length > 0) {
                 const candidate = explicitNameMatch[1].trim();
-                // Check if user said "नाव रमेश पाटील पीक विमा 1200" in one sentence
                 const trailingServiceMatch = candidate.match(/^([^\d]+?)\s+(\d+(?:\.\d+)?)$/);
                 if (trailingServiceMatch && looksLikeServiceWork(trailingServiceMatch[1])) {
                     const words = trailingServiceMatch[1].trim().split(/\s+/);
@@ -1882,7 +2167,6 @@
                 }
             }
 
-            // 3. MOBILE NUMBER INTENT (e.g., "मोबाईल नंबर 9822123456" or standalone 10-digit number)
             const phonePrefixMatch = normalized.match(/^(?:व्हॉट्सॲप\s*नंबर|मोबाईल\s*नंबर|फोन\s*नंबर|मोबाईल|नंबर|mobile\s*number|phone\s*number|mobile|phone)\s*[:\-]?\s*([\d\s\-]+)$/i);
             if (phonePrefixMatch) {
                 const digits = phonePrefixMatch[1].replace(/\D/g, '').slice(-10);
@@ -1901,7 +2185,6 @@
                 return;
             }
 
-            // 4. PAID / ADVANCE PAYMENT INTENT (e.g., "500 दिले", "जमा 1500", "अॅडव्हान्स 1000")
             const paidMatch = normalized.match(/(?:जमा|दिले|दिलं|दिली|अॅडव्हान्स|ॲडव्हान्स|पावती\s*जमा|paid|advance|deposit|jama)\s*(?:रक्कम|रुपये|rs\.?|₹)?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:रुपये|₹|rs\.?)?\s*(?:जमा|दिले|दिलं|दिली|अॅडव्हान्स|ॲडव्हान्स|paid|advance|jama)/i);
             if (paidMatch) {
                 const paidVal = parseFloat(paidMatch[1] || paidMatch[2]);
@@ -1914,7 +2197,6 @@
                 }
             }
 
-            // Clean currency & filler words for service/amount separation
             const cleaned = normalized
                 .replace(/₹|रुपये|रुपया|रु\.?|rs\.?|rupees|rupee/gi, ' ')
                 .replace(/\b(for|only|and|sathi|amount|charges?|charge)\b/gi, ' ')
@@ -1922,7 +2204,6 @@
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            // 5. STANDALONE NUMBER SPOKEN (e.g., user first said "उत्पन्नाचा दाखला" and now says "बाराशे" / "1500")
             if (/^\d+(?:\.\d+)?$/.test(cleaned)) {
                 const amtVal = parseFloat(cleaned);
                 const tbody = document.getElementById('tableBody');
@@ -1943,9 +2224,7 @@
                 return;
             }
 
-            // 6. SEPARATE WORDS (DESCRIPTION) & NUMBERS (AMOUNT)
             const items = [];
-            // Pattern A: [Words] [Number] (supports multiple pairs in one sentence)
             const descFirstRegex = /([^\d]+?)\s+(\d+(?:\.\d+)?)(?=\s+[^\d]|\s*$)/g;
             let match;
             while ((match = descFirstRegex.exec(cleaned)) !== null) {
@@ -1956,7 +2235,6 @@
                 }
             }
 
-            // Pattern B fallback: [Number] [Words] (e.g., "1200 पॅन कार्ड")
             if (items.length === 0) {
                 const numFirstRegex = /^(\d+(?:\.\d+)?)\s+([^\d]+)$/;
                 const m2 = cleaned.match(numFirstRegex);
@@ -1989,8 +2267,6 @@
                 return;
             }
 
-            // 7. ONLY WORDS SPOKEN WITHOUT NUMBER:
-            // Decide smartly: Is it a Customer Name (when custName is empty and words are 2-3 non-service words) OR a Service Description?
             const pureWords = restoreProtectedTerms(cleaned);
             if (pureWords.length > 0) {
                 const currentCustName = document.getElementById('custName').value.trim();
@@ -2015,7 +2291,7 @@
             }
         }
 
-        // Generates clean PDF without clipping Marathi Devanagari characters
+        // Generates clean A4-proportioned PDF from both Mobile and Laptop screens
         async function generatePDFFile() {
             const element = document.getElementById('invoiceCaptureArea');
             const custName = (document.getElementById('custName').value.trim() || 'Customer').replace(/\s+/g, '_');
@@ -2043,10 +2319,10 @@
             });
 
             const opt = {
-                margin: 0.25,
+                margin: 0.2,
                 filename: fileName,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
+                html2canvas: { scale: 2, useCORS: true, windowWidth: 850 },
                 jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
 
@@ -2070,22 +2346,25 @@
             const a = document.createElement('a');
             a.href = url;
             a.download = fileName;
+            document.body.appendChild(a);
             a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
         }
 
-        // Downloads PDF and opens the exact customer's WhatsApp chat directly
         async function sharePDFOnWhatsApp() {
             stopAnyVoice();
-            await saveCurrentBillToDatabase();
+            await saveCurrentBillToDatabase(true);
             const { pdfFile, fileName } = await generatePDFFile();
 
             const url = URL.createObjectURL(pdfFile);
             const a = document.createElement('a');
             a.href = url;
             a.download = fileName;
+            document.body.appendChild(a);
             a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
 
             const custName = document.getElementById('custName').value.trim() || 'ग्राहक';
             const rawPhone = document.getElementById('custPhone').value.replace(/\D/g, '');
@@ -2102,7 +2381,10 @@
                 ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(messageText)}`
                 : `https://wa.me/?text=${encodeURIComponent(messageText)}`;
 
-            window.open(waUrl, '_blank');
+            const win = window.open(waUrl, '_blank');
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                window.location.href = waUrl;
+            }
         }
 
         function escapeHtml(text) {
