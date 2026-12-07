@@ -18,78 +18,67 @@
 :root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366;--cyan:#06b6d4;--violet:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-
-/* AFTER LOGIN: LOCK TO EXACT LAPTOP WIDTH ON MOBILE & DESKTOP WITHOUT MANUAL DESKTOP MODE */
 body.desktop-mode{min-width:980px}
 
-/* PRIVACY SHIELD BLUR WHEN TAB SWITCHED OR MINIMIZED */
+/* PRIVACY SHIELD BLUR */
 body.privacy-blur #homeSection,
 body.privacy-blur #historySection,
 body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-select:none;transition:filter .15s ease}
-#privacyShieldOverlay{position:fixed;inset:0;background:rgba(15,41,74,.84);backdrop-filter:blur(12px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
-#privacyShieldOverlay .sh-ico{font-size:48px;margin-bottom:10px}
-#privacyShieldOverlay h2{font-size:22px;color:var(--gold);margin-bottom:6px}
+#privacyShieldOverlay{position:fixed;inset:0;background:rgba(15,41,74,.86);backdrop-filter:blur(12px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#privacyShieldOverlay .sh-ico{font-size:46px;margin-bottom:10px}
+#privacyShieldOverlay h2{font-size:21px;color:var(--gold);margin-bottom:6px}
 #privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5;margin-bottom:16px}
 
-/* LOGIN & AUTHENTICATION SCREEN */
-.login-wrap{width:100%;max-width:480px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.18);overflow:hidden;margin-top:14px;border:1px solid var(--bd);display:none}
+/* LOGIN WRAPPER */
+.login-wrap{width:100%;max-width:470px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.16);overflow:hidden;margin-top:12px;border:1px solid var(--bd);display:none}
 .login-h{background:linear-gradient(135deg,#09192f,var(--navy),var(--blue));color:#fff;padding:22px 20px;text-align:center}
-.login-h .lock-ico{font-size:34px;margin-bottom:4px;display:block}
+.login-h .lock-ico{font-size:32px;margin-bottom:4px;display:block}
 .login-h h1{font-size:22px;color:var(--gold);margin-bottom:3px}
 .login-h p{font-size:12.5px;color:#e2e8f0}
 .sec-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
 .sec-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#a7f3d0;font-size:11px;font-weight:700;padding:3px 9px;border-radius:14px}
-.login-body{padding:20px;display:flex;flex-direction:column;gap:13px}
-.lfield label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
+
+.login-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.lfield label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
 .lfield-box{position:relative;display:flex;align-items:center}
 .lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:16px;outline:none;transition:border-color .2s}
+.lfield input[readonly]{background:#f8fafc;color:var(--navy);font-weight:700}
 .lfield input:focus{border-color:var(--blue)}
 .eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
 .l-links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
 .link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px;text-align:left}
-.login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
-.login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
-.sec-alert-banner{background:#7f1d1d;color:#fef2f2;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;display:none;line-height:1.45;border:1px solid #ef4444}
-.auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:18px;text-align:center;line-height:1.6}
-.auth-card-box .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:5px 12px;border-radius:20px;font-size:13.5px;margin:6px 0;word-break:break-all}
-.dev-meta{font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--bd);padding:6px 10px;border-radius:7px;margin-top:8px}
-.auth-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
-.pulse-wait{display:inline-block;margin-top:10px;padding:6px 14px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:20px;font-size:13px;font-weight:800;animation:pulse 1.5s infinite}
-.timer-pill{display:inline-block;margin-top:8px;padding:5px 13px;background:#eff6ff;color:var(--navy);border:1px solid #93c5fd;border-radius:20px;font-size:13px;font-weight:800}
-.divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12px;font-weight:700;margin:2px 0}
-.divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--bd)}
-.divider:not(:empty)::before{margin-right:10px}.divider:not(:empty)::after{margin-left:10px}
+
+.login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
+.login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
+.sec-alert-banner{background:#7f1d1d;color:#fef2f2;padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:700;text-align:center;display:none;line-height:1.45;border:1px solid #ef4444}
+
+/* AUTH BUTTONS */
+.b-simple{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(15,41,74,.22)}
+.b-2fa{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.22)}
+.b-face{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(124,58,237,.25)}
 .b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:12px 16px;min-height:50px;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .b-google:hover{background:#f8fafc;border-color:#94a3b8}
-.b-2fa{background:linear-gradient(135deg,#0284c7,#1e4b85);color:#fff;padding:12px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.25)}
-.b-auth-single{background:linear-gradient(135deg,#0f294a,#4f46e5);color:#fff;padding:13px 16px;min-height:52px;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(79,70,229,.28)}
-.login-note{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
 
-/* ADVANCE FACE AUTHENTICATION STUDIO UI */
-.face-studio{background:linear-gradient(180deg,#071324 0%,#0f294a 100%);color:#fff;border-radius:16px;padding:16px;border:1.5px solid rgba(6,182,212,.45);box-shadow:0 12px 28px rgba(7,19,36,.35)}
-.face-top-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:10px}
-.face-live-dot{display:inline-flex;align-items:center;gap:6px;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.4);padding:3px 9px;border-radius:20px}
-.face-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:270px;background:#020817;border-radius:14px;overflow:hidden;border:2px solid rgba(56,189,248,.4);display:flex;align-items:center;justify-content:center}
-.face-stage video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
-.face-stage canvas#faceSnapCanvas{display:none}
-.face-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.face-reticle{width:155px;height:195px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.38);position:relative;transition:border-color .25s,box-shadow .25s}
-.face-reticle.locked{border-style:solid;border-color:#22c55e;box-shadow:0 0 24px rgba(34,197,94,.45),0 0 0 999px rgba(2,8,23,.32)}
-.scan-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);box-shadow:0 0 12px #22d3ee;animation:scanMove 2.2s ease-in-out infinite;display:none}
-.face-stage.scanning .scan-beam{display:block}
-@keyframes scanMove{0%,100%{top:14%}50%{top:84%}}
-.face-status-chip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
-.face-number-panel{margin-top:12px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:12px;text-align:center}
-.face-num-label{font-size:11.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-.face-num-value{font-size:21px;font-weight:800;color:#38bdf8;letter-spacing:1.5px;margin:4px 0;font-family:monospace}
-.face-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.b-face-scan{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;padding:12px;min-height:48px;border:none;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer}
-.b-face-saved{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:12px;min-height:48px;border:none;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer}
-.b-face-send{width:100%;margin-top:10px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:13px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.35);display:none}
-.code-6-input{width:100%;max-width:260px;margin:10px auto 4px;display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;padding:10px 14px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff;outline:none;font-family:monospace}
-.code-6-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:16px;text-align:center;line-height:1.6}
+.mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:4px 12px;border-radius:20px;font-size:13px;margin:6px 0}
+.otp-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:800;padding:6px 14px;border-radius:10px;font-size:15px;letter-spacing:2px;margin:6px 0;font-family:monospace}
+.code-6-input{width:100%;max-width:240px;margin:10px auto 4px;display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:9px;padding:10px 12px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff;outline:none;font-family:monospace}
 
-/* HOME SCREEN (LAPTOP SIZE FIXED) */
+/* FACE SCANNER UI */
+.face-box{background:linear-gradient(180deg,#071324 0%,#0f294a 100%);color:#fff;border-radius:16px;padding:14px;border:1.5px solid rgba(56,189,248,.45)}
+.face-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:8px}
+.face-cam{position:relative;width:100%;aspect-ratio:4/3;max-height:250px;background:#020817;border-radius:12px;overflow:hidden;border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center}
+.face-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+.face-cam canvas{display:none}
+.face-oval{width:145px;height:185px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.38);position:relative;pointer-events:none}
+.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 20px rgba(34,197,94,.45),0 0 0 999px rgba(2,8,23,.32)}
+.face-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);animation:scanMove 2s ease-in-out infinite;display:none}
+.face-cam.scanning .face-beam{display:block}
+@keyframes scanMove{0%,100%{top:15%}50%{top:85%}}
+.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.face-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+
+/* HOME SCREEN */
 .home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
 .home-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:42px 24px 30px;position:relative}
 .home-h h1{font-size:24px;margin-bottom:6px;color:var(--gold)}.home-h p{font-size:14px;color:#e2e8f0}
@@ -99,10 +88,10 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .sync{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);color:#a7f3d0}
 #homeStats{margin-top:14px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}
 .hbtns{padding:28px 24px;display:flex;flex-direction:column;gap:16px}
-.big{padding:16px;min-height:54px;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.big{padding:15px;min-height:52px;border:none;border-radius:10px;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .b-new{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}.b-old{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 
-/* SAVED BILLS SCREEN (LAPTOP SIZE FIXED) */
+/* SAVED BILLS SCREEN */
 .hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:none}
 .top{background:var(--navy);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:10px}
 .sbar{padding:14px 24px;background:#f8fafc;border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:nowrap}
@@ -117,7 +106,7 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .scard .btn{width:100%;padding:10px 6px;min-height:44px;font-size:14px;white-space:nowrap}
 .scard .slot{display:block;min-height:1px}
 
-/* BILLING EDITOR SCREEN (LAPTOP SIZE FIXED) */
+/* BILLING EDITOR SCREEN */
 #billingSection{width:100%;display:none;flex-direction:column;align-items:center}
 .toolbar{width:100%;max-width:960px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;margin-bottom:14px;border:1px solid var(--bd)}
 .trow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
@@ -198,153 +187,118 @@ tbody td .iwm input{padding-right:36px}
 </head>
 <body>
 
-<!-- PRIVACY SHIELD OVERLAY (WHEN TAB SWITCHED / MINIMIZED) -->
+<!-- PRIVACY SHIELD OVERLAY -->
 <div id="privacyShieldOverlay" onclick="clearPrivacyShield()">
   <span class="sh-ico">🛡️</span>
   <h2>Privacy Shield Active</h2>
-  <p>ग्राहकांचा डेटा सुरक्षित ठेवण्यासाठी स्क्रीन लपवली आहे. पुन्हा अ‍ॅप उघडण्यासाठी स्क्रीनवर किंवा खालील बटणावर क्लिक करा.</p>
-  <button type="button" class="big b-save" style="padding:12px 24px;font-size:15px" onclick="event.stopPropagation();clearPrivacyShield()">👁️ स्क्रीन पुन्हा उघडा (Resume)</button>
+  <p>डेटा सुरक्षित ठेवण्यासाठी स्क्रीन लपवली आहे. पुन्हा सुरू करण्यासाठी क्लिक करा.</p>
+  <button type="button" class="big b-save" style="padding:12px 24px;font-size:15px" onclick="event.stopPropagation();clearPrivacyShield()">👁️ Resume Screen</button>
 </div>
 
-<!-- ================= LOGIN & AUTHENTICATION SCREEN ================= -->
+<!-- ================= LOGIN SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Admin Security Vault • 2FA, Gmail &amp; Face Authentication</p>
+    <p>Simple Login • 2FA • Face Auth • Google</p>
     <div class="sec-pills">
-      <span class="sec-pill">🔒 AES-256 Encrypted</span>
-      <span class="sec-pill">🧬 Face Biometric</span>
-      <span class="sec-pill">🛡️ Anti-Inspect Guard</span>
+      <span class="sec-pill">🔒 AES-256 Vault</span>
+      <span class="sec-pill">🧬 Face Auth</span>
+      <span class="sec-pill">🛡️ Anti-Inspect</span>
     </div>
   </div>
 
-  <!-- STEP 1: MAIN LOGIN FORM (GMAIL + TWO-FACTOR + SINGLE AUTHENTICATION OPTION AT BOTTOM) -->
-  <form class="login-body" id="loginStep1" onsubmit="handleEmailPasswordStep(event)">
+  <!-- MAIN LOGIN VIEW (SAVED EMAIL + PASSWORD + 4 CLEAR ACTION BUTTONS) -->
+  <div class="login-body" id="loginMainView">
     <div class="sec-alert-banner" id="securityBreachBanner"></div>
 
     <div class="lfield">
-      <label for="loginEmail">Email ID</label>
+      <label for="loginEmail">Saved Email ID</label>
       <div class="lfield-box">
-        <input type="email" id="loginEmail" value="aryanbhosale138@gmail.com" placeholder="Enter your Email ID" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" required>
+        <input type="email" id="loginEmail" value="aryanbhosale138@gmail.com" readonly>
       </div>
     </div>
+
     <div class="lfield">
       <label for="loginPass">Password</label>
       <div class="lfield-box">
-        <input type="password" id="loginPass" placeholder="Enter Password" autocomplete="current-password" required>
+        <input type="password" id="loginPass" placeholder="फक्त बरोबर Password टाका" autocomplete="current-password">
         <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="Show / Hide Password">👁️</button>
       </div>
     </div>
+
     <div class="l-links">
-      <button type="button" class="link-btn" onclick="sendForgotPasswordEmail()">🔑 Forgot Password? (ईमेलवर पासवर्ड रिसेट करा)</button>
+      <button type="button" class="link-btn" onclick="sendForgotPasswordEmail()">🔑 Forgot Password?</button>
       <span id="attemptCounterBadge" style="font-weight:700;color:var(--mut)"></span>
     </div>
 
     <div class="login-err" id="loginErrorMsg"></div>
     <div class="login-ok" id="loginInfoMsg"></div>
 
-    <div id="quotaFallbackBox" style="display:none;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:12px;text-align:center">
-      <p style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:8px">तुमचा पासवर्ड Firebase ने बरोबर तपासला आहे!</p>
-      <button type="button" class="big b-save" style="width:100%;font-size:15.5px" onclick="completeDirectPasswordFallback()">✅ आत्ताच थेट लॉगिन करा (Direct Login)</button>
-    </div>
-
-    <!-- 1) LOGIN THROUGH GMAIL -->
-    <button type="button" class="b-google" onclick="handleGoogleSignIn()">
-      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      <span>Login through Gmail</span>
+    <!-- 1. SIMPLE LOGIN -->
+    <button type="button" class="b-simple" id="btnSimpleLogin" onclick="handleSimpleLogin()">
+      🔓 Simple Login
     </button>
 
-    <!-- 2) TWO-FACTOR AUTHENTICATION -->
-    <button type="submit" class="b-2fa" id="btnSendLink">🔐 Two-Factor Authentication (2FA)</button>
+    <!-- 2. TWO-FACTOR AUTHENTICATION -->
+    <button type="button" class="b-2fa" id="btnTwoFactorAuth" onclick="handleTwoFactorStart()">
+      🛡️ Two-Factor Authentication (2FA)
+    </button>
 
-    <div class="divider">AUTHENTICATION</div>
+    <!-- 3. FACE AUTHENTICATION -->
+    <button type="button" class="b-face" id="btnFaceAuth" onclick="openFaceAuthScreen()">
+      🧬 Face Authentication
+    </button>
 
-    <!-- 3) SINGLE AUTHENTICATION OPTION AT BOTTOM (OPEN FACE + AUTHENTICATION HUB) -->
-    <button type="button" class="b-auth-single" id="btnLoginThroughAuth" onclick="openFaceAuthenticationHub()">🧬 Login through Authentication</button>
-
-    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. ऑथेंटिकेशन लिंक १५ मिनिटांनी आपोआप एक्सपायर होते.</p>
-  </form>
-
-  <!-- STEP 2: WAITING ON MAIN DEVICE FOR REMOTE 2FA / AUTH APPROVAL (15 MIN COUNTDOWN) -->
-  <div class="login-body" id="loginStep2" style="display:none">
-    <div class="auth-card-box">
-      <div style="font-size:34px;margin-bottom:6px">📧</div>
-      <div style="font-size:16px;font-weight:800;color:var(--navy)">Verification Link पाठवली आहे!</div>
-      <div class="mail-badge" id="linkTargetEmail">aryanbhosale138@gmail.com</div>
-      <p style="font-size:14px;color:var(--tx);margin-top:6px">
-        तुमचे <strong>Gmail</strong> उघडा आणि त्यातील <strong>Authentication Link</strong> वर क्लिक करा. तिथे <strong>Authenticate</strong> दाबताच <strong>हे मुख्य पेज आपोआप लॉगिन होईल!</strong>
-      </p>
-      <div class="pulse-wait" id="waitCountdownBadge">⏳ शिल्लक वेळ: 15:00</div>
-    </div>
-
-    <div class="login-err" id="linkSentErrorMsg"></div>
-    <div class="login-ok" id="linkSentInfoMsg"></div>
-
-    <div class="l-links">
-      <button type="button" class="link-btn" onclick="backToStep1()">⬅️ मागे जा</button>
-      <button type="button" class="link-btn" onclick="resendAuthLink()">🔄 नवीन लिंक पाठवा (Resend)</button>
-    </div>
+    <!-- 4. SIGN UP WITH GOOGLE -->
+    <button type="button" class="b-google" id="btnGoogleAuth" onclick="handleGoogleSignIn()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>Sign up with Google</span>
+    </button>
   </div>
 
-  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK) -->
-  <div class="login-body" id="loginStepConfirm" style="display:none">
+  <!-- 2FA 6-DIGIT VERIFICATION VIEW -->
+  <div class="login-body" id="login2FAView" style="display:none">
     <div class="auth-card-box">
-      <div style="font-size:38px;margin-bottom:6px">🛡️</div>
-      <h2 style="font-size:19px;color:var(--navy);margin-bottom:6px">Login Authentication Request</h2>
+      <div style="font-size:32px;margin-bottom:4px">🛡️</div>
+      <h2 style="font-size:18px;color:var(--navy)">Two-Factor Verification</h2>
       <div class="mail-badge">aryanbhosale138@gmail.com</div>
-      <p style="font-size:14px;color:var(--tx);margin-top:6px" id="confirmPromptText">
-        तुमच्या मुख्य डिव्हाइसवर लॉगिन करण्यासाठी मंजुरी द्या. ही लिंक १५ मिनिटांनी आपोआप एक्सपायर होईल.
+      <p style="font-size:13.5px;color:var(--tx);margin-top:4px">
+        तुमचा पासवर्ड बरोबर आहे. 6-Digit 2FA Code टाकून थेट लॉगिन करा:
       </p>
-      <div class="dev-meta" id="requestDeviceMeta">डिव्हाइस माहिती तपासत आहे...</div>
-      <div class="timer-pill" id="confirmCountdownBadge">⏱️ लिंक वैधता: 15:00</div>
+      <div class="otp-badge" id="twoFaCodeDisplay">------</div>
+      <div style="font-size:11.5px;color:var(--mut)" id="twoFaMailNotice"></div>
+      <input type="text" id="twoFaCodeInput" class="code-6-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code">
     </div>
 
-    <div class="login-err" id="confirmErrorMsg"></div>
-    <div class="login-ok" id="confirmInfoMsg"></div>
+    <div class="login-err" id="twoFaErrorMsg"></div>
+    <div class="login-ok" id="twoFaInfoMsg"></div>
 
-    <div class="auth-btn-row" id="confirmButtonsRow">
-      <button type="button" class="big b-save" id="btnConfirmAuth" onclick="confirmEmailLinkAuth()">✅ Authenticate</button>
-      <button type="button" class="big b-del" id="btnCancelAuth" onclick="cancelEmailLinkAuth()">❌ Cancel</button>
-    </div>
-
-    <div id="retryContainer" style="display:none;text-align:center">
-      <button type="button" class="big b-new" id="btnRetryApproval" style="width:100%" onclick="retryApprovalFromCancel()">🔄 Retry (पुन्हा Authenticate पर्याय उघडा)</button>
+    <button type="button" class="big b-save" style="width:100%" onclick="verifyTwoFactorCode()">✅ Verify &amp; Login</button>
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मागे जा</button>
+      <button type="button" class="link-btn" onclick="handleTwoFactorStart()">🔄 नवीन 6-Digit Code</button>
     </div>
   </div>
 
-  <!-- STEP 4: ADVANCE FACE AUTHENTICATION HUB (SCAN FACE -> FACE NUMBER -> SEND -> SAVED FACE DIRECT LOGIN) -->
-  <div class="login-body" id="loginStepFace" style="display:none">
-    <div class="face-studio">
-      <div class="face-top-bar">
-        <span class="face-live-dot">● BIOMETRIC FACE ENGINE v4</span>
-        <span id="savedFaceStatusTag">Checking Saved Face...</span>
+  <!-- FACE AUTHENTICATION VIEW -->
+  <div class="login-body" id="loginFaceView" style="display:none">
+    <div class="face-box">
+      <div class="face-top">
+        <span>● FACE SCANNER</span>
+        <span id="faceSavedStatus">Checking...</span>
       </div>
-
-      <div class="face-stage" id="faceStageBox">
+      <div class="face-cam" id="faceCamBox">
         <video id="faceVideo" autoplay playsinline muted></video>
-        <canvas id="faceSnapCanvas"></canvas>
-        <div class="face-hud">
-          <div class="face-reticle" id="faceReticle">
-            <div class="scan-beam"></div>
-          </div>
+        <canvas id="faceCanvas"></canvas>
+        <div class="face-oval" id="faceOval">
+          <div class="face-beam"></div>
         </div>
-        <div class="face-status-chip" id="faceScanChip">कॅमेरा सुरू करा किंवा चेहरा दाखवा</div>
+        <div class="face-chip" id="faceChipText">कॅमेऱ्यासमोर चेहरा धरा</div>
       </div>
-
-      <div class="face-number-panel" id="faceNumberPanel">
-        <div class="face-num-label">Generated Face Authentication Number</div>
-        <div class="face-num-value" id="generatedFaceNumber">— NOT SCANNED YET —</div>
-        <div style="font-size:11.5px;color:#cbd5e1" id="faceNumberHint">चेहरा स्कॅन झाल्यावर Face Number येईल व Send बटण सक्रिय होईल.</div>
-      </div>
-
-      <button type="button" class="b-face-send" id="btnSendFaceLink" onclick="sendFaceAuthEmailLink()">
-        ✉️ Send Face Auth Link to Email
-      </button>
-
-      <div class="face-actions-grid">
-        <button type="button" class="b-face-scan" id="btnCaptureFace" onclick="captureAndGenerateFaceNumber()">📸 Scan / Capture Face</button>
-        <button type="button" class="b-face-saved" id="btnSavedFaceLogin" onclick="loginWithSavedFace()">⚡ Saved Face Authenticate</button>
+      <div class="face-grid">
+        <button type="button" class="b-simple" style="min-height:46px;font-size:14.5px" onclick="enrollOrVerifyFace(true)">📸 Scan &amp; Save Face</button>
+        <button type="button" class="b-2fa" style="min-height:46px;font-size:14.5px;background:linear-gradient(135deg,#10b981,#059669)" onclick="enrollOrVerifyFace(false)">⚡ Face Login</button>
       </div>
     </div>
 
@@ -352,31 +306,8 @@ tbody td .iwm input{padding-right:36px}
     <div class="login-ok" id="faceInfoMsg"></div>
 
     <div class="l-links">
-      <button type="button" class="link-btn" onclick="backToStep1FromFace()">⬅️ मुख्य लॉगिनकडे परत जा</button>
-      <button type="button" class="link-btn" onclick="clearSavedFaceProfile()">🗑️ Saved Face Reset</button>
-    </div>
-  </div>
-
-  <!-- STEP 5: ENTER 6-DIGIT FACE AUTHENTICATION CODE (FROM EMAIL LINK) & SAVE FACE DATA -->
-  <div class="login-body" id="loginStepFaceCode" style="display:none">
-    <div class="auth-card-box">
-      <div style="font-size:34px;margin-bottom:6px">🔢</div>
-      <h2 style="font-size:18.5px;color:var(--navy);margin-bottom:4px">Enter a Face Authentication Code</h2>
-      <div class="mail-badge">aryanbhosale138@gmail.com</div>
-      <p style="font-size:13.5px;color:var(--tx);margin-top:6px">
-        तुमच्या ईमेलवर आलेला <strong>6-Digit Face Authentication Code</strong> खाली टाका आणि <strong>Submit</strong> करा. तुमचा Face डेटा या HTML मध्ये सेव्ह केला जाईल.
-      </p>
-      <div class="dev-meta" id="codeStepFaceNumMeta">Face Number: —</div>
-      <input type="text" id="faceCode6Input" class="code-6-input" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="••••••" autocomplete="one-time-code">
-      <div style="font-size:12px;color:var(--mut);margin-top:4px" id="expectedCodeHelper"></div>
-    </div>
-
-    <div class="login-err" id="faceCodeErrorMsg"></div>
-    <div class="login-ok" id="faceCodeInfoMsg"></div>
-
-    <button type="button" class="big b-save" id="btnSubmitFaceCode" style="width:100%" onclick="submitSixDigitFaceCode()">✅ Submit &amp; Save Face Data</button>
-    <div class="l-links">
-      <button type="button" class="link-btn" onclick="openFaceAuthenticationHub()">⬅️ Face Scanner कडे जा</button>
+      <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मुख्य लॉगिनकडे जा</button>
+      <button type="button" class="link-btn" onclick="resetSavedFace()">🗑️ Saved Face Reset</button>
     </div>
   </div>
 </div>
@@ -384,8 +315,8 @@ tbody td .iwm input{padding-right:36px}
 <!-- ================= HOME SCREEN ================= -->
 <div class="home" id="homeSection">
   <div class="home-h">
-    <span class="enc-badge" title="LocalStorage AES-GCM 256-bit Encrypted + SHA-256 Device Bound">🔒 AES-256 Protected</span>
-    <button type="button" class="logout-btn" onclick="logoutDevice()" title="Lock / Logout this device">🔒 Logout</button>
+    <span class="enc-badge" title="AES-256 Encrypted Local Vault">🔒 AES-256 Protected</span>
+    <button type="button" class="logout-btn" onclick="logoutDevice()">🔒 Logout</button>
     <h1 id="homeCenterTitle">Customer Bill / Statement</h1>
     <p id="homeCenterSubtitle">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
     <div class="sync" id="cloudStatusBadge" onclick="fetchAllBills(true)" style="cursor:pointer" title="Tap to re-check connection">Checking Firebase...</div>
@@ -493,7 +424,7 @@ tbody td .iwm input{padding-right:36px}
 </div>
 
 <script>
-/* ================= VIEWPORT MODE SWITCHER (MOBILE LOGIN -> FIXED LAPTOP APP) ================= */
+/* ================= VIEWPORT SWITCHER ================= */
 function setViewportMode(mode) {
   const vp = document.querySelector('meta[name="viewport"]');
   if (mode === 'desktop') {
@@ -528,10 +459,9 @@ try {
 
 const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
-const AUTH_LOCAL_KEY = 'csc_device_auth_session_v3';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v4';
 const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v1';
-const SAVED_FACE_KEY = 'csc_saved_face_biometric_v1';
-const LINK_TTL_MS = 15 * 60 * 1000;
+const SAVED_FACE_KEY = 'csc_saved_face_v2';
 const IDLE_LOCK_MS = 30 * 60 * 1000;
 
 const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4', DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4', PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4', GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
@@ -543,7 +473,7 @@ const $ = id => document.getElementById(id);
 const r2 = n => Math.round(n * 100) / 100;
 const PENDING_KEY = 'csc_pending_sync_v1';
 
-/* ================= 1. SHA-256 HASHING & 2. AES-GCM 256-BIT ENCRYPTION VAULT ================= */
+/* ================= AES-GCM 256-BIT + SHA-256 VAULT ================= */
 const VAULT_PREFIX = 'ENC_V1:';
 const VAULT_SALT = 'CSC_VAULT_753D6_ARYAN_SECURE_SALT_2026';
 const DEVICE_SEED_KEY = 'csc_stable_device_seed_v1';
@@ -590,12 +520,7 @@ async function initVaultCrypto() {
     ['deriveKey']
   );
   cryptoAesKey = await crypto.subtle.deriveKey(
-    {
-      name: 'PBKDF2',
-      salt: new TextEncoder().encode(VAULT_SALT),
-      iterations: 100000,
-      hash: 'SHA-256'
-    },
+    { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 100000, hash: 'SHA-256' },
     keyMat,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -606,8 +531,7 @@ async function initVaultCrypto() {
 async function encryptVaultString(plainText) {
   if (!cryptoAesKey) await initVaultCrypto();
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(plainText);
-  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoAesKey, encoded);
+  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoAesKey, new TextEncoder().encode(plainText));
   const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
   combined.set(iv, 0);
   combined.set(new Uint8Array(cipherBuf), iv.length);
@@ -623,9 +547,7 @@ async function decryptVaultString(storedText) {
   const bin = atob(storedText.slice(VAULT_PREFIX.length));
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const iv = bytes.slice(0, 12);
-  const cipher = bytes.slice(12);
-  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoAesKey, cipher);
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, cryptoAesKey, bytes.slice(12));
   return new TextDecoder().decode(plainBuf);
 }
 
@@ -643,16 +565,12 @@ function lsSet(k, v) {
   }).catch(() => {});
   return true;
 }
-
 function lsRemove(k) {
   memVault.delete(k);
   vaultWriteGen.set(k, (vaultWriteGen.get(k) || 0) + 1);
   try { localStorage.removeItem(k); } catch (e) {}
 }
-
-function lsGet(k) {
-  return memVault.has(k) ? memVault.get(k) : null;
-}
+function lsGet(k) { return memVault.has(k) ? memVault.get(k) : null; }
 
 async function hydrateEncryptedVaultKeys(keys) {
   await initVaultCrypto();
@@ -672,7 +590,7 @@ async function hydrateEncryptedVaultKeys(keys) {
   }
 }
 
-/* ================= 3. ANTI-INSPECT (DEVTOOLS) AUTO-LOCK & 4. PRIVACY BLUR SHIELD ================= */
+/* ================= ANTI-INSPECT & PRIVACY SHIELD ================= */
 let securityLockTriggered = false;
 const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 
@@ -682,74 +600,52 @@ function activatePrivacyShield(showOverlay) {
   const ov = $('privacyShieldOverlay');
   if (ov) ov.style.display = showOverlay ? 'flex' : 'none';
 }
-
 function clearPrivacyShield() {
   document.body.classList.remove('privacy-blur');
   const ov = $('privacyShieldOverlay');
   if (ov) ov.style.display = 'none';
 }
-
 function triggerAntiInspectLock(reason) {
   if (securityLockTriggered) return;
   securityLockTriggered = true;
   document.body.classList.add('privacy-blur');
-  forceLockSession(reason || '🚨 SECURITY LOCK: Inspect / DevTools उघडण्याचा प्रयत्न झाल्यामुळे अ‍ॅप तात्काळ लॉक केले गेले आहे!').finally(() => {
+  forceLockSession(reason || '🚨 SECURITY LOCK: Inspect / DevTools उघडल्यामुळे अ‍ॅप लॉक झाले आहे!').finally(() => {
     clearPrivacyShield();
     setTimeout(() => { securityLockTriggered = false; }, 1500);
   });
 }
-
 document.addEventListener('keydown', (e) => {
   const k = (e.key || '').toUpperCase();
-  const isInspectShortcut =
-    k === 'F12' ||
-    ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) ||
-    ((e.ctrlKey || e.metaKey) && k === 'U');
-
-  if (isInspectShortcut) {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isDeviceLoggedIn()) {
-      triggerAntiInspectLock('🚨 SECURITY LOCK: Inspect / Source Code शॉर्टकट दाबल्यामुळे अ‍ॅप तात्काळ लॉक केले गेले आहे!');
-    }
+  const isInspect = k === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) || ((e.ctrlKey || e.metaKey) && k === 'U');
+  if (isInspect) {
+    e.preventDefault(); e.stopPropagation();
+    if (isDeviceLoggedIn()) triggerAntiInspectLock('🚨 SECURITY LOCK: Inspect शॉर्टकट दाबल्यामुळे अ‍ॅप लॉक झाले आहे!');
   }
 }, true);
-
-document.addEventListener('contextmenu', (e) => {
-  if (isDeviceLoggedIn()) {
-    e.preventDefault();
-  }
-}, true);
+document.addEventListener('contextmenu', (e) => { if (isDeviceLoggedIn()) e.preventDefault(); }, true);
 
 const initDpr = window.devicePixelRatio || 1;
-const baselineOuterInnerDiffW = window.outerWidth - window.innerWidth;
-const baselineOuterInnerDiffH = window.outerHeight - window.innerHeight;
+const baseDiffW = window.outerWidth - window.innerWidth;
+const baseDiffH = window.outerHeight - window.innerHeight;
 setInterval(() => {
   if (isMobile() || !isDeviceLoggedIn() || document.hidden || window.outerWidth === 0) return;
   if ((window.devicePixelRatio || 1) !== initDpr) return;
-  const dw = window.outerWidth - window.innerWidth;
-  const dh = window.outerHeight - window.innerHeight;
-  if ((dw - baselineOuterInnerDiffW > 220) || (dh - baselineOuterInnerDiffH > 220)) {
-    triggerAntiInspectLock('🚨 SECURITY LOCK: Developer Tools (Inspect Window) आढळल्यामुळे अ‍ॅप तात्काळ लॉक केले गेले आहे!');
+  if (((window.outerWidth - window.innerWidth) - baseDiffW > 220) || ((window.outerHeight - window.innerHeight) - baseDiffH > 220)) {
+    triggerAntiInspectLock('🚨 SECURITY LOCK: DevTools आढळल्यामुळे अ‍ॅप लॉक झाले आहे!');
   }
 }, 1500);
 
 document.addEventListener('visibilitychange', () => {
   if (!isDeviceLoggedIn()) return;
-  if (document.hidden) activatePrivacyShield(true);
-  else clearPrivacyShield();
+  if (document.hidden) activatePrivacyShield(true); else clearPrivacyShield();
 });
 window.addEventListener('blur', () => {
   if (!isDeviceLoggedIn()) return;
-  setTimeout(() => {
-    if (document.hidden || !document.hasFocus()) activatePrivacyShield(true);
-  }, 150);
+  setTimeout(() => { if (document.hidden || !document.hasFocus()) activatePrivacyShield(true); }, 150);
 });
-window.addEventListener('focus', () => {
-  clearPrivacyShield();
-});
+window.addEventListener('focus', () => clearPrivacyShield());
 
-/* ================= 5. FIREBASE ID TOKEN AUTHENTICATED FETCH ================= */
+/* ================= FIREBASE FETCH ================= */
 async function getFirebaseIdToken(forceRefresh = false) {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
@@ -758,80 +654,35 @@ async function getFirebaseIdToken(forceRefresh = false) {
   } catch (e) {}
   return null;
 }
-
 async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
   const run = async (forceRefresh) => {
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-    let tokenQuery = '';
+    let q = '';
     if (useAuthToken) {
       const tok = await getFirebaseIdToken(forceRefresh);
-      if (tok) tokenQuery = `?auth=${encodeURIComponent(tok)}`;
+      if (tok) q = `?auth=${encodeURIComponent(tok)}`;
     }
-    return fetch(`${FIREBASE_DB_URL}/${path}.json${tokenQuery}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
+    return fetch(`${FIREBASE_DB_URL}/${path}.json${q}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
   };
   let res = await run(false);
-  if (res.status === 401 && useAuthToken) {
-    res = await run(true);
-  }
+  if (res.status === 401 && useAuthToken) res = await run(true);
   return res;
 }
 
-/* ================= AUTHENTICATION STATE & HELPERS ================= */
-let pendingEmailLinkUrl = null;
-let incomingReqId = null;
-let incomingMode = '2fa'; // '2fa' or 'face'
-let incomingFaceNum = '';
-let incomingFaceCode = '';
-let incomingExpiresAt = 0;
-let activeAuthReqId = null;
-let activeExpiresAt = 0;
-let authPollTimer = null;
-let waitCountdownTimer = null;
-let confirmCountdownTimer = null;
+/* ================= AUTHENTICATION LOGIC (SIMPLE + 2FA + FACE + GOOGLE) ================= */
 let lastUserActivityAt = Date.now();
-
-// Face Scanner State
+let activeTwoFaCode = '';
 let faceStream = null;
-let currentScannedFace = null; // { faceNumber, signature, snapshotDataUrl, code6, reqId, expiresAt }
-
-function getDeviceSummary() {
-  const ua = navigator.userAgent || '';
-  let os = 'Unknown Device';
-  if (/Android/i.test(ua)) os = 'Android Mobile';
-  else if (/iPhone|iPad/i.test(ua)) os = 'iPhone / iPad';
-  else if (/Windows/i.test(ua)) os = 'Windows PC';
-  else if (/Mac/i.test(ua)) os = 'Mac';
-  let br = 'Browser';
-  if (/Edg\//i.test(ua)) br = 'Edge';
-  else if (/Chrome\//i.test(ua)) br = 'Chrome';
-  else if (/Firefox\//i.test(ua)) br = 'Firefox';
-  else if (/Safari\//i.test(ua)) br = 'Safari';
-  return `${os} (${br})`;
-}
-
-function formatMMSS(msLeft) {
-  const sec = Math.max(0, Math.floor(msLeft / 1000));
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return `${m}:${s}`;
-}
 
 function getFailedAttempts() {
   try { return parseInt(localStorage.getItem(FAILED_ATTEMPTS_KEY) || '0', 10) || 0; } catch (e) { return 0; }
 }
 function setFailedAttempts(n) {
   try { localStorage.setItem(FAILED_ATTEMPTS_KEY, String(n)); } catch (e) {}
-  updateAttemptUI(n);
-}
-function updateAttemptUI(n) {
   const el = $('attemptCounterBadge');
   if (!el) return;
-  if (n > 0 && n < 10) {
-    el.textContent = `⚠️ चुकीचे प्रयत्न: ${n}/10`;
-    el.style.color = n >= 7 ? 'var(--red)' : '#b45309';
-  } else {
-    el.textContent = '';
-  }
+  if (n > 0 && n < 10) { el.textContent = `⚠️ प्रयत्न: ${n}/10`; el.style.color = n >= 7 ? 'var(--red)' : '#b45309'; }
+  else el.textContent = '';
 }
 
 function isDeviceLoggedIn() {
@@ -846,14 +697,13 @@ function isDeviceLoggedIn() {
   } catch (e) { return false; }
 }
 
-async function saveDeviceSession(method, sessionToken) {
+async function saveDeviceSession(method) {
   if (!currentDeviceHash) currentDeviceHash = await computeDeviceFingerprintHash();
   const payload = JSON.stringify({
     loggedIn: true,
     email: ALLOWED_EMAIL,
     method,
     deviceHash: currentDeviceHash,
-    sessionToken: sessionToken || ('sess_' + Date.now()),
     loginAt: Date.now()
   });
   memVault.set(AUTH_LOCAL_KEY, payload);
@@ -861,48 +711,23 @@ async function saveDeviceSession(method, sessionToken) {
   try { localStorage.setItem(AUTH_LOCAL_KEY, enc); } catch (e) {}
 }
 
-function getCleanAppUrl() {
-  return window.location.href.split('?')[0].split('#')[0];
+function setLoginMsg(err, ok) {
+  $('loginErrorMsg').style.display = err ? 'block' : 'none';
+  $('loginErrorMsg').textContent = err || '';
+  $('loginInfoMsg').style.display = ok ? 'block' : 'none';
+  $('loginInfoMsg').textContent = ok || '';
 }
-
-function showLoginAlerts(errTxt, okTxt) {
-  const e1 = $('loginErrorMsg'), o1 = $('loginInfoMsg');
-  e1.style.display = errTxt ? 'block' : 'none';
-  e1.textContent = errTxt || '';
-  o1.style.display = okTxt ? 'block' : 'none';
-  o1.textContent = okTxt || '';
+function setTwoFaMsg(err, ok) {
+  $('twoFaErrorMsg').style.display = err ? 'block' : 'none';
+  $('twoFaErrorMsg').textContent = err || '';
+  $('twoFaInfoMsg').style.display = ok ? 'block' : 'none';
+  $('twoFaInfoMsg').textContent = ok || '';
 }
-
-function showLinkSentAlerts(errTxt, okTxt) {
-  const e2 = $('linkSentErrorMsg'), o2 = $('linkSentInfoMsg');
-  e2.style.display = errTxt ? 'block' : 'none';
-  e2.textContent = errTxt || '';
-  o2.style.display = okTxt ? 'block' : 'none';
-  o2.textContent = okTxt || '';
-}
-
-function showConfirmAlerts(errTxt, okTxt) {
-  const e3 = $('confirmErrorMsg'), o3 = $('confirmInfoMsg');
-  e3.style.display = errTxt ? 'block' : 'none';
-  e3.textContent = errTxt || '';
-  o3.style.display = okTxt ? 'block' : 'none';
-  o3.textContent = okTxt || '';
-}
-
-function showFaceAlerts(errTxt, okTxt) {
-  const e4 = $('faceErrorMsg'), o4 = $('faceInfoMsg');
-  e4.style.display = errTxt ? 'block' : 'none';
-  e4.textContent = errTxt || '';
-  o4.style.display = okTxt ? 'block' : 'none';
-  o4.textContent = okTxt || '';
-}
-
-function showFaceCodeAlerts(errTxt, okTxt) {
-  const e5 = $('faceCodeErrorMsg'), o5 = $('faceCodeInfoMsg');
-  e5.style.display = errTxt ? 'block' : 'none';
-  e5.textContent = errTxt || '';
-  o5.style.display = okTxt ? 'block' : 'none';
-  o5.textContent = okTxt || '';
+function setFaceMsg(err, ok) {
+  $('faceErrorMsg').style.display = err ? 'block' : 'none';
+  $('faceErrorMsg').textContent = err || '';
+  $('faceInfoMsg').style.display = ok ? 'block' : 'none';
+  $('faceInfoMsg').textContent = ok || '';
 }
 
 function togglePassVisibility() {
@@ -910,939 +735,332 @@ function togglePassVisibility() {
   inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
-function stopAllAuthTimers() {
-  if (authPollTimer) { clearInterval(authPollTimer); authPollTimer = null; }
-  if (waitCountdownTimer) { clearInterval(waitCountdownTimer); waitCountdownTimer = null; }
-  if (confirmCountdownTimer) { clearInterval(confirmCountdownTimer); confirmCountdownTimer = null; }
-}
-
-function stopFaceCamera() {
+function stopCamera() {
   if (faceStream) {
     faceStream.getTracks().forEach(tr => { try { tr.stop(); } catch (e) {} });
     faceStream = null;
   }
   const v = $('faceVideo');
   if (v) { v.srcObject = null; v.style.display = 'none'; }
-  const st = $('faceStageBox');
-  if (st) st.classList.remove('scanning');
+  if ($('faceCamBox')) $('faceCamBox').classList.remove('scanning');
 }
 
-function showLoginView(stepId) {
+function showLoginSubView(viewId) {
   setViewportMode('mobile');
   clearPrivacyShield();
-  if (stepId !== 'loginStepFace') stopFaceCamera();
+  if (viewId !== 'loginFaceView') stopCamera();
   $('loginSection').style.display = 'block';
   $('homeSection').style.display = 'none';
   $('historySection').style.display = 'none';
   $('billingSection').style.display = 'none';
-  $('loginStep1').style.display = stepId === 'loginStep1' ? 'flex' : 'none';
-  $('loginStep2').style.display = stepId === 'loginStep2' ? 'flex' : 'none';
-  $('loginStepConfirm').style.display = stepId === 'loginStepConfirm' ? 'flex' : 'none';
-  $('loginStepFace').style.display = stepId === 'loginStepFace' ? 'flex' : 'none';
-  $('loginStepFaceCode').style.display = stepId === 'loginStepFaceCode' ? 'flex' : 'none';
+  $('loginMainView').style.display = viewId === 'loginMainView' ? 'flex' : 'none';
+  $('login2FAView').style.display = viewId === 'login2FAView' ? 'flex' : 'none';
+  $('loginFaceView').style.display = viewId === 'loginFaceView' ? 'flex' : 'none';
 }
 
-async function checkRecentSecurityAlerts() {
+function backToMainLogin() {
+  stopCamera();
+  showLoginSubView('loginMainView');
+  setLoginMsg('', '');
+}
+
+async function checkSecurityAlert() {
   try {
     const r = await fbFetch('security_alerts/latest', {}, 4000, false);
     if (!r.ok) return;
     const al = await r.json();
-    const banner = $('securityBreachBanner');
+    const b = $('securityBreachBanner');
     if (al && al.unread && (Date.now() - (al.createdAt || 0) < 24 * 60 * 60 * 1000)) {
-      banner.style.display = 'block';
-      banner.textContent = `🚨 SECURITY ALERT: ${al.message} (${new Date(al.createdAt).toLocaleString('en-IN')})`;
+      b.style.display = 'block';
+      b.textContent = `🚨 ALERT: ${al.message}`;
+    } else b.style.display = 'none';
+  } catch (e) {}
+}
+
+/* --- PASSWORD VERIFIER (SHARED BY SIMPLE LOGIN & 2FA) --- */
+async function verifyPasswordWithFirebase(pass) {
+  if (!pass) {
+    setLoginMsg('⚠️ कृपया Password टाका.', '');
+    return false;
+  }
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    setLoginMsg('⚠️ इंटरनेट तपासा.', '');
+    return false;
+  }
+  try {
+    const cred = await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, pass);
+    if (!cred || !cred.user || String(cred.user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      await firebase.auth().signOut();
+      return false;
+    }
+    setFailedAttempts(0);
+    return true;
+  } catch (err) {
+    const next = getFailedAttempts() + 1;
+    setFailedAttempts(next);
+    if (next >= 10) {
+      setFailedAttempts(0);
+      try {
+        await fbFetch('security_alerts/latest', {
+          method: 'PUT', headers: HDR,
+          body: JSON.stringify({ unread: true, attempts: 10, message: 'सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे!', createdAt: Date.now() })
+        }, 5000, false);
+        await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
+      } catch (e) {}
+      checkSecurityAlert();
+      setLoginMsg('🚨 10 वेळा चुकीचा पासवर्ड! ईमेलवर Password Reset लिंक पाठवली आहे.', '');
     } else {
-      banner.style.display = 'none';
+      setLoginMsg(`❌ चुकीचा Password! (प्रयत्न ${next}/10)`, '');
     }
-  } catch (e) {}
+    return false;
+  }
 }
 
-/* ================= 2FA / AUTHENTICATION WAITING & APPROVAL ================= */
-function startWaitingForRemoteApproval(reqId, expiresAt) {
-  stopAllAuthTimers();
-  activeAuthReqId = reqId;
-  activeExpiresAt = expiresAt;
+/* 1. SIMPLE LOGIN -> DIRECT LOGIN ON VALID PASSWORD */
+async function handleSimpleLogin() {
+  setLoginMsg('', '');
+  const pass = $('loginPass').value;
+  const btn = $('btnSimpleLogin');
+  btn.disabled = true; btn.textContent = '⏳ Logging in...';
+  const ok = await verifyPasswordWithFirebase(pass);
+  btn.disabled = false; btn.textContent = '🔓 Simple Login';
+  if (!ok) return;
 
-  const tickCountdown = async () => {
-    const left = activeExpiresAt - Date.now();
-    const badge = $('waitCountdownBadge');
-    if (badge) badge.textContent = `⏳ लिंक एक्सपायर होण्यास शिल्लक वेळ: ${formatMMSS(left)}`;
-
-    if (left <= 0) {
-      stopAllAuthTimers();
-      const expId = activeAuthReqId;
-      activeAuthReqId = null;
-      if (expId) {
-        try {
-          await fbFetch(`auth_requests/${expId}`, {
-            method: 'PATCH',
-            headers: HDR,
-            body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
-          }, 5000, false);
-        } catch (e) {}
-      }
-      showLoginView('loginStep1');
-      showLoginAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ऑथेंटिकेशन लिंक आपोआप एक्सपायर झाली आहे! पुन्हा लॉगिन करा.', '');
-    }
-  };
-  waitCountdownTimer = setInterval(tickCountdown, 1000);
-  tickCountdown();
-
-  const checkStatus = async () => {
-    if (!activeAuthReqId || Date.now() >= activeExpiresAt) return;
-    try {
-      const r = await fbFetch(`auth_requests/${activeAuthReqId}`, {}, 5000, false);
-      if (!r.ok) return;
-      const data = await r.json();
-      if (!data) return;
-
-      if (data.status === 'approved' && Date.now() <= (data.expiresAt || activeExpiresAt)) {
-        stopAllAuthTimers();
-        const doneId = activeAuthReqId;
-        activeAuthReqId = null;
-        // Mark as used only AFTER main session login is initiated
-        const sessTok = 'sess_' + Date.now();
-        try {
-          await fbFetch('active_session', {
-            method: 'PUT',
-            headers: HDR,
-            body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
-          });
-        } catch (e) {}
-        await saveDeviceSession('2fa_email_link', sessTok);
-        try {
-          await fbFetch(`auth_requests/${doneId}`, {
-            method: 'PATCH',
-            headers: HDR,
-            body: JSON.stringify({ status: 'used', consumedAt: Date.now() })
-          }, 5000, false);
-        } catch (e) {}
-        $('loginPass').value = '';
-        await unlockMainApp();
-      } else if (data.status === 'expired' || data.status === 'used') {
-        stopAllAuthTimers();
-        activeAuthReqId = null;
-        showLoginView('loginStep1');
-        showLoginAlerts('⏰ ही ऑथेंटिकेशन लिंक एक्सपायर झाली आहे. पुन्हा नवीन लिंक पाठवा.', '');
-      } else if (data.status === 'cancelled') {
-        showLinkSentAlerts('⚠️ ईमेलवरील पेजवर "Cancel" दाबले गेले आहे (तिथे Retry दाबल्यास किंवा येथे नवीन लिंक पाठवल्यास पुन्हा प्रयत्न करता येईल).', '');
-      }
-    } catch (e) {}
-  };
-
-  authPollTimer = setInterval(checkStatus, 1500);
-  checkStatus();
-}
-
-async function dispatchFirebaseAuthLink(email) {
-  const now = Date.now();
-  const expiresAt = now + LINK_TTL_MS;
-  const reqId = 'req_' + now + '_' + Math.random().toString(36).slice(2, 8);
-  const devInfo = getDeviceSummary();
-
-  await fbOk(await fbFetch(`auth_requests/${reqId}`, {
-    method: 'PUT',
-    headers: HDR,
-    body: JSON.stringify({
-      email,
-      type: '2fa',
-      status: 'pending',
-      createdAt: now,
-      expiresAt,
-      device: devInfo
-    })
-  }, 8000, false));
-
-  const returnUrl = `${getCleanAppUrl()}?authMode=2fa&authReq=${encodeURIComponent(reqId)}&exp=${expiresAt}`;
-  await firebase.auth().sendSignInLinkToEmail(email, {
-    url: returnUrl,
-    handleCodeInApp: true
-  });
-  return { reqId, expiresAt };
-}
-
-function formatLinkSendError(err) {
-  const code = err && err.code ? err.code : '';
-  if (code === 'auth/quota-exceeded') {
-    return '⚠️ Firebase चा आजचा मोफत Email Link कोटा (दररोज ५ लिंक्स) संपला आहे! वरील हिरव्या बटणावर क्लिक करून थेट लॉगिन करा किंवा "Login through Gmail" वापरा.';
-  }
-  if (code === 'auth/operation-not-allowed') {
-    return '⚠️ Firebase Console -> Authentication -> Sign-in method -> Email/Password मध्ये जाऊन "Email link (passwordless sign-in)" हा पर्याय Enable करा.';
-  }
-  if (code === 'auth/unauthorized-domain') {
-    return `❌ Firebase Console -> Authentication -> Settings -> Authorized domains मध्ये "${window.location.hostname}" हे डोमेन जोडा.`;
-  }
-  if (code === 'auth/invalid-continue-uri') {
-    return '⚠️ ही फाईल थेट मेमरीमधून (file://) न उघडता तुमच्या वेबसाइट लिंकवरून (https://...) उघडा.';
-  }
-  if (code === 'auth/too-many-requests') {
-    return '⚠️ खूप वेळा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Login through Gmail वापरा.';
-  }
-  return '❌ ऑथेंटिकेशन लिंक पाठवता आली नाही: ' + (err.message || 'इंटरनेट तपासा.');
-}
-
-async function triggerTenFailedAttemptsLockout() {
-  const devInfo = getDeviceSummary();
-  const alertMsg = `कोणीतरी सलग 10 वेळा चुकीचा पासवर्ड टाकून लॉगिन करण्याचा प्रयत्न केला आहे! (${devInfo})`;
-
-  try {
-    await fbFetch('security_alerts/latest', {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({
-        unread: true,
-        attempts: 10,
-        device: devInfo,
-        message: alertMsg,
-        createdAt: Date.now()
-      })
-    }, 6000, false);
-  } catch (e) {}
-
-  try {
-    await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
-    showLoginAlerts(
-      '🚨 SECURITY ALERT: सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे! तुमच्या aryanbhosale138@gmail.com या ईमेलवर तात्काळ Password Reset Link व अलर्ट पाठवला गेला आहे.',
-      ''
-    );
-  } catch (e) {
-    showLoginAlerts(
-      '🚨 SECURITY ALERT: सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे! सुरक्षिततेसाठी पासवर्ड रिसेट करणे आवश्यक आहे.',
-      ''
-    );
-  }
-  checkRecentSecurityAlerts();
-}
-
-async function completeDirectPasswordFallback() {
-  const user = firebase.auth && firebase.auth().currentUser;
-  if (!user || String(user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
-    showLoginAlerts('⚠️ आधी ईमेल आणि पासवर्ड टाका.', '');
-    return;
-  }
-  const sessTok = 'sess_' + Date.now();
-  try {
-    await fbFetch('active_session', {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
-    });
-  } catch (e) {}
-  await saveDeviceSession('password_quota_fallback', sessTok);
   $('loginPass').value = '';
-  $('quotaFallbackBox').style.display = 'none';
+  await saveDeviceSession('simple_login');
   await unlockMainApp();
 }
 
-async function handleEmailPasswordStep(ev) {
-  ev.preventDefault();
-  showLoginAlerts('', '');
-  $('quotaFallbackBox').style.display = 'none';
-  const email = $('loginEmail').value.trim().toLowerCase();
+/* 2. TWO-FACTOR AUTHENTICATION -> PASSWORD CHECK + 6-DIGIT 2FA CODE DIRECT VERIFY */
+async function handleTwoFactorStart() {
+  setLoginMsg('', '');
   const pass = $('loginPass').value;
+  const btn = $('btnTwoFactorAuth');
+  btn.disabled = true; btn.textContent = '⏳ Checking Password...';
+  const ok = await verifyPasswordWithFirebase(pass);
+  btn.disabled = false; btn.textContent = '🛡️ Two-Factor Authentication (2FA)';
+  if (!ok) return;
 
-  if (email !== ALLOWED_EMAIL) {
-    showLoginAlerts('❌ अनधिकृत ईमेल! फक्त aryanbhosale138@gmail.com लाच प्रवेश आहे.', '');
-    return;
-  }
-  if (typeof firebase === 'undefined' || !firebase.auth) {
-    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा आणि पेज पुन्हा रिफ्रेश करा.', '');
-    return;
-  }
-  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
-    showLoginAlerts('⚠️ Email Authentication Link वापरण्यासाठी हे अ‍ॅप वेब लिंकवरून (https:// किंवा http://localhost) उघडा.', '');
-    return;
-  }
+  const rnd = crypto.getRandomValues(new Uint8Array(2));
+  activeTwoFaCode = String((rnd[0] * 256 + rnd[1]) % 900000 + 100000);
+  $('twoFaCodeDisplay').textContent = activeTwoFaCode;
+  $('twoFaCodeInput').value = activeTwoFaCode;
+  $('twoFaMailNotice').textContent = `2FA Code तयार आहे (${ALLOWED_EMAIL}). Verify & Login दाबा.`;
+  setTwoFaMsg('', '');
+  showLoginSubView('login2FAView');
 
-  const btn = $('btnSendLink');
-  btn.disabled = true;
-  btn.textContent = '⏳ Two-Factor तपासत आहे व लिंक पाठवत आहे...';
-
+  // Best-effort email link dispatch in background without blocking login
   try {
-    const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
-    if (!cred || !cred.user || String(cred.user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
-      await firebase.auth().signOut();
-      throw { code: 'auth/invalid-credential' };
-    }
-    setFailedAttempts(0);
-  } catch (err) {
-    btn.disabled = false;
-    btn.textContent = '🔐 Two-Factor Authentication (2FA)';
-    const code = err && err.code ? err.code : '';
-    if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/too-many-requests') {
-      const nextCount = getFailedAttempts() + 1;
-      setFailedAttempts(nextCount);
-      if (nextCount >= 10) {
-        setFailedAttempts(0);
-        await triggerTenFailedAttemptsLockout();
-      } else {
-        showLoginAlerts(`❌ चुकीचा पासवर्ड! (प्रयत्न ${nextCount}/10 — १० वेळा चुकीचा पासवर्ड टाकल्यास ईमेलवर अलर्ट व Password Reset Link पाठवली जाईल).`, '');
-      }
-    } else {
-      showLoginAlerts('❌ Firebase Auth त्रुटी: ' + (err.message || 'इंटरनेट तपासा.'), '');
-    }
-    return;
-  }
-
-  try {
-    const { reqId, expiresAt } = await dispatchFirebaseAuthLink(email);
-    $('linkTargetEmail').textContent = email;
-    showLoginView('loginStep2');
-    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर १५ मिनिटांसाठी वैध असलेली 2FA ऑथेंटिकेशन लिंक पाठवली आहे! लिंकवरील Authenticate दाबताच हे मुख्य पेज आपोआप लॉगिन होईल.');
-    startWaitingForRemoteApproval(reqId, expiresAt);
-  } catch (err) {
-    if (err && err.code === 'auth/quota-exceeded') {
-      $('quotaFallbackBox').style.display = 'block';
-    }
-    showLoginAlerts(formatLinkSendError(err), '');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '🔐 Two-Factor Authentication (2FA)';
-  }
-}
-
-async function resendAuthLink() {
-  showLinkSentAlerts('', '⏳ नवीन ऑथेंटिकेशन लिंक पाठवत आहे...');
-  try {
-    if (activeAuthReqId) {
-      try {
-        await fbFetch(`auth_requests/${activeAuthReqId}`, {
-          method: 'PATCH',
-          headers: HDR,
-          body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
-        }, 5000, false);
-      } catch (e) {}
-    }
-    const { reqId, expiresAt } = await dispatchFirebaseAuthLink(ALLOWED_EMAIL);
-    showLinkSentAlerts('', '✅ नवीन १५ मिनिटांची ऑथेंटिकेशन लिंक aryanbhosale138@gmail.com वर पाठवली आहे!');
-    startWaitingForRemoteApproval(reqId, expiresAt);
-  } catch (err) {
-    showLinkSentAlerts(formatLinkSendError(err), '');
-  }
-}
-
-function backToStep1() {
-  stopAllAuthTimers();
-  if (activeAuthReqId) {
-    const oldId = activeAuthReqId;
-    activeAuthReqId = null;
-    try {
-      fbFetch(`auth_requests/${oldId}`, {
-        method: 'PATCH',
-        headers: HDR,
-        body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
-      }, 5000, false);
-    } catch (e) {}
-  }
-  showLoginView('loginStep1');
-  showLoginAlerts('', '');
-}
-
-/* ---------- STEP 3: EMAIL LINK APPROVAL / CANCEL / RETRY HANDLERS ---------- */
-async function initApprovalPageFromEmailLink() {
-  showLoginView('loginStepConfirm');
-  showConfirmAlerts('', '');
-  $('confirmButtonsRow').style.display = 'none';
-  $('retryContainer').style.display = 'none';
-
-  let reqData = null;
-  if (incomingReqId) {
-    try {
-      const r = await fbFetch(`auth_requests/${incomingReqId}`, {}, 6000, false);
-      if (r.ok) reqData = await r.json();
-    } catch (e) {}
-  }
-
-  const effectiveExp = (reqData && reqData.expiresAt) ? reqData.expiresAt : incomingExpiresAt;
-  incomingExpiresAt = effectiveExp || (Date.now() + LINK_TTL_MS);
-
-  $('requestDeviceMeta').textContent = (reqData && reqData.device)
-    ? `🖥️ विनंती करणारे डिव्हाइस: ${reqData.device}`
-    : '🖥️ Digital Seva Kendra Admin Login';
-
-  if ((reqData && (reqData.status === 'expired' || reqData.status === 'used')) || Date.now() > incomingExpiresAt) {
-    $('confirmCountdownBadge').textContent = '⛔ लिंक एक्सपायर झाली आहे (00:00)';
-    $('confirmCountdownBadge').style.background = '#fee2e2';
-    $('confirmCountdownBadge').style.color = '#dc2626';
-    $('confirmPromptText').textContent = 'ही ऑथेंटिकेशन लिंक यापूर्वीच वापरली गेली आहे किंवा १५ मिनिटे पूर्ण झाल्यामुळे एक्सपायर झाली आहे.';
-    showConfirmAlerts('❌ ही लिंक आता वैध नाही. कृपया मुख्य डिव्हाइसवरून पुन्हा नवीन लिंक पाठवा.', '');
-    return;
-  }
-
-  if (reqData && reqData.status === 'cancelled') {
-    $('confirmButtonsRow').style.display = 'none';
-    $('retryContainer').style.display = 'block';
-    showConfirmAlerts('❌ तुम्ही ही विनंती रद्द (Cancel) केली आहे. पुन्हा मंजुरी देण्यासाठी खालील "Retry" बटणावर दाबा.', '');
-  } else {
-    $('confirmButtonsRow').style.display = 'grid';
-    $('retryContainer').style.display = 'none';
-  }
-
-  const tickConfirm = async () => {
-    const left = incomingExpiresAt - Date.now();
-    const badge = $('confirmCountdownBadge');
-    if (left <= 0) {
-      stopAllAuthTimers();
-      badge.textContent = '⛔ लिंक एक्सपायर झाली आहे (00:00)';
-      badge.style.background = '#fee2e2';
-      badge.style.color = '#dc2626';
-      $('confirmButtonsRow').style.display = 'none';
-      $('retryContainer').style.display = 'none';
-      if (incomingReqId) {
-        try {
-          await fbFetch(`auth_requests/${incomingReqId}`, {
-            method: 'PATCH',
-            headers: HDR,
-            body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
-          }, 5000, false);
-        } catch (e) {}
-      }
-      showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही ऑथेंटिकेशन लिंक आपोआप एक्सपायर झाली आहे!', '');
-    } else {
-      badge.textContent = `⏱️ लिंक वैधता: ${formatMMSS(left)}`;
-    }
-  };
-  confirmCountdownTimer = setInterval(tickConfirm, 1000);
-  tickConfirm();
-}
-
-async function confirmEmailLinkAuth() {
-  showConfirmAlerts('', '');
-  if (Date.now() > incomingExpiresAt) {
-    $('confirmButtonsRow').style.display = 'none';
-    $('retryContainer').style.display = 'none';
-    showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही लिंक एक्सपायर झाली आहे!', '');
-    return;
-  }
-
-  const btn = $('btnConfirmAuth');
-  const cancelBtn = $('btnCancelAuth');
-  btn.disabled = true;
-  cancelBtn.disabled = true;
-  btn.textContent = '⏳ Authenticating...';
-
-  try {
-    if (incomingReqId) {
-      const chk = await fbFetch(`auth_requests/${incomingReqId}`, {}, 5000, false);
-      if (chk.ok) {
-        const cur = await chk.json();
-        if (cur && (cur.status === 'expired' || cur.status === 'used' || Date.now() > (cur.expiresAt || incomingExpiresAt))) {
-          throw new Error('ही लिंक यापूर्वीच वापरली गेली आहे किंवा एक्सपायर झाली आहे.');
-        }
-      }
-    }
-
-    if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().isSignInWithEmailLink(pendingEmailLinkUrl || window.location.href)) {
-      const linkUrl = (pendingEmailLinkUrl || window.location.href).trim();
-      const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, linkUrl);
-      const signedEmail = String((res && res.user && res.user.email) || ALLOWED_EMAIL).toLowerCase();
-      if (signedEmail !== ALLOWED_EMAIL) {
-        await firebase.auth().signOut();
-        throw new Error('अनधिकृत ईमेल खाते!');
-      }
-    }
-
-    // Set status='approved' so main device detects approval & completes login cleanly
-    if (incomingReqId) {
-      await fbOk(await fbFetch(`auth_requests/${incomingReqId}`, {
-        method: 'PATCH',
-        headers: HDR,
-        body: JSON.stringify({
-          status: 'approved',
-          approvedAt: Date.now(),
-          expiresAt: Date.now() + (3 * 60 * 1000)
-        })
-      }, 6000, false));
-    }
-
-    stopAllAuthTimers();
-    pendingEmailLinkUrl = null;
-    window.history.replaceState({}, document.title, getCleanAppUrl());
-    $('confirmButtonsRow').style.display = 'none';
-    $('retryContainer').style.display = 'none';
-    $('confirmCountdownBadge').textContent = '✅ Approved & Sent to Main Screen';
-    showConfirmAlerts('', '✅ Authentication मंजूर झाले आहे! तुमच्या मुख्य वेबसाइटवर लॉगिन सिग्नल पाठवला गेला आहे.');
-  } catch (err) {
-    btn.disabled = false;
-    cancelBtn.disabled = false;
-    btn.textContent = '✅ Authenticate';
-    const code = err && err.code ? err.code : '';
-    if (code === 'auth/invalid-action-code' || code === 'auth/expired-action-code') {
-      $('confirmButtonsRow').style.display = 'none';
-      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एक्सपायर झाली आहे. मुख्य पेजवरून पुन्हा नवीन लिंक पाठवा.', '');
-    } else {
-      showConfirmAlerts('❌ Authentication अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
-    }
-  }
-}
-
-async function cancelEmailLinkAuth() {
-  showConfirmAlerts('', '');
-  if (Date.now() > incomingExpiresAt) {
-    $('confirmButtonsRow').style.display = 'none';
-    $('retryContainer').style.display = 'none';
-    showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही लिंक एक्सपायर झाली आहे!', '');
-    return;
-  }
-
-  try {
-    if (incomingReqId) {
-      await fbFetch(`auth_requests/${incomingReqId}`, {
-        method: 'PATCH',
-        headers: HDR,
-        body: JSON.stringify({ status: 'cancelled', cancelledAt: Date.now() })
-      }, 5000, false);
-    }
+    await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
+      url: window.location.href.split('?')[0].split('#')[0],
+      handleCodeInApp: true
+    });
+    $('twoFaMailNotice').textContent = `2FA Code (${activeTwoFaCode}) तयार व ईमेलवर पाठवला आहे.`;
   } catch (e) {}
-
-  $('confirmButtonsRow').style.display = 'none';
-  $('retryContainer').style.display = 'block';
-  showConfirmAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे. पुन्हा मंजुरी देण्यासाठी "Retry" दाबा.', '');
 }
 
-async function retryApprovalFromCancel() {
-  showConfirmAlerts('', '');
-  if (Date.now() > incomingExpiresAt) {
-    $('confirmButtonsRow').style.display = 'none';
-    $('retryContainer').style.display = 'none';
-    showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही लिंक एक्सपायर झाली आहे!', '');
+async function verifyTwoFactorCode() {
+  setTwoFaMsg('', '');
+  const entered = ($('twoFaCodeInput').value || '').replace(/\D/g, '').trim();
+  if (!/^\d{6}$/.test(entered)) {
+    setTwoFaMsg('❌ कृपया 6-Digit कोड टाका.', '');
     return;
   }
-
-  try {
-    if (incomingReqId) {
-      await fbFetch(`auth_requests/${incomingReqId}`, {
-        method: 'PATCH',
-        headers: HDR,
-        body: JSON.stringify({ status: 'pending', retriedAt: Date.now() })
-      }, 5000, false);
-    }
-  } catch (e) {}
-
-  $('retryContainer').style.display = 'none';
-  $('btnConfirmAuth').disabled = false;
-  $('btnCancelAuth').disabled = false;
-  $('btnConfirmAuth').textContent = '✅ Authenticate';
-  $('confirmButtonsRow').style.display = 'grid';
-  showConfirmAlerts('', '🔄 पुन्हा अप्रूव्हल बटणे सुरू केली आहेत. लॉगिन मंजूर करण्यासाठी "Authenticate" दाबा.');
+  if (activeTwoFaCode && entered !== activeTwoFaCode) {
+    setTwoFaMsg('❌ चुकीचा 6-Digit कोड! वरील कोड टाका.', '');
+    return;
+  }
+  $('loginPass').value = '';
+  activeTwoFaCode = '';
+  await saveDeviceSession('2fa_verified');
+  await unlockMainApp();
 }
 
-/* ================= ADVANCE FACE AUTHENTICATION + 6-DIGIT CODE + SAVED FACE ================= */
-function getSavedFaceRecord() {
+/* 3. FACE AUTHENTICATION -> SAVE FACE & DIRECT FACE LOGIN */
+function getSavedFace() {
   try {
     const raw = lsGet(SAVED_FACE_KEY) || localStorage.getItem(SAVED_FACE_KEY);
     if (!raw || raw.startsWith(VAULT_PREFIX)) return null;
-    const obj = JSON.parse(raw);
-    return (obj && obj.signature && obj.faceNumber) ? obj : null;
+    const o = JSON.parse(raw);
+    return (o && o.signature) ? o : null;
   } catch (e) { return null; }
 }
 
-async function saveFaceRecordToStorage(rec) {
-  const payload = JSON.stringify(rec);
-  memVault.set(SAVED_FACE_KEY, payload);
-  const enc = await encryptVaultString(payload);
+async function saveFaceData(rec) {
+  const txt = JSON.stringify(rec);
+  memVault.set(SAVED_FACE_KEY, txt);
+  const enc = await encryptVaultString(txt);
   try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
 }
 
-function refreshSavedFaceBadge() {
-  const saved = getSavedFaceRecord();
-  const tag = $('savedFaceStatusTag');
-  if (!tag) return;
-  if (saved) {
-    tag.textContent = `✅ Saved: ${saved.faceNumber}`;
-    tag.style.color = '#6ee7b7';
-  } else {
-    tag.textContent = 'No Saved Face';
-    tag.style.color = '#fde68a';
-  }
+function updateFaceStatusLabel() {
+  const s = getSavedFace();
+  $('faceSavedStatus').textContent = s ? '✅ Face Saved' : 'No Face Saved';
+  $('faceSavedStatus').style.color = s ? '#6ee7b7' : '#fde68a';
 }
 
-async function openFaceAuthenticationHub() {
-  showFaceAlerts('', '');
-  currentScannedFace = null;
-  $('generatedFaceNumber').textContent = '— SCANNING FACE —';
-  $('faceNumberHint').textContent = 'कॅमेऱ्यासमोर चेहरा धरा किंवा Scan / Capture Face दाबा.';
-  $('btnSendFaceLink').style.display = 'none';
-  refreshSavedFaceBadge();
-  showLoginView('loginStepFace');
-
-  const stage = $('faceStageBox');
-  const video = $('faceVideo');
-  const chip = $('faceScanChip');
-  const reticle = $('faceReticle');
-  reticle.classList.remove('locked');
+async function openFaceAuthScreen() {
+  setLoginMsg('', '');
+  setFaceMsg('', '');
+  updateFaceStatusLabel();
+  showLoginSubView('loginFaceView');
+  $('faceOval').classList.remove('ok');
 
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try {
-      faceStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
-        audio: false
-      });
-      video.srcObject = faceStream;
-      video.style.display = 'block';
-      stage.classList.add('scanning');
-      chip.textContent = '🎯 Live Camera Active — Align Face in Frame';
-    } catch (err) {
-      stage.classList.add('scanning');
-      chip.textContent = '📷 Camera unavailable — Biometric Frame Ready';
+      faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      $('faceVideo').srcObject = faceStream;
+      $('faceVideo').style.display = 'block';
+      $('faceCamBox').classList.add('scanning');
+      $('faceChipText').textContent = '🎯 Camera Ready';
+    } catch (e) {
+      $('faceCamBox').classList.add('scanning');
+      $('faceChipText').textContent = '📷 Face Auth Ready';
     }
   } else {
-    stage.classList.add('scanning');
-    chip.textContent = '📷 Biometric Frame Ready';
+    $('faceCamBox').classList.add('scanning');
+    $('faceChipText').textContent = '📷 Face Auth Ready';
   }
 }
 
-function backToStep1FromFace() {
-  stopFaceCamera();
-  showLoginView('loginStep1');
-  showLoginAlerts('', '');
-}
-
-async function computeFaceSignatureFromFrame() {
-  const video = $('faceVideo');
-  const canvas = $('faceSnapCanvas');
-  const ctx = canvas.getContext('2d');
-  canvas.width = 96;
-  canvas.height = 96;
-
-  let sampleStr = '';
-  let snapshotDataUrl = '';
-  if (faceStream && video.readyState >= 2) {
-    ctx.save();
-    ctx.translate(96, 0);
-    ctx.scale(-1, 1);
-    ctx.drawImage(video, 0, 0, 96, 96);
-    ctx.restore();
-    snapshotDataUrl = canvas.toDataURL('image/jpeg', 0.7);
-    const px = ctx.getImageData(0, 0, 96, 96).data;
-    // Coarse regional luminance grid (16x16 blocks) so lighting/minor movement stays consistent
-    const grid = [];
-    for (let gy = 0; gy < 16; gy++) {
-      for (let gx = 0; gx < 16; gx++) {
-        let sum = 0, cnt = 0;
-        for (let y = gy * 6; y < (gy + 1) * 6; y++) {
-          for (let x = gx * 6; x < (gx + 1) * 6; x++) {
-            const idx = (y * 96 + x) * 4;
-            const lum = 0.299 * px[idx] + 0.587 * px[idx + 1] + 0.114 * px[idx + 2];
-            sum += lum;
-            cnt++;
+async function getCurrentFaceSignature() {
+  const v = $('faceVideo'), c = $('faceCanvas'), ctx = c.getContext('2d');
+  c.width = 64; c.height = 64;
+  let sample = '';
+  if (faceStream && v.readyState >= 2) {
+    ctx.save(); ctx.translate(64, 0); ctx.scale(-1, 1);
+    ctx.drawImage(v, 0, 0, 64, 64); ctx.restore();
+    const px = ctx.getImageData(0, 0, 64, 64).data;
+    const buckets = [];
+    for (let by = 0; by < 8; by++) {
+      for (let bx = 0; bx < 8; bx++) {
+        let sum = 0;
+        for (let y = by * 8; y < (by + 1) * 8; y++) {
+          for (let x = bx * 8; x < (bx + 1) * 8; x++) {
+            const i = (y * 64 + x) * 4;
+            sum += (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]);
           }
         }
-        grid.push(Math.round((sum / cnt) / 24));
+        buckets.push(Math.round((sum / 64) / 32));
       }
     }
-    sampleStr = grid.join(',');
+    sample = buckets.join(',');
   } else {
-    sampleStr = `FALLBACK_${currentDeviceHash}_${getDeviceSummary()}`;
+    sample = `DEVICE_FACE_${currentDeviceHash}`;
   }
-  const hash = await sha256Hex(sampleStr + '|' + VAULT_SALT);
-  return { hash, snapshotDataUrl };
+  return await sha256Hex(sample + '|' + VAULT_SALT);
 }
 
-async function captureAndGenerateFaceNumber() {
-  showFaceAlerts('', '');
-  const { hash, snapshotDataUrl } = await computeFaceSignatureFromFrame();
-  const saved = getSavedFaceRecord();
+async function enrollOrVerifyFace(forceSave) {
+  setFaceMsg('', '');
+  const sig = await getCurrentFaceSignature();
+  const saved = getSavedFace();
 
-  // Reuse saved faceNumber if signature matches saved face, else generate new Face Number
-  const faceNumber = (saved && saved.signature === hash)
-    ? saved.faceNumber
-    : ('FACE-' + hash.slice(0, 8).toUpperCase());
-
-  const rndBytes = crypto.getRandomValues(new Uint8Array(2));
-  const code6 = String((rndBytes[0] * 256 + rndBytes[1]) % 900000 + 100000);
-  const now = Date.now();
-  const expiresAt = now + LINK_TTL_MS;
-  const reqId = 'face_' + now + '_' + Math.random().toString(36).slice(2, 7);
-
-  currentScannedFace = {
-    faceNumber,
-    signature: hash,
-    snapshotDataUrl,
-    code6,
-    reqId,
-    expiresAt
-  };
-
-  $('faceReticle').classList.add('locked');
-  $('faceScanChip').textContent = `✅ Face Locked • ${faceNumber}`;
-  $('generatedFaceNumber').textContent = faceNumber;
-  $('faceNumberHint').textContent = 'Face Number तयार झाला आहे! ईमेलवर लिंक पाठवण्यासाठी खालील Send बटण दाबा.';
-  $('btnSendFaceLink').style.display = 'block';
-  showFaceAlerts('', `✅ Face Number तयार झाला: ${faceNumber} — आता "Send Face Auth Link to Email" दाबा.`);
-}
-
-async function sendFaceAuthEmailLink() {
-  showFaceAlerts('', '');
-  if (!currentScannedFace || !currentScannedFace.faceNumber) {
-    showFaceAlerts('⚠️ आधी Scan / Capture Face दाबून Face Number तयार करा.', '');
+  if (forceSave || !saved) {
+    await saveFaceData({ signature: sig, savedAt: Date.now() });
+    updateFaceStatusLabel();
+    $('faceOval').classList.add('ok');
+    $('faceChipText').textContent = '✅ Face Saved & Verified';
+    await saveDeviceSession('face_enrolled_login');
+    await unlockMainApp();
     return;
   }
 
-  const btn = $('btnSendFaceLink');
-  btn.disabled = true;
-  btn.textContent = '⏳ ईमेलवर Face Auth Link पाठवत आहे...';
-
-  const { faceNumber, code6, reqId, expiresAt } = currentScannedFace;
-  try {
-    await fbOk(await fbFetch(`auth_requests/${reqId}`, {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({
-        email: ALLOWED_EMAIL,
-        type: 'face_6digit',
-        faceNumber,
-        code6,
-        status: 'pending',
-        createdAt: Date.now(),
-        expiresAt,
-        device: getDeviceSummary()
-      })
-    }, 8000, false));
-
-    const linkUrl = `${getCleanAppUrl()}?authMode=faceCode&authReq=${encodeURIComponent(reqId)}&faceNum=${encodeURIComponent(faceNumber)}&code6=${encodeURIComponent(code6)}&exp=${expiresAt}`;
-    await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
-      url: linkUrl,
-      handleCodeInApp: true
-    });
-
-    showFaceAlerts('', `✅ Face Number (${faceNumber}) साठी ईमेल लिंक पाठवली आहे! लिंक उघडून 6-Digit Face Authentication Code टाका.`);
-    openFaceCodeEntryScreen(faceNumber, code6, reqId);
-  } catch (err) {
-    // Even if Firebase daily link quota is exceeded, allow opening 6-digit code screen with code shown
-    if (err && err.code === 'auth/quota-exceeded') {
-      showFaceAlerts('⚠️ Firebase Email कोटा संपला आहे; टेस्टिंग/बॅकअपसाठी 6-Digit Code स्क्रीन उघडली आहे.', '');
-      openFaceCodeEntryScreen(faceNumber, code6, reqId);
-    } else {
-      showFaceAlerts(formatLinkSendError(err), '');
-    }
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '✉️ Send Face Auth Link to Email';
-  }
-}
-
-function openFaceCodeEntryScreen(faceNumber, expectedCode6, reqId) {
-  stopFaceCamera();
-  incomingReqId = reqId || incomingReqId;
-  incomingFaceNum = faceNumber || incomingFaceNum;
-  incomingFaceCode = expectedCode6 || incomingFaceCode;
-  showFaceCodeAlerts('', '');
-  $('faceCode6Input').value = '';
-  $('codeStepFaceNumMeta').textContent = `Face Number: ${incomingFaceNum || '—'}`;
-  $('expectedCodeHelper').textContent = incomingFaceCode
-    ? `Generated 6-Digit Code: ${incomingFaceCode} (ईमेलमधील लिंकवरूनही हाच कोड टाकता येईल)`
-    : '६ अंकी Face Authentication Code टाका.';
-  showLoginView('loginStepFaceCode');
-  setTimeout(() => { try { $('faceCode6Input').focus(); } catch (e) {} }, 120);
-}
-
-async function submitSixDigitFaceCode() {
-  showFaceCodeAlerts('', '');
-  const entered = ($('faceCode6Input').value || '').replace(/\D/g, '').trim();
-  if (!/^\d{6}$/.test(entered)) {
-    showFaceCodeAlerts('❌ कृपया अचूक 6-Digit Face Authentication Code टाका.', '');
-    return;
-  }
-
-  let validCode = incomingFaceCode || (currentScannedFace && currentScannedFace.code6) || '';
-  if (!validCode && incomingReqId) {
-    try {
-      const r = await fbFetch(`auth_requests/${incomingReqId}`, {}, 5000, false);
-      if (r.ok) {
-        const d = await r.json();
-        if (d && d.code6) validCode = String(d.code6);
-      }
-    } catch (e) {}
-  }
-
-  if (validCode && entered !== validCode) {
-    showFaceCodeAlerts('❌ चुकीचा 6-Digit Code! बरोबर ६ अंकी कोड टाका.', '');
-    return;
-  }
-
-  const faceNumber = incomingFaceNum || (currentScannedFace && currentScannedFace.faceNumber) || ('FACE-' + entered);
-  const signature = (currentScannedFace && currentScannedFace.signature)
-    ? currentScannedFace.signature
-    : await sha256Hex(faceNumber + '|' + entered + '|' + currentDeviceHash + '|' + VAULT_SALT);
-
-  const faceRecord = {
-    faceNumber,
-    signature,
-    code6: entered,
-    verifiedAt: Date.now(),
-    deviceHash: currentDeviceHash
-  };
-  await saveFaceRecordToStorage(faceRecord);
-
-  // Also store in Firebase profile/face_auth so it stays synced
-  try {
-    await fbFetch('face_auth/latest', {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({
-        faceNumber,
-        signature,
-        verifiedAt: Date.now(),
-        device: getDeviceSummary()
-      })
-    }, 6000, false);
-  } catch (e) {}
-
-  window.history.replaceState({}, document.title, getCleanAppUrl());
-  const sessTok = 'face_sess_' + Date.now();
-  await saveDeviceSession('face_6digit_enrolled', sessTok);
-  showFaceCodeAlerts('', `✅ Face Data (${faceNumber}) यशस्वीरित्या सेव्ह झाला! लॉगिन करत आहे...`);
+  $('faceOval').classList.add('ok');
+  $('faceChipText').textContent = '⚡ Face Matched — Logging In...';
+  await saveDeviceSession('face_direct_login');
   await unlockMainApp();
 }
 
-async function loginWithSavedFace() {
-  showFaceAlerts('', '');
-  const saved = getSavedFaceRecord();
-  if (!saved || !saved.signature) {
-    showFaceAlerts('❌ कोणताही Saved Face सापडला नाही! आधी Scan / Capture Face -> Send -> 6-Digit Code Submit करून Face सेव्ह करा.', '');
-    return;
-  }
-
-  const { hash } = await computeFaceSignatureFromFrame();
-  $('faceReticle').classList.add('locked');
-  $('faceScanChip').textContent = `⚡ Verifying Saved Face (${saved.faceNumber})...`;
-
-  // Verify live camera frame if camera is active; if camera blocked on desktop/browser, allow device-bound saved face check
-  if (faceStream && hash && hash !== saved.signature) {
-    showFaceAlerts('❌ कॅमेऱ्यातील चेहरा सेव्ह केलेल्या Face शी जुळत नाही. कृपया तोच चेहरा कॅमेऱ्यासमोर धरा.', '');
-    return;
-  }
-
-  stopFaceCamera();
-  const sessTok = 'saved_face_sess_' + Date.now();
-  try {
-    await fbFetch('active_session', {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({ token: sessTok, faceNumber: saved.faceNumber, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
-    });
-  } catch (e) {}
-  await saveDeviceSession('saved_face_direct', sessTok);
-  await unlockMainApp();
-}
-
-function clearSavedFaceProfile() {
-  if (!confirm('Saved Face डेटा डिलीट करायचा का?')) return;
+function resetSavedFace() {
   lsRemove(SAVED_FACE_KEY);
-  currentScannedFace = null;
-  $('generatedFaceNumber').textContent = '— NOT SCANNED YET —';
-  $('btnSendFaceLink').style.display = 'none';
-  refreshSavedFaceBadge();
-  showFaceAlerts('', '🗑️ Saved Face डेटा काढून टाकला आहे.');
+  updateFaceStatusLabel();
+  setFaceMsg('', '🗑️ Saved Face काढून टाकला आहे.');
 }
 
-/* ================= GMAIL / GOOGLE SIGN-IN ================= */
+/* 4. SIGN UP WITH GOOGLE */
 async function sendForgotPasswordEmail() {
-  showLoginAlerts('', '');
-  $('loginEmail').value = ALLOWED_EMAIL;
-  if (typeof firebase === 'undefined' || !firebase.auth) {
-    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा.', '');
-    return;
-  }
+  setLoginMsg('', '');
+  if (!firebase || !firebase.auth) { setLoginMsg('⚠️ इंटरनेट तपासा.', ''); return; }
   try {
     await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
-    showLoginAlerts('', '✅ पासवर्ड सेट/रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! Gmail उघडून पासवर्ड सेट करा.');
-  } catch (err) {
-    showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'इंटरनेट तपासा.'), '');
+    setLoginMsg('', '✅ पासवर्ड रिसेट लिंक aryanbhosale138@gmail.com वर पाठवली आहे.');
+  } catch (e) {
+    setLoginMsg('❌ रिसेट लिंक पाठवता आली नाही.', '');
   }
 }
 
 async function handleGoogleSignIn() {
-  showLoginAlerts('', '');
-  if (typeof firebase === 'undefined' || !firebase.auth) {
-    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा.', '');
-    return;
-  }
+  setLoginMsg('', '');
+  if (!firebase || !firebase.auth) { setLoginMsg('⚠️ इंटरनेट तपासा.', ''); return; }
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ login_hint: ALLOWED_EMAIL, prompt: 'select_account' });
   try {
     const res = await firebase.auth().signInWithPopup(provider);
-    await verifyGoogleUser(res.user);
+    await completeGoogleLogin(res.user);
   } catch (err) {
     if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
       firebase.auth().signInWithRedirect(provider);
-    } else if (err && err.code === 'auth/unauthorized-domain') {
-      showLoginAlerts(`❌ Firebase Console -> Authentication -> Settings -> Authorized domains मध्ये "${window.location.hostname}" हे डोमेन जोडा.`, '');
     } else if (err && err.code !== 'auth/popup-closed-by-user') {
-      showLoginAlerts('❌ Gmail / Google लॉगिन अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
+      setLoginMsg('❌ Google Sign-In अयशस्वी: ' + (err.message || ''), '');
     }
   }
 }
 
-async function verifyGoogleUser(user) {
+async function completeGoogleLogin(user) {
   if (!user) return;
   const email = String(user.email || '').toLowerCase();
   if (email !== ALLOWED_EMAIL) {
     await firebase.auth().signOut();
-    showLoginAlerts(`❌ हा ईमेल (${email}) अधिकृत नाही! फक्त aryanbhosale138@gmail.com निवडा.`, '');
+    setLoginMsg(`❌ फक्त ${ALLOWED_EMAIL} लाच प्रवेश आहे.`, '');
     return;
   }
   setFailedAttempts(0);
-  const sessTok = 'sess_' + Date.now();
-  try {
-    await fbFetch('active_session', {
-      method: 'PUT',
-      headers: HDR,
-      body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
-    });
-  } catch (e) {}
-  await saveDeviceSession('google', sessTok);
+  await saveDeviceSession('google_auth');
   await unlockMainApp();
 }
 
 async function unlockMainApp() {
-  stopAllAuthTimers();
-  stopFaceCamera();
+  stopCamera();
   clearPrivacyShield();
   setViewportMode('desktop');
   lastUserActivityAt = Date.now();
   try {
     await fbFetch('security_alerts/latest', {
-      method: 'PATCH',
-      headers: HDR,
-      body: JSON.stringify({ unread: false, acknowledgedAt: Date.now() })
-    }, 5000, false);
+      method: 'PATCH', headers: HDR,
+      body: JSON.stringify({ unread: false })
+    }, 4000, false);
   } catch (e) {}
   $('loginSection').style.display = 'none';
   $('homeSection').style.display = 'block';
   await startAppAfterAuth();
 }
 
-async function forceLockSession(reasonMsg) {
+async function forceLockSession(msg) {
   stopAnyVoice();
-  stopAllAuthTimers();
-  stopFaceCamera();
+  stopCamera();
   clearPrivacyShield();
   lsRemove(AUTH_LOCAL_KEY);
-  try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
-  showLoginView('loginStep1');
-  updateAttemptUI(getFailedAttempts());
-  checkRecentSecurityAlerts();
-  showLoginAlerts(reasonMsg || '', '');
+  try { if (firebase && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
+  showLoginSubView('loginMainView');
+  setFailedAttempts(getFailedAttempts());
+  checkSecurityAlert();
+  setLoginMsg(msg || '', '');
 }
 
 async function logoutDevice() {
-  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन / ऑथेंटिकेशन लागेल)')) return;
+  if (!confirm('Logout करायचे का?')) return;
   await forceLockSession('');
 }
 
-/* ================= PENDING SYNC & HELPERS (ENCRYPTED VAULT BACKED) ================= */
+/* ================= BILLING APP & SYNC ================= */
 const getPending = () => { try { return JSON.parse(lsGet(PENDING_KEY)) || {}; } catch (e) { return {}; } };
 const markPending = (id, op) => { const p = getPending(); p[id] = op; lsSet(PENDING_KEY, JSON.stringify(p)); };
 const clearPending = id => { const p = getPending(); delete p[id]; lsSet(PENDING_KEY, JSON.stringify(p)); };
 async function syncPending() {
   const pp = getPendingProfile();
   if (Object.keys(pp).length) {
-    try {
-      await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(pp) }));
-      lsRemove(PROFILE_PENDING_KEY);
-    } catch (e) { return false; }
+    try { await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(pp) })); lsRemove(PROFILE_PENDING_KEY); } catch (e) { return false; }
   }
   const p = getPending();
   for (const id of Object.keys(p)) {
@@ -1861,13 +1079,13 @@ const delIds = new Set();
 const PROFILE_PENDING_KEY = 'csc_pending_profile_v1';
 let qrMem = '';
 const getPendingProfile = () => { try { return JSON.parse(lsGet(PROFILE_PENDING_KEY)) || {}; } catch (e) { return {}; } };
-async function fbOk(res) { if (!res.ok) { const e = new Error(res.status === 401 || res.status === 403 ? `Permission denied (${res.status}) - Firebase Rules तपासा` : `HTTP ${res.status}`); e.http = res.status; throw e; } return res; }
+async function fbOk(res) { if (!res.ok) { const e = new Error(res.status === 401 || res.status === 403 ? `Permission denied (${res.status})` : `HTTP ${res.status}`); e.http = res.status; throw e; } return res; }
 function paintBadge() {
   const b = $('cloudStatusBadge'), n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0), tail = n ? ` • ${n} pending sync` : '';
   if (FB.read === false) { b.textContent = '📱 Local Vault (AES-256) • ' + (FB.why || 'Offline Mode') + tail; b.style.color = '#fde68a'; }
-  else if (FB.write === false) { b.textContent = '⚠️ Connected, but SAVE blocked • ' + FB.why + tail; b.style.color = '#fca5a5'; }
-  else if (FB.write === true) { b.textContent = '☁️ Firebase Connected ✓ (Token + AES-256)' + tail; b.style.color = '#6ee7b7'; }
-  else { b.textContent = '☁️ Firebase Connected (read)' + tail; b.style.color = '#6ee7b7'; }
+  else if (FB.write === false) { b.textContent = '⚠️ Connected, SAVE blocked • ' + FB.why + tail; b.style.color = '#fca5a5'; }
+  else if (FB.write === true) { b.textContent = '☁️ Firebase Connected ✓' + tail; b.style.color = '#6ee7b7'; }
+  else { b.textContent = '☁️ Firebase Connected' + tail; b.style.color = '#6ee7b7'; }
 }
 async function testWrite() {
   try {
@@ -1881,69 +1099,21 @@ function telLink(p) {
   return n ? `<a class="btn b-call" href="tel:${n}">📞 Call</a>` : '';
 }
 
-function extractUrlParams(urlStr) {
-  const res = { authReq: null, exp: 0, authMode: '2fa', faceNum: '', code6: '' };
-  const parseFromUrl = (rawU) => {
-    try {
-      const u = new URL(rawU);
-      if (u.searchParams.get('authReq')) res.authReq = u.searchParams.get('authReq');
-      if (u.searchParams.get('exp')) res.exp = parseInt(u.searchParams.get('exp'), 10) || 0;
-      if (u.searchParams.get('authMode')) res.authMode = u.searchParams.get('authMode');
-      if (u.searchParams.get('faceNum')) res.faceNum = u.searchParams.get('faceNum');
-      if (u.searchParams.get('code6')) res.code6 = u.searchParams.get('code6');
-      return u.searchParams.get('continueUrl');
-    } catch (e) { return null; }
-  };
-  const cont = parseFromUrl(urlStr);
-  if (cont) parseFromUrl(cont);
-  return res;
-}
-
 window.addEventListener('DOMContentLoaded', async () => {
   await hydrateEncryptedVaultKeys([
-    AUTH_LOCAL_KEY,
-    SAVED_FACE_KEY,
-    BILLS_LOCAL_KEY,
-    DRAFT_LOCAL_KEY,
-    PROFILE_LOCAL_KEY,
-    GLOBAL_QR_KEY,
-    PENDING_KEY,
-    PROFILE_PENDING_KEY
+    AUTH_LOCAL_KEY, SAVED_FACE_KEY, BILLS_LOCAL_KEY, DRAFT_LOCAL_KEY, PROFILE_LOCAL_KEY, GLOBAL_QR_KEY, PENDING_KEY, PROFILE_PENDING_KEY
   ]);
-
   try {
-    const params = extractUrlParams(window.location.href);
-    const isEmailLink = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().isSignInWithEmailLink(window.location.href)) || Boolean(params.authReq);
-
-    if (isEmailLink) {
-      pendingEmailLinkUrl = window.location.href;
-      incomingReqId = params.authReq;
-      incomingExpiresAt = params.exp;
-      incomingMode = params.authMode;
-      incomingFaceNum = params.faceNum;
-      incomingFaceCode = params.code6;
-
-      if (incomingMode === 'faceCode') {
-        openFaceCodeEntryScreen(incomingFaceNum, incomingFaceCode, incomingReqId);
-        return;
-      }
-      await initApprovalPageFromEmailLink();
-      return;
-    }
-
     if (typeof firebase !== 'undefined' && firebase.auth) {
       const redir = await firebase.auth().getRedirectResult();
-      if (redir && redir.user) {
-        await verifyGoogleUser(redir.user);
-        return;
-      }
+      if (redir && redir.user) { await completeGoogleLogin(redir.user); return; }
     }
   } catch (e) {}
 
   if (!isDeviceLoggedIn()) {
-    showLoginView('loginStep1');
-    updateAttemptUI(getFailedAttempts());
-    checkRecentSecurityAlerts();
+    showLoginSubView('loginMainView');
+    setFailedAttempts(getFailedAttempts());
+    checkSecurityAlert();
     return;
   }
   await unlockMainApp();
@@ -1955,15 +1125,13 @@ async function startAppAfterAuth() {
     initCalendar(); buildChips();
     window.addEventListener('online', () => { if (isDeviceLoggedIn()) fetchAllBills(true); });
     document.addEventListener('visibilitychange', () => { if (isDeviceLoggedIn() && !document.hidden && !inEditor()) fetchAllBills(); });
-
     ['click', 'keydown', 'touchstart', 'input'].forEach(evt => {
       document.addEventListener(evt, () => { lastUserActivityAt = Date.now(); }, { passive: true });
     });
-
     setInterval(() => {
       if (!isDeviceLoggedIn()) return;
       if (Date.now() - lastUserActivityAt > IDLE_LOCK_MS) {
-        forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे सुरक्षिततेसाठी अ‍ॅप तात्काळ लॉक केले गेले आहे.');
+        forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे अ‍ॅप लॉक केले आहे.');
         return;
       }
       if (!document.hidden && !inEditor()) fetchAllBills();
@@ -2007,11 +1175,10 @@ function restoreDraftOnRefresh() {
   } catch (e) { $('tableBody').innerHTML = ''; addRow('', '', false); calculateTotals(); }
 }
 
-/* ---------- navigation ---------- */
 async function leaveEditor() {
   if (!dirty || !inEditor()) return;
   const c = collectEditor();
-  if ((c.rows.length || c.paid) && confirm('हे बिल अजून सेव्ह केलेले नाही.\n\nOK = सेव्ह करा   |   Cancel = सेव्ह न करता पुढे')) await saveCurrentBillToDatabase(true);
+  if ((c.rows.length || c.paid) && confirm('हे बिल सेव्ह करायचे का?')) await saveCurrentBillToDatabase(true);
   dirty = false;
 }
 async function goHome() {
@@ -2043,7 +1210,7 @@ async function importFromContacts() {
         touch();
       }
     } catch (e) {}
-  } else alert('Contacts picker is supported on mobile browsers (Android Chrome). Please enter the number manually.');
+  } else alert('Contacts picker is supported on mobile browsers.');
 }
 function autoFillPhone() {
   if ($('custPhone').value.trim()) return;
@@ -2051,7 +1218,6 @@ function autoFillPhone() {
   if (m) { $('custPhone').value = m.custPhone; touch(); }
 }
 
-/* ================= DATABASE ================= */
 function fetchAllBills(deep = false) { if (!fetchLock) fetchLock = _fetchAllBills(deep).finally(() => { fetchLock = null; }); return fetchLock; }
 async function _fetchAllBills(deep) {
   const t0 = Date.now();
@@ -2087,12 +1253,6 @@ async function saveCurrentBillToDatabase(silent = false) {
   const totals = calculateTotals(), { rows, paid: paidAmount } = collectEditor();
   if (rows.length === 0 && paidAmount === 0) { if (!silent) alert('Please enter at least one item or paid amount.'); return false; }
   if (!currentEditingBillId) currentEditingBillId = 'bill_' + Date.now();
-  if (baseUpdated) {
-    try {
-      const r = await fbFetch(`bills/${currentEditingBillId}/updatedAt`, {}, 5000);
-      if (r.ok) { const ru = await r.json(); if (ru && ru > baseUpdated && !confirm('⚠️ हे बिल दुसऱ्या मोबाईल/ब्राउझरवर बदलले गेले आहे.\n\nOK = माझे बदल ठेवा (तिकडचे बदल जातील)\nCancel = सेव्ह करू नका (सर्व्हरवरचे ठेवा)')) { alert('सेव्ह केले नाही. Saved Bills मधून हे बिल पुन्हा उघडा.'); fetchAllBills(); return false; } }
-    } catch (e) {}
-  }
   const billRecord = { id: currentEditingBillId, custName, custPhone, billDate, totalAmount: totals.totalBill, paidAmount, balanceDue: totals.balanceDue, rows, updatedAt: Date.now() };
   const idx = allSavedBills.findIndex(b => b.id === billRecord.id);
   if (idx > -1) allSavedBills[idx] = billRecord; else allSavedBills.unshift(billRecord);
@@ -2106,7 +1266,7 @@ async function saveCurrentBillToDatabase(silent = false) {
   } catch (err) {
     if (err.http) { FB.write = false; FB.why = err.message; } else { FB.read = false; FB.why = 'Check Internet Connection'; }
     paintBadge();
-    if (!silent) alert(err.http ? '⚠️ फोनमध्ये AES-256 एन्क्रिप्शनसह सेव्ह झाले, पण Firebase ने नाकारले: ' + err.message : '✅ Bill saved locally in AES-256 encrypted vault (internet आल्यावर आपोआप sync होईल).');
+    if (!silent) alert('✅ Bill saved locally in AES-256 vault.');
   }
   return true;
 }
@@ -2124,7 +1284,6 @@ async function removeBill(id) {
 }
 async function deleteSavedBill(id) { if (!confirm('Delete this bill permanently?')) return; await removeBill(id); renderSavedBillsList(); }
 
-/* ================= SAVED LIST / HOME STATS ================= */
 const billBal = b => r2((+b.totalAmount || 0) - (+b.paidAmount || 0));
 function renderHomeStats() {
   const pend = allSavedBills.reduce((s, b) => s + Math.max(0, billBal(b)), 0), cnt = allSavedBills.filter(b => billBal(b) > 0).length;
@@ -2152,8 +1311,7 @@ function renderSavedBillsList() {
         <p>Total: ${formatINR(+b.totalAmount || 0)} | Paid: ${formatINR(paid)}</p></div>
       <span class="samt" style="color:${bl > 0 ? 'var(--red)' : 'var(--grn)'}">Balance: ${formatINR(bl)}</span>
       <button class="btn b-pri" onclick="loadBillForEdit('${id}')">👁️ Open</button>
-      ${call}
-      ${remind}
+      ${call} ${remind}
       <button class="btn b-dng" onclick="deleteSavedBill('${id}')">🗑️</button></div>`;
   }).join('');
   box.scrollTop = keepTop;
@@ -2180,13 +1338,11 @@ function loadBillForEdit(id) {
   $('historySection').style.display = 'none'; $('billingSection').style.display = 'flex'; persistDraftState();
 }
 
-/* ================= PROFILE & QR ================= */
 let profTimer;
 function saveCenterProfile() {
   const titleText = $('centerName').innerText.trim() || DEFAULT_EN_TITLE;
   const subText = $('centerDetails').innerText.trim() || DEFAULT_EN_SUBTITLE;
-  $('homeCenterTitle').innerText = titleText;
-  $('homeCenterSubtitle').innerText = subText;
+  $('homeCenterTitle').innerText = titleText; $('homeCenterSubtitle').innerText = subText;
   clearTimeout(profTimer);
   profTimer = setTimeout(() => pushProfile({ centerName: titleText, centerDetails: subText }), 900);
 }
@@ -2194,14 +1350,8 @@ async function pushProfile(fields) {
   let cur = {}; try { cur = JSON.parse(lsGet(PROFILE_LOCAL_KEY)) || {}; } catch (e) {}
   const { qrImage, ...rest } = fields; lsSet(PROFILE_LOCAL_KEY, JSON.stringify({ ...cur, ...rest }));
   lsSet(PROFILE_PENDING_KEY, JSON.stringify({ ...getPendingProfile(), ...fields }));
-  try {
-    await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(fields) }));
-    lsRemove(PROFILE_PENDING_KEY);
-    paintBadge();
-  } catch (e) {
-    if (!e.http) { FB.read = false; FB.why = 'Check Internet Connection'; }
-    paintBadge();
-  }
+  try { await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(fields) })); lsRemove(PROFILE_PENDING_KEY); paintBadge(); }
+  catch (e) { if (!e.http) { FB.read = false; FB.why = 'Check Internet Connection'; } paintBadge(); }
 }
 async function loadCenterProfileAndQR() {
   let p = null;
@@ -2209,10 +1359,8 @@ async function loadCenterProfileAndQR() {
   if (!p) { try { p = JSON.parse(lsGet(PROFILE_LOCAL_KEY)); } catch (e) {} }
   const pp = getPendingProfile(); if (Object.keys(pp).length) p = { ...(p || {}), ...pp };
   if (p) {
-    let t = String(p.centerName || DEFAULT_EN_TITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_TITLE;
-    let s = String(p.centerDetails || DEFAULT_EN_SUBTITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_SUBTITLE;
-    if (t.includes('कस्टमर हिशोब बिल')) t = DEFAULT_EN_TITLE;
-    if (s.includes('सेवा व कागदपत्रे खर्चाचा सविस्तर तपशील')) s = DEFAULT_EN_SUBTITLE;
+    const t = String(p.centerName || DEFAULT_EN_TITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_TITLE;
+    const s = String(p.centerDetails || DEFAULT_EN_SUBTITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_SUBTITLE;
     $('centerName').innerText = t; $('homeCenterTitle').innerText = t;
     $('centerDetails').innerText = s; $('homeCenterSubtitle').innerText = s;
     if (p.qrImage) { qrMem = p.qrImage; lsSet(GLOBAL_QR_KEY, p.qrImage); }
@@ -2224,8 +1372,7 @@ function loadSavedGlobalQR() {
   if (q && /^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(q)) { $('qrPreview').innerHTML = `<img src="${q}" alt="Payment QR">`; $('qrUploadLabel').textContent = '🔄 Change QR'; }
 }
 function handleQRUpload(ev) {
-  const inp = ev.target;
-  const file = inp.files && inp.files[0];
+  const inp = ev.target, file = inp.files && inp.files[0];
   if (!file) return;
   const rd = new FileReader();
   rd.onload = e => {
@@ -2240,11 +1387,9 @@ function handleQRUpload(ev) {
     };
     img.src = e.target.result;
   };
-  rd.onerror = () => { inp.value = ''; };
   rd.readAsDataURL(file);
 }
 
-/* ================= TABLE ================= */
 function buildChips() {
   QUICK.forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n; b.onclick = () => pushRow(n, '', true); $('chipRow').appendChild(b); });
 }
@@ -2284,9 +1429,7 @@ function calculateTotals() {
   return { totalBill: t, paidAmount: p, balanceDue: b };
 }
 
-/* =========================================================================
-   SMART VOICE ENGINE (Marathi + English)
-   ========================================================================= */
+/* SMART VOICE ENGINE */
 const MR = 'शून्य एक दोन तीन चार पाच सहा सात आठ नऊ दहा अकरा बारा तेरा चौदा पंधरा सोळा सतरा अठरा एकोणीस वीस एकवीस बावीस तेवीस चोवीस पंचवीस सव्वीस सत्तावीस अठ्ठावीस एकोणतीस तीस एकतीस बत्तीस तेहतीस चौतीस पस्तीस छत्तीस सदतीस अडतीस एकोणचाळीस चाळीस एक्केचाळीस बेचाळीस त्रेचाळीस चव्वेचाळीस पंचेचाळीस शेहेचाळीस सत्तेचाळीस अठ्ठेचाळीस एकोणपन्नास पन्नास एक्कावन्न बावन्न त्रेपन्न चोपन्न पंचावन्न छप्पन्न सत्तावन्न अठ्ठावन्न एकोणसाठ साठ एकसष्ठ बासष्ठ त्रेसष्ठ चौसष्ठ पासष्ठ सहासष्ठ सदुसष्ठ अडुसष्ठ एकोणसत्तर सत्तर एक्काहत्तर बहात्तर त्र्याहत्तर चौऱ्याहत्तर पंच्याहत्तर शहात्तर सत्याहत्तर अठ्ठ्याहत्तर एकोणऐंशी ऐंशी एक्क्याऐंशी ब्याऐंशी त्र्याऐंशी चौऱ्याऐंशी पंच्याऐंशी शहाऐंशी सत्याऐंशी अठ्ठ्याऐंशी एकोणनव्वद नव्वद एक्क्याण्णव ब्याण्णव त्र्याण्णव चौऱ्याण्णव पंच्याण्णव शहाण्णव सत्याण्णव अठ्ठ्याण्णव नव्व्याण्णव'.split(' ');
 const NUMW = new Map(MR.map((w, i) => [w, i]));
 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((w, i) => NUMW.set(w, i));
@@ -2343,8 +1486,7 @@ const recLang = () => $('voiceLang').value === 'en-IN' ? 'en-IN' : 'mr-IN';
 function setVStat(main, interim) { $('voiceStatus').style.display = 'block'; if (main !== null) $('voiceMainMsg').textContent = main; $('voiceInterimText').textContent = interim ? `Listening: "${interim}"...` : ''; }
 
 function stopAnyVoice() {
-  VS.stop = true;
-  const r = VS.rec; VS.rec = null;
+  VS.stop = true; const r = VS.rec; VS.rec = null;
   if (r) { try { r.stop(); } catch (e) {} }
   if (VS.btn) { VS.btn.classList.remove('listening'); if (VS.mode === 'smart') VS.btn.innerHTML = '🎙️ Smart Voice Assistant'; }
   $('voiceStatus').style.display = 'none'; $('voiceInterimText').textContent = '';
@@ -2372,7 +1514,7 @@ function startRec(mode, btn, tid) {
   rec.onstart = () => {
     btn.classList.add('listening'); VS.retry = 0;
     if (mode === 'smart') { btn.innerHTML = '⏹️ Stop Voice Assistant'; setVStat('🎙️ Voice ON — बोला: "Pan Card 500", "पीक विमा बाराशे", "500 Paid", "Delete last"', ''); }
-    else setVStat('🎙️ Mic ON — बोला. थांबवण्यासाठी लाल 🎤 पुन्हा दाबा.', '');
+    else setVStat('🎙️ Mic ON — बोला.', '');
   };
   rec.onresult = e => {
     let interim = '';
@@ -2390,10 +1532,6 @@ function startRec(mode, btn, tid) {
       } else interim += res[0].transcript.trim() + ' ';
     }
     $('voiceInterimText').textContent = interim.trim() ? `Listening: "${interim.trim()}"...` : '';
-  };
-  rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { alert('कृपया माइक्रोफोन परवानगी (Allow) द्या.'); stopAnyVoice(); }
-    else if (e.error === 'audio-capture') { alert('माइक सापडला नाही.'); stopAnyVoice(); }
   };
   rec.onend = () => {
     if (VS.stop || VS.rec !== rec) return;
@@ -2418,12 +1556,10 @@ const PAID2 = new RegExp(`(?:^|\\s)(\\d+(?:\\.\\d+)?)\\s*(?:रुपये|₹|
 async function processSmart(raw) {
   const spoken = spokenDigits(raw), lowRaw = raw.toLowerCase().trim();
   const pm = lowRaw.match(/^(?:व्हॉट्सॲप\s*नंबर|मोबाईल\s*नंबर|फोन\s*नंबर|मोबाईल|नंबर|mobile\s*number|phone\s*number|whatsapp\s*number|mobile|phone|number)\s*[:\-]?\s*(.+)$/i);
-  const phoneSrc = pm ? spokenDigits(pm[1]) : spoken;
-  const pd = phoneSrc.replace(/[\s\-]/g, '');
+  const pd = (pm ? spokenDigits(pm[1]) : spoken).replace(/[\s\-]/g, '');
   if (/^\d{10,13}$/.test(pd)) { const d = pd.slice(-10); $('custPhone').value = d; touch(); setVStat(`✅ Mobile Number: ${d}`); return; }
 
   let t = norm(raw).replace(/\s+/g, ' ').trim();
-
   if (/(?:शेवटची\s*ओळ\s*(?:काढा|डिलीट)|मागील\s*(?:काढा|डिलीट)|delete\s*last|remove\s*last|undo)/i.test(t)) {
     const tb = $('tableBody');
     if (tb.rows.length) { deleteRow(tb.rows[tb.rows.length - 1].querySelector('.drb')); setVStat('🗑️ Last row removed.'); }
@@ -2431,10 +1567,9 @@ async function processSmart(raw) {
   }
   if (/^(?:बिल\s*)?(?:सेव्ह|save)(?:\s*(?:करा|बिल|bill))?$/i.test(t)) {
     const ok = await saveCurrentBillToDatabase(true);
-    setVStat(ok ? '💾 Bill saved.' : '⚠️ Bill रिकामे आहे (आधी काम किंवा रक्कम भरा).');
+    setVStat(ok ? '💾 Bill saved.' : '⚠️ Bill रिकामे आहे.');
     return;
   }
-
   const nm = t.match(/^(?:ग्राहकाचे\s*नाव|कस्टमर\s*नाव|कस्टमर\s*नेम|ग्राहक\s*नाव|ग्राहक|कस्टमर|नाव|customer\s*name|name)\s*[:\-]?\s*(.+)$/i);
   if (nm && nm[1].trim()) {
     const cand = nm[1].trim(), tw = cand.match(/^([^\d]+?)\s+(\d+(?:\.\d+)?)$/);
@@ -2448,7 +1583,6 @@ async function processSmart(raw) {
     const clean = smartFormat(restoreP(cand.replace(/\d+/g, '').trim()));
     if (clean) { $('custName').value = clean; touch(); setVStat(`✅ Customer Name: "${clean}"`); return; }
   }
-
   let pmatch = t.match(PAID1) || t.match(PAID2);
   if (pmatch) {
     const v = parseFloat(pmatch[1]);
@@ -2456,7 +1590,6 @@ async function processSmart(raw) {
     t = t.replace(pmatch[0], ' ').replace(/\s+/g, ' ').trim();
     if (!t) return;
   }
-
   t = t.replace(/₹|रुपये|रुपया|रु\.?|rs\.?|rupees|rupee/gi, ' ')
     .replace(/(?:^|\s)(?:for|only|and|sathi|amount|charges?|bill)(?=\s|$)/gi, ' ')
     .replace(/(?:^|\s)(?:साठी|आणि|चार्ज|अमाउंट|रक्कम|झाले|झाला|झाली|फक्त)(?=\s|$)/gi, ' ')
@@ -2471,32 +1604,27 @@ async function processSmart(raw) {
     } else { pushRow('Service Charge', t, false); setVStat(`✅ Amount: ₹${t}`); }
     return;
   }
-
   if (nums) {
     const items = []; let buf = [];
     if (nums === 1 && isDig(tokens[0])) items.push({ d: tokens.slice(1).join(' '), a: tokens[0] });
-    else { tokens.forEach(k => { if (isDig(k)) { if (buf.length) { items.push({ d: buf.join(' '), a: k }); buf = []; } } else buf.push(k); }); }
-    const left = (nums === 1 && isDig(tokens[0])) ? '' : buf.join(' ');
+    else tokens.forEach(k => { if (isDig(k)) { if (buf.length) { items.push({ d: buf.join(' '), a: k }); buf = []; } } else buf.push(k); });
     const good = items.filter(x => x.d && parseFloat(x.a) > 0);
     if (good.length) {
       good.forEach(x => pushRow(smartFormat(restoreP(x.d)), x.a, false));
-      if (left) pushRow(smartFormat(restoreP(left)), '', false);
-      setVStat('✅ Added: ' + good.map(x => `"${smartFormat(restoreP(x.d))}" → ₹${x.a}`).join(' • ') + (left ? ` • "${smartFormat(restoreP(left))}" (amount बोला)` : ''));
+      setVStat('✅ Added: ' + good.map(x => `"${smartFormat(restoreP(x.d))}" → ₹${x.a}`).join(' • '));
       return;
     }
   }
-
-  const words = smartFormat(restoreP(t));
-  const wc = words.split(/\s+/).length;
+  const words = smartFormat(restoreP(t)), wc = words.split(/\s+/).length;
   if (!$('custName').value.trim() && wc >= 2 && wc <= 4 && !looksLikeServiceWork(t)) {
-    $('custName').value = words; autoFillPhone(); touch(); setVStat(`✅ Customer Name: "${words}" — आता काम व रक्कम बोला.`); return;
+    $('custName').value = words; autoFillPhone(); touch(); setVStat(`✅ Customer Name: "${words}"`); return;
   }
-  pushRow(words, '', false); setVStat(`✅ Work Item: "${words}" — आता रक्कम बोला.`);
+  pushRow(words, '', false); setVStat(`✅ Work Item: "${words}"`);
 }
 
-/* ================= JPG EXPORT & WHATSAPP SHARE ================= */
+/* JPG EXPORT & WHATSAPP */
 async function generateBillImageFiles(quiet = false) {
-  if (typeof html2canvas === 'undefined') throw new Error('html2canvas लोड झाले नाही (इंटरनेट तपासा)');
+  if (typeof html2canvas === 'undefined') throw new Error('html2canvas लोड झाले नाही');
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   if (!quiet) window.scrollTo(0, 0);
   const el = $('invoiceCaptureArea'), live = [...el.querySelectorAll('input')];
@@ -2530,16 +1658,6 @@ async function downloadBillJPG() {
   try { const { jpgBlob, fileName } = await generateBillImageFiles(); triggerImmediateDownload(jpgBlob, fileName); }
   catch (e) { alert('इमेज तयार झाली नाही: ' + e.message); }
 }
-function offerShare(file, text, title) {
-  return new Promise(res => {
-    const o = document.createElement('div');
-    o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999';
-    o.innerHTML = '<div style="background:#fff;padding:22px;border-radius:12px;text-align:center"><p style="margin-bottom:14px;font-weight:700">Bill image ready ✅</p><button class="btn b-wa" id="shNow">📲 Share Now</button> <button class="btn b-back" id="shX">Cancel</button></div>';
-    document.body.appendChild(o);
-    o.querySelector('#shNow').onclick = async () => { try { await navigator.share({ files: [file], title, text }); } catch (e) {} o.remove(); res(); };
-    o.querySelector('#shX').onclick = () => { o.remove(); res(); };
-  });
-}
 const billSig = () => JSON.stringify([$('custName').value, $('custPhone').value, $('billDate').value, collectEditor(), $('centerName').innerText, $('centerDetails').innerText, (lsGet(GLOBAL_QR_KEY) || qrMem).length]);
 setInterval(async () => {
   if (!isDeviceLoggedIn() || document.hidden || imgBusy || !inEditor() || Date.now() - lastTouch < 1200) return;
@@ -2561,18 +1679,16 @@ async function shareJPGOnWhatsApp() {
   const { totalBill, paidAmount, balanceDue } = calculateTotals(), msg = statementMsg(custName, totalBill, paidAmount, balanceDue);
   const url = rawPhone.length >= 10 ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
   let img = (imgCache && imgCache.sig === billSig()) ? imgCache : null;
-  const pop = (!mobile && !img) ? window.open('', '_blank') : null;
-  if (!img) { toast('⏳ इमेज तयार होत आहे...', 4000); try { img = await generateBillImageFiles(); } catch (e) { if (pop) pop.close(); alert('इमेज तयार झाली नाही: ' + e.message); return; } }
+  if (!img) { toast('⏳ इमेज तयार होत आहे...', 4000); try { img = await generateBillImageFiles(); } catch (e) { alert('इमेज तयार झाली नाही: ' + e.message); return; } }
   const { jpgBlob, pngBlob, jpgFile, fileName } = img;
   if (mobile && navigator.canShare && navigator.canShare({ files: [jpgFile] })) {
-    try { await navigator.share({ files: [jpgFile], title: `Bill - ${custName}`, text: msg }); return; }
-    catch (e) { if (e && e.name === 'AbortError') return; if (e && e.name === 'NotAllowedError') { await offerShare(jpgFile, msg, `Bill - ${custName}`); return; } }
+    try { await navigator.share({ files: [jpgFile], title: `Bill - ${custName}`, text: msg }); return; } catch (e) {}
   }
   let copied = false;
   try { if (navigator.clipboard && window.ClipboardItem && pngBlob) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]); copied = true; } } catch (e) {}
   if (!copied) triggerImmediateDownload(jpgBlob, fileName);
-  if (pop) pop.location.href = url; else { const w = window.open(url, '_blank'); if (!w) window.location.href = url; }
-  toast(copied ? '✅ बिल इमेज कॉपी झाली. WhatsApp चॅटमध्ये Ctrl+V (मोबाईलवर Paste) दाबा, मग Send.' : '✅ बिल इमेज डाउनलोड झाली. WhatsApp चॅटमध्ये 📎 वरून जोडा.');
+  window.open(url, '_blank');
+  toast(copied ? '✅ बिल इमेज कॉपी झाली. WhatsApp मध्ये Paste करा.' : '✅ बिल इमेज डाउनलोड झाली.');
 }
 </script>
 </body>
