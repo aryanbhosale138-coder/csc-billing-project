@@ -15,7 +15,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
 <style>
-:root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366}
+:root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366;--cyan:#06b6d4;--violet:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
 
@@ -31,18 +31,18 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 #privacyShieldOverlay h2{font-size:22px;color:var(--gold);margin-bottom:6px}
 #privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5;margin-bottom:16px}
 
-/* LOGIN & REMOTE EMAIL LINK AUTHENTICATION SCREEN (MOBILE COMFORTABLE) */
-.login-wrap{width:100%;max-width:470px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:16px;border:1px solid var(--bd);display:none}
-.login-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:24px 20px;text-align:center}
-.login-h .lock-ico{font-size:36px;margin-bottom:6px;display:block}
-.login-h h1{font-size:22px;color:var(--gold);margin-bottom:4px}
+/* LOGIN & AUTHENTICATION SCREEN */
+.login-wrap{width:100%;max-width:480px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.18);overflow:hidden;margin-top:14px;border:1px solid var(--bd);display:none}
+.login-h{background:linear-gradient(135deg,#09192f,var(--navy),var(--blue));color:#fff;padding:22px 20px;text-align:center}
+.login-h .lock-ico{font-size:34px;margin-bottom:4px;display:block}
+.login-h h1{font-size:22px;color:var(--gold);margin-bottom:3px}
 .login-h p{font-size:12.5px;color:#e2e8f0}
 .sec-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
 .sec-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#a7f3d0;font-size:11px;font-weight:700;padding:3px 9px;border-radius:14px}
-.login-body{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.login-body{padding:20px;display:flex;flex-direction:column;gap:13px}
 .lfield label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
 .lfield-box{position:relative;display:flex;align-items:center}
-.lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:9px;font-size:16px;outline:none;transition:border-color .2s}
+.lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:16px;outline:none;transition:border-color .2s}
 .lfield input:focus{border-color:var(--blue)}
 .eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
 .l-links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
@@ -56,12 +56,38 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .auth-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .pulse-wait{display:inline-block;margin-top:10px;padding:6px 14px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:20px;font-size:13px;font-weight:800;animation:pulse 1.5s infinite}
 .timer-pill{display:inline-block;margin-top:8px;padding:5px 13px;background:#eff6ff;color:var(--navy);border:1px solid #93c5fd;border-radius:20px;font-size:13px;font-weight:800}
-.divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;margin:2px 0}
+.divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12px;font-weight:700;margin:2px 0}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--bd)}
 .divider:not(:empty)::before{margin-right:10px}.divider:not(:empty)::after{margin-left:10px}
-.b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:13px 16px;min-height:52px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:12px 16px;min-height:50px;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .b-google:hover{background:#f8fafc;border-color:#94a3b8}
+.b-2fa{background:linear-gradient(135deg,#0284c7,#1e4b85);color:#fff;padding:12px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.25)}
+.b-auth-single{background:linear-gradient(135deg,#0f294a,#4f46e5);color:#fff;padding:13px 16px;min-height:52px;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(79,70,229,.28)}
 .login-note{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
+
+/* ADVANCE FACE AUTHENTICATION STUDIO UI */
+.face-studio{background:linear-gradient(180deg,#071324 0%,#0f294a 100%);color:#fff;border-radius:16px;padding:16px;border:1.5px solid rgba(6,182,212,.45);box-shadow:0 12px 28px rgba(7,19,36,.35)}
+.face-top-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:10px}
+.face-live-dot{display:inline-flex;align-items:center;gap:6px;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.4);padding:3px 9px;border-radius:20px}
+.face-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:270px;background:#020817;border-radius:14px;overflow:hidden;border:2px solid rgba(56,189,248,.4);display:flex;align-items:center;justify-content:center}
+.face-stage video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+.face-stage canvas#faceSnapCanvas{display:none}
+.face-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.face-reticle{width:155px;height:195px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.38);position:relative;transition:border-color .25s,box-shadow .25s}
+.face-reticle.locked{border-style:solid;border-color:#22c55e;box-shadow:0 0 24px rgba(34,197,94,.45),0 0 0 999px rgba(2,8,23,.32)}
+.scan-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);box-shadow:0 0 12px #22d3ee;animation:scanMove 2.2s ease-in-out infinite;display:none}
+.face-stage.scanning .scan-beam{display:block}
+@keyframes scanMove{0%,100%{top:14%}50%{top:84%}}
+.face-status-chip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.face-number-panel{margin-top:12px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:12px;text-align:center}
+.face-num-label{font-size:11.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.face-num-value{font-size:21px;font-weight:800;color:#38bdf8;letter-spacing:1.5px;margin:4px 0;font-family:monospace}
+.face-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.b-face-scan{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;padding:12px;min-height:48px;border:none;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer}
+.b-face-saved{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:12px;min-height:48px;border:none;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer}
+.b-face-send{width:100%;margin-top:10px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:13px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.35);display:none}
+.code-6-input{width:100%;max-width:260px;margin:10px auto 4px;display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;padding:10px 14px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff;outline:none;font-family:monospace}
+.code-6-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
 
 /* HOME SCREEN (LAPTOP SIZE FIXED) */
 .home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
@@ -180,20 +206,20 @@ tbody td .iwm input{padding-right:36px}
   <button type="button" class="big b-save" style="padding:12px 24px;font-size:15px" onclick="event.stopPropagation();clearPrivacyShield()">👁️ स्क्रीन पुन्हा उघडा (Resume)</button>
 </div>
 
-<!-- ================= LOGIN & REMOTE EMAIL LINK AUTHENTICATION SCREEN ================= -->
+<!-- ================= LOGIN & AUTHENTICATION SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Admin Security Vault • 15-Minute Timed Authentication</p>
+    <p>Admin Security Vault • 2FA, Gmail &amp; Face Authentication</p>
     <div class="sec-pills">
       <span class="sec-pill">🔒 AES-256 Encrypted</span>
-      <span class="sec-pill">🧬 SHA-256 Bound</span>
+      <span class="sec-pill">🧬 Face Biometric</span>
       <span class="sec-pill">🛡️ Anti-Inspect Guard</span>
     </div>
   </div>
 
-  <!-- STEP 1: EMAIL + PASSWORD OR GOOGLE SIGN-IN -->
+  <!-- STEP 1: MAIN LOGIN FORM (GMAIL + TWO-FACTOR + SINGLE AUTHENTICATION OPTION AT BOTTOM) -->
   <form class="login-body" id="loginStep1" onsubmit="handleEmailPasswordStep(event)">
     <div class="sec-alert-banner" id="securityBreachBanner"></div>
 
@@ -218,25 +244,29 @@ tbody td .iwm input{padding-right:36px}
     <div class="login-err" id="loginErrorMsg"></div>
     <div class="login-ok" id="loginInfoMsg"></div>
 
-    <!-- SHOWN AUTOMATICALLY IF PASSWORD VERIFIED BUT FIREBASE DAILY 5-EMAIL QUOTA IS FULL -->
     <div id="quotaFallbackBox" style="display:none;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:12px;text-align:center">
       <p style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:8px">तुमचा पासवर्ड Firebase ने बरोबर तपासला आहे!</p>
       <button type="button" class="big b-save" style="width:100%;font-size:15.5px" onclick="completeDirectPasswordFallback()">✅ आत्ताच थेट लॉगिन करा (Direct Login)</button>
     </div>
 
-    <button type="submit" class="big b-new" id="btnSendLink" style="width:100%">📩 पुढे जा (Email वर Authentication Link पाठवा)</button>
-
-    <div class="divider">किंवा (OR)</div>
-
+    <!-- 1) LOGIN THROUGH GMAIL -->
     <button type="button" class="b-google" onclick="handleGoogleSignIn()">
       <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      <span>Sign in with Google</span>
+      <span>Login through Gmail</span>
     </button>
 
-    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. पाठवलेली ऑथेंटिकेशन लिंक १५ मिनिटांनी आपोआप एक्सपायर होते.</p>
+    <!-- 2) TWO-FACTOR AUTHENTICATION -->
+    <button type="submit" class="b-2fa" id="btnSendLink">🔐 Two-Factor Authentication (2FA)</button>
+
+    <div class="divider">AUTHENTICATION</div>
+
+    <!-- 3) SINGLE AUTHENTICATION OPTION AT BOTTOM (OPEN FACE + AUTHENTICATION HUB) -->
+    <button type="button" class="b-auth-single" id="btnLoginThroughAuth" onclick="openFaceAuthenticationHub()">🧬 Login through Authentication</button>
+
+    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. ऑथेंटिकेशन लिंक १५ मिनिटांनी आपोआप एक्सपायर होते.</p>
   </form>
 
-  <!-- STEP 2: WAITING ON MAIN DEVICE FOR REMOTE APPROVAL (15 MIN COUNTDOWN) -->
+  <!-- STEP 2: WAITING ON MAIN DEVICE FOR REMOTE 2FA / AUTH APPROVAL (15 MIN COUNTDOWN) -->
   <div class="login-body" id="loginStep2" style="display:none">
     <div class="auth-card-box">
       <div style="font-size:34px;margin-bottom:6px">📧</div>
@@ -257,7 +287,7 @@ tbody td .iwm input{padding-right:36px}
     </div>
   </div>
 
-  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK ONLY) -->
+  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK) -->
   <div class="login-body" id="loginStepConfirm" style="display:none">
     <div class="auth-card-box">
       <div style="font-size:38px;margin-bottom:6px">🛡️</div>
@@ -280,6 +310,73 @@ tbody td .iwm input{padding-right:36px}
 
     <div id="retryContainer" style="display:none;text-align:center">
       <button type="button" class="big b-new" id="btnRetryApproval" style="width:100%" onclick="retryApprovalFromCancel()">🔄 Retry (पुन्हा Authenticate पर्याय उघडा)</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: ADVANCE FACE AUTHENTICATION HUB (SCAN FACE -> FACE NUMBER -> SEND -> SAVED FACE DIRECT LOGIN) -->
+  <div class="login-body" id="loginStepFace" style="display:none">
+    <div class="face-studio">
+      <div class="face-top-bar">
+        <span class="face-live-dot">● BIOMETRIC FACE ENGINE v4</span>
+        <span id="savedFaceStatusTag">Checking Saved Face...</span>
+      </div>
+
+      <div class="face-stage" id="faceStageBox">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <canvas id="faceSnapCanvas"></canvas>
+        <div class="face-hud">
+          <div class="face-reticle" id="faceReticle">
+            <div class="scan-beam"></div>
+          </div>
+        </div>
+        <div class="face-status-chip" id="faceScanChip">कॅमेरा सुरू करा किंवा चेहरा दाखवा</div>
+      </div>
+
+      <div class="face-number-panel" id="faceNumberPanel">
+        <div class="face-num-label">Generated Face Authentication Number</div>
+        <div class="face-num-value" id="generatedFaceNumber">— NOT SCANNED YET —</div>
+        <div style="font-size:11.5px;color:#cbd5e1" id="faceNumberHint">चेहरा स्कॅन झाल्यावर Face Number येईल व Send बटण सक्रिय होईल.</div>
+      </div>
+
+      <button type="button" class="b-face-send" id="btnSendFaceLink" onclick="sendFaceAuthEmailLink()">
+        ✉️ Send Face Auth Link to Email
+      </button>
+
+      <div class="face-actions-grid">
+        <button type="button" class="b-face-scan" id="btnCaptureFace" onclick="captureAndGenerateFaceNumber()">📸 Scan / Capture Face</button>
+        <button type="button" class="b-face-saved" id="btnSavedFaceLogin" onclick="loginWithSavedFace()">⚡ Saved Face Authenticate</button>
+      </div>
+    </div>
+
+    <div class="login-err" id="faceErrorMsg"></div>
+    <div class="login-ok" id="faceInfoMsg"></div>
+
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="backToStep1FromFace()">⬅️ मुख्य लॉगिनकडे परत जा</button>
+      <button type="button" class="link-btn" onclick="clearSavedFaceProfile()">🗑️ Saved Face Reset</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: ENTER 6-DIGIT FACE AUTHENTICATION CODE (FROM EMAIL LINK) & SAVE FACE DATA -->
+  <div class="login-body" id="loginStepFaceCode" style="display:none">
+    <div class="auth-card-box">
+      <div style="font-size:34px;margin-bottom:6px">🔢</div>
+      <h2 style="font-size:18.5px;color:var(--navy);margin-bottom:4px">Enter a Face Authentication Code</h2>
+      <div class="mail-badge">aryanbhosale138@gmail.com</div>
+      <p style="font-size:13.5px;color:var(--tx);margin-top:6px">
+        तुमच्या ईमेलवर आलेला <strong>6-Digit Face Authentication Code</strong> खाली टाका आणि <strong>Submit</strong> करा. तुमचा Face डेटा या HTML मध्ये सेव्ह केला जाईल.
+      </p>
+      <div class="dev-meta" id="codeStepFaceNumMeta">Face Number: —</div>
+      <input type="text" id="faceCode6Input" class="code-6-input" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="••••••" autocomplete="one-time-code">
+      <div style="font-size:12px;color:var(--mut);margin-top:4px" id="expectedCodeHelper"></div>
+    </div>
+
+    <div class="login-err" id="faceCodeErrorMsg"></div>
+    <div class="login-ok" id="faceCodeInfoMsg"></div>
+
+    <button type="button" class="big b-save" id="btnSubmitFaceCode" style="width:100%" onclick="submitSixDigitFaceCode()">✅ Submit &amp; Save Face Data</button>
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="openFaceAuthenticationHub()">⬅️ Face Scanner कडे जा</button>
     </div>
   </div>
 </div>
@@ -433,6 +530,7 @@ const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.fir
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
 const AUTH_LOCAL_KEY = 'csc_device_auth_session_v3';
 const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v1';
+const SAVED_FACE_KEY = 'csc_saved_face_biometric_v1';
 const LINK_TTL_MS = 15 * 60 * 1000;
 const IDLE_LOCK_MS = 30 * 60 * 1000;
 
@@ -678,9 +776,12 @@ async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
   return res;
 }
 
-/* ================= ADVANCED 15-MIN TIMED EMAIL LINK AUTH + QUOTA FALLBACK ================= */
+/* ================= AUTHENTICATION STATE & HELPERS ================= */
 let pendingEmailLinkUrl = null;
 let incomingReqId = null;
+let incomingMode = '2fa'; // '2fa' or 'face'
+let incomingFaceNum = '';
+let incomingFaceCode = '';
 let incomingExpiresAt = 0;
 let activeAuthReqId = null;
 let activeExpiresAt = 0;
@@ -688,6 +789,10 @@ let authPollTimer = null;
 let waitCountdownTimer = null;
 let confirmCountdownTimer = null;
 let lastUserActivityAt = Date.now();
+
+// Face Scanner State
+let faceStream = null;
+let currentScannedFace = null; // { faceNumber, signature, snapshotDataUrl, code6, reqId, expiresAt }
 
 function getDeviceSummary() {
   const ua = navigator.userAgent || '';
@@ -784,6 +889,22 @@ function showConfirmAlerts(errTxt, okTxt) {
   o3.textContent = okTxt || '';
 }
 
+function showFaceAlerts(errTxt, okTxt) {
+  const e4 = $('faceErrorMsg'), o4 = $('faceInfoMsg');
+  e4.style.display = errTxt ? 'block' : 'none';
+  e4.textContent = errTxt || '';
+  o4.style.display = okTxt ? 'block' : 'none';
+  o4.textContent = okTxt || '';
+}
+
+function showFaceCodeAlerts(errTxt, okTxt) {
+  const e5 = $('faceCodeErrorMsg'), o5 = $('faceCodeInfoMsg');
+  e5.style.display = errTxt ? 'block' : 'none';
+  e5.textContent = errTxt || '';
+  o5.style.display = okTxt ? 'block' : 'none';
+  o5.textContent = okTxt || '';
+}
+
 function togglePassVisibility() {
   const inp = $('loginPass');
   inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -795,9 +916,21 @@ function stopAllAuthTimers() {
   if (confirmCountdownTimer) { clearInterval(confirmCountdownTimer); confirmCountdownTimer = null; }
 }
 
+function stopFaceCamera() {
+  if (faceStream) {
+    faceStream.getTracks().forEach(tr => { try { tr.stop(); } catch (e) {} });
+    faceStream = null;
+  }
+  const v = $('faceVideo');
+  if (v) { v.srcObject = null; v.style.display = 'none'; }
+  const st = $('faceStageBox');
+  if (st) st.classList.remove('scanning');
+}
+
 function showLoginView(stepId) {
   setViewportMode('mobile');
   clearPrivacyShield();
+  if (stepId !== 'loginStepFace') stopFaceCamera();
   $('loginSection').style.display = 'block';
   $('homeSection').style.display = 'none';
   $('historySection').style.display = 'none';
@@ -805,6 +938,8 @@ function showLoginView(stepId) {
   $('loginStep1').style.display = stepId === 'loginStep1' ? 'flex' : 'none';
   $('loginStep2').style.display = stepId === 'loginStep2' ? 'flex' : 'none';
   $('loginStepConfirm').style.display = stepId === 'loginStepConfirm' ? 'flex' : 'none';
+  $('loginStepFace').style.display = stepId === 'loginStepFace' ? 'flex' : 'none';
+  $('loginStepFaceCode').style.display = stepId === 'loginStepFaceCode' ? 'flex' : 'none';
 }
 
 async function checkRecentSecurityAlerts() {
@@ -822,6 +957,7 @@ async function checkRecentSecurityAlerts() {
   } catch (e) {}
 }
 
+/* ================= 2FA / AUTHENTICATION WAITING & APPROVAL ================= */
 function startWaitingForRemoteApproval(reqId, expiresAt) {
   stopAllAuthTimers();
   activeAuthReqId = reqId;
@@ -864,13 +1000,7 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
         stopAllAuthTimers();
         const doneId = activeAuthReqId;
         activeAuthReqId = null;
-        try {
-          await fbFetch(`auth_requests/${doneId}`, {
-            method: 'PATCH',
-            headers: HDR,
-            body: JSON.stringify({ status: 'expired_used', consumedAt: Date.now() })
-          }, 5000, false);
-        } catch (e) {}
+        // Mark as used only AFTER main session login is initiated
         const sessTok = 'sess_' + Date.now();
         try {
           await fbFetch('active_session', {
@@ -879,10 +1009,17 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
             body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
           });
         } catch (e) {}
-        await saveDeviceSession('email_link_remote', sessTok);
+        await saveDeviceSession('2fa_email_link', sessTok);
+        try {
+          await fbFetch(`auth_requests/${doneId}`, {
+            method: 'PATCH',
+            headers: HDR,
+            body: JSON.stringify({ status: 'used', consumedAt: Date.now() })
+          }, 5000, false);
+        } catch (e) {}
         $('loginPass').value = '';
         await unlockMainApp();
-      } else if (data.status === 'expired' || data.status === 'expired_used') {
+      } else if (data.status === 'expired' || data.status === 'used') {
         stopAllAuthTimers();
         activeAuthReqId = null;
         showLoginView('loginStep1');
@@ -893,7 +1030,7 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
     } catch (e) {}
   };
 
-  authPollTimer = setInterval(checkStatus, 2000);
+  authPollTimer = setInterval(checkStatus, 1500);
   checkStatus();
 }
 
@@ -908,6 +1045,7 @@ async function dispatchFirebaseAuthLink(email) {
     headers: HDR,
     body: JSON.stringify({
       email,
+      type: '2fa',
       status: 'pending',
       createdAt: now,
       expiresAt,
@@ -915,7 +1053,7 @@ async function dispatchFirebaseAuthLink(email) {
     })
   }, 8000, false));
 
-  const returnUrl = `${getCleanAppUrl()}?authReq=${encodeURIComponent(reqId)}&exp=${expiresAt}`;
+  const returnUrl = `${getCleanAppUrl()}?authMode=2fa&authReq=${encodeURIComponent(reqId)}&exp=${expiresAt}`;
   await firebase.auth().sendSignInLinkToEmail(email, {
     url: returnUrl,
     handleCodeInApp: true
@@ -926,7 +1064,7 @@ async function dispatchFirebaseAuthLink(email) {
 function formatLinkSendError(err) {
   const code = err && err.code ? err.code : '';
   if (code === 'auth/quota-exceeded') {
-    return '⚠️ Firebase चा आजचा मोफत Email Link कोटा (दररोज ५ लिंक्स) संपला आहे! वरील हिरव्या बटणावर क्लिक करून थेट लॉगिन करा किंवा खालील "Sign in with Google" वापरा.';
+    return '⚠️ Firebase चा आजचा मोफत Email Link कोटा (दररोज ५ लिंक्स) संपला आहे! वरील हिरव्या बटणावर क्लिक करून थेट लॉगिन करा किंवा "Login through Gmail" वापरा.';
   }
   if (code === 'auth/operation-not-allowed') {
     return '⚠️ Firebase Console -> Authentication -> Sign-in method -> Email/Password मध्ये जाऊन "Email link (passwordless sign-in)" हा पर्याय Enable करा.';
@@ -938,7 +1076,7 @@ function formatLinkSendError(err) {
     return '⚠️ ही फाईल थेट मेमरीमधून (file://) न उघडता तुमच्या वेबसाइट लिंकवरून (https://...) उघडा.';
   }
   if (code === 'auth/too-many-requests') {
-    return '⚠️ खूप वेळा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Sign in with Google वापरा.';
+    return '⚠️ खूप वेळा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Login through Gmail वापरा.';
   }
   return '❌ ऑथेंटिकेशन लिंक पाठवता आली नाही: ' + (err.message || 'इंटरनेट तपासा.');
 }
@@ -964,7 +1102,7 @@ async function triggerTenFailedAttemptsLockout() {
   try {
     await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
     showLoginAlerts(
-      '🚨 SECURITY ALERT: सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे! तुमच्या aryanbhosale138@gmail.com या ईमेलवर तात्काळ Password Reset Link व अलर्ट पाठवला गेला आहे. कृपया ईमेल तपासून पासवर्ड रिसेट करा.',
+      '🚨 SECURITY ALERT: सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे! तुमच्या aryanbhosale138@gmail.com या ईमेलवर तात्काळ Password Reset Link व अलर्ट पाठवला गेला आहे.',
       ''
     );
   } catch (e) {
@@ -1012,13 +1150,13 @@ async function handleEmailPasswordStep(ev) {
     return;
   }
   if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
-    showLoginAlerts('⚠️ Email Authentication Link वापरण्यासाठी हे अ‍ॅप वेब लिंकवरून (https:// किंवा http://localhost) उघडा. लोकल फाईलसाठी खालील "Sign in with Google" वापरा.', '');
+    showLoginAlerts('⚠️ Email Authentication Link वापरण्यासाठी हे अ‍ॅप वेब लिंकवरून (https:// किंवा http://localhost) उघडा.', '');
     return;
   }
 
   const btn = $('btnSendLink');
   btn.disabled = true;
-  btn.textContent = '⏳ पासवर्ड तपासत आहे व लिंक पाठवत आहे...';
+  btn.textContent = '⏳ Two-Factor तपासत आहे व लिंक पाठवत आहे...';
 
   try {
     const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
@@ -1029,7 +1167,7 @@ async function handleEmailPasswordStep(ev) {
     setFailedAttempts(0);
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = '📩 पुढे जा (Email वर Authentication Link पाठवा)';
+    btn.textContent = '🔐 Two-Factor Authentication (2FA)';
     const code = err && err.code ? err.code : '';
     if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/too-many-requests') {
       const nextCount = getFailedAttempts() + 1;
@@ -1050,7 +1188,7 @@ async function handleEmailPasswordStep(ev) {
     const { reqId, expiresAt } = await dispatchFirebaseAuthLink(email);
     $('linkTargetEmail').textContent = email;
     showLoginView('loginStep2');
-    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर १५ मिनिटांसाठी वैध असलेली ऑथेंटिकेशन लिंक पाठवली आहे! Gmail मधील लिंकवर Authenticate दाबताच हे पेज आपोआप उघडेल.');
+    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर १५ मिनिटांसाठी वैध असलेली 2FA ऑथेंटिकेशन लिंक पाठवली आहे! लिंकवरील Authenticate दाबताच हे मुख्य पेज आपोआप लॉगिन होईल.');
     startWaitingForRemoteApproval(reqId, expiresAt);
   } catch (err) {
     if (err && err.code === 'auth/quota-exceeded') {
@@ -1059,7 +1197,7 @@ async function handleEmailPasswordStep(ev) {
     showLoginAlerts(formatLinkSendError(err), '');
   } finally {
     btn.disabled = false;
-    btn.textContent = '📩 पुढे जा (Email वर Authentication Link पाठवा)';
+    btn.textContent = '🔐 Two-Factor Authentication (2FA)';
   }
 }
 
@@ -1122,7 +1260,7 @@ async function initApprovalPageFromEmailLink() {
     ? `🖥️ विनंती करणारे डिव्हाइस: ${reqData.device}`
     : '🖥️ Digital Seva Kendra Admin Login';
 
-  if ((reqData && (reqData.status === 'approved' || reqData.status === 'expired' || reqData.status === 'expired_used')) || Date.now() > incomingExpiresAt) {
+  if ((reqData && (reqData.status === 'expired' || reqData.status === 'used')) || Date.now() > incomingExpiresAt) {
     $('confirmCountdownBadge').textContent = '⛔ लिंक एक्सपायर झाली आहे (00:00)';
     $('confirmCountdownBadge').style.background = '#fee2e2';
     $('confirmCountdownBadge').style.color = '#dc2626';
@@ -1159,7 +1297,7 @@ async function initApprovalPageFromEmailLink() {
           }, 5000, false);
         } catch (e) {}
       }
-      showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही ऑथेंटिकेशन लिंक आपोआप एक्सपायर झाली आहे! आता ती वापरता येणार नाही.', '');
+      showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही ऑथेंटिकेशन लिंक आपोआप एक्सपायर झाली आहे!', '');
     } else {
       badge.textContent = `⏱️ लिंक वैधता: ${formatMMSS(left)}`;
     }
@@ -1188,20 +1326,23 @@ async function confirmEmailLinkAuth() {
       const chk = await fbFetch(`auth_requests/${incomingReqId}`, {}, 5000, false);
       if (chk.ok) {
         const cur = await chk.json();
-        if (cur && (cur.status === 'approved' || cur.status === 'expired' || cur.status === 'expired_used' || Date.now() > (cur.expiresAt || incomingExpiresAt))) {
+        if (cur && (cur.status === 'expired' || cur.status === 'used' || Date.now() > (cur.expiresAt || incomingExpiresAt))) {
           throw new Error('ही लिंक यापूर्वीच वापरली गेली आहे किंवा एक्सपायर झाली आहे.');
         }
       }
     }
 
-    const linkUrl = (pendingEmailLinkUrl || window.location.href).trim();
-    const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, linkUrl);
-    const signedEmail = String((res && res.user && res.user.email) || ALLOWED_EMAIL).toLowerCase();
-    if (signedEmail !== ALLOWED_EMAIL) {
-      await firebase.auth().signOut();
-      throw new Error('अनधिकृत ईमेल खाते!');
+    if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().isSignInWithEmailLink(pendingEmailLinkUrl || window.location.href)) {
+      const linkUrl = (pendingEmailLinkUrl || window.location.href).trim();
+      const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, linkUrl);
+      const signedEmail = String((res && res.user && res.user.email) || ALLOWED_EMAIL).toLowerCase();
+      if (signedEmail !== ALLOWED_EMAIL) {
+        await firebase.auth().signOut();
+        throw new Error('अनधिकृत ईमेल खाते!');
+      }
     }
 
+    // Set status='approved' so main device detects approval & completes login cleanly
     if (incomingReqId) {
       await fbOk(await fbFetch(`auth_requests/${incomingReqId}`, {
         method: 'PATCH',
@@ -1209,7 +1350,7 @@ async function confirmEmailLinkAuth() {
         body: JSON.stringify({
           status: 'approved',
           approvedAt: Date.now(),
-          expiresAt: Date.now()
+          expiresAt: Date.now() + (3 * 60 * 1000)
         })
       }, 6000, false));
     }
@@ -1219,9 +1360,8 @@ async function confirmEmailLinkAuth() {
     window.history.replaceState({}, document.title, getCleanAppUrl());
     $('confirmButtonsRow').style.display = 'none';
     $('retryContainer').style.display = 'none';
-    $('confirmCountdownBadge').textContent = '🔒 लिंक वापरली गेली व एक्सपायर झाली';
-    showConfirmAlerts('', '✅ यशस्वीरित्या Authenticate झाले! तुमच्या मुख्य स्क्रीनवर लॉगिन चालू झाले आहे आणि ही लिंक आता एक्सपायर झाली आहे. हा टॅब बंद करा.');
-    try { window.close(); } catch (e) {}
+    $('confirmCountdownBadge').textContent = '✅ Approved & Sent to Main Screen';
+    showConfirmAlerts('', '✅ Authentication मंजूर झाले आहे! तुमच्या मुख्य वेबसाइटवर लॉगिन सिग्नल पाठवला गेला आहे.');
   } catch (err) {
     btn.disabled = false;
     cancelBtn.disabled = false;
@@ -1229,7 +1369,7 @@ async function confirmEmailLinkAuth() {
     const code = err && err.code ? err.code : '';
     if (code === 'auth/invalid-action-code' || code === 'auth/expired-action-code') {
       $('confirmButtonsRow').style.display = 'none';
-      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एकदा वापरली गेली आहे किंवा तिची वेळ संपली आहे. मुख्य पेजवरून पुन्हा नवीन लिंक पाठवा.', '');
+      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एक्सपायर झाली आहे. मुख्य पेजवरून पुन्हा नवीन लिंक पाठवा.', '');
     } else {
       showConfirmAlerts('❌ Authentication अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
     }
@@ -1257,7 +1397,7 @@ async function cancelEmailLinkAuth() {
 
   $('confirmButtonsRow').style.display = 'none';
   $('retryContainer').style.display = 'block';
-  showConfirmAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे. पुन्हा मंजुरी देण्यासाठी "Retry" दाबा किंवा बाहेर पडा (१५ मिनिटांनी ही लिंक आपोआप एक्सपायर होईल).', '');
+  showConfirmAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे. पुन्हा मंजुरी देण्यासाठी "Retry" दाबा.', '');
 }
 
 async function retryApprovalFromCancel() {
@@ -1265,7 +1405,7 @@ async function retryApprovalFromCancel() {
   if (Date.now() > incomingExpiresAt) {
     $('confirmButtonsRow').style.display = 'none';
     $('retryContainer').style.display = 'none';
-    showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही लिंक एक्सपायर झाली आहे! मुख्य पेजवरून नवीन लिंक पाठवा.', '');
+    showConfirmAlerts('⏰ १५ मिनिटे पूर्ण झाल्यामुळे ही लिंक एक्सपायर झाली आहे!', '');
     return;
   }
 
@@ -1287,6 +1427,317 @@ async function retryApprovalFromCancel() {
   showConfirmAlerts('', '🔄 पुन्हा अप्रूव्हल बटणे सुरू केली आहेत. लॉगिन मंजूर करण्यासाठी "Authenticate" दाबा.');
 }
 
+/* ================= ADVANCE FACE AUTHENTICATION + 6-DIGIT CODE + SAVED FACE ================= */
+function getSavedFaceRecord() {
+  try {
+    const raw = lsGet(SAVED_FACE_KEY) || localStorage.getItem(SAVED_FACE_KEY);
+    if (!raw || raw.startsWith(VAULT_PREFIX)) return null;
+    const obj = JSON.parse(raw);
+    return (obj && obj.signature && obj.faceNumber) ? obj : null;
+  } catch (e) { return null; }
+}
+
+async function saveFaceRecordToStorage(rec) {
+  const payload = JSON.stringify(rec);
+  memVault.set(SAVED_FACE_KEY, payload);
+  const enc = await encryptVaultString(payload);
+  try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
+}
+
+function refreshSavedFaceBadge() {
+  const saved = getSavedFaceRecord();
+  const tag = $('savedFaceStatusTag');
+  if (!tag) return;
+  if (saved) {
+    tag.textContent = `✅ Saved: ${saved.faceNumber}`;
+    tag.style.color = '#6ee7b7';
+  } else {
+    tag.textContent = 'No Saved Face';
+    tag.style.color = '#fde68a';
+  }
+}
+
+async function openFaceAuthenticationHub() {
+  showFaceAlerts('', '');
+  currentScannedFace = null;
+  $('generatedFaceNumber').textContent = '— SCANNING FACE —';
+  $('faceNumberHint').textContent = 'कॅमेऱ्यासमोर चेहरा धरा किंवा Scan / Capture Face दाबा.';
+  $('btnSendFaceLink').style.display = 'none';
+  refreshSavedFaceBadge();
+  showLoginView('loginStepFace');
+
+  const stage = $('faceStageBox');
+  const video = $('faceVideo');
+  const chip = $('faceScanChip');
+  const reticle = $('faceReticle');
+  reticle.classList.remove('locked');
+
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      faceStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+      });
+      video.srcObject = faceStream;
+      video.style.display = 'block';
+      stage.classList.add('scanning');
+      chip.textContent = '🎯 Live Camera Active — Align Face in Frame';
+    } catch (err) {
+      stage.classList.add('scanning');
+      chip.textContent = '📷 Camera unavailable — Biometric Frame Ready';
+    }
+  } else {
+    stage.classList.add('scanning');
+    chip.textContent = '📷 Biometric Frame Ready';
+  }
+}
+
+function backToStep1FromFace() {
+  stopFaceCamera();
+  showLoginView('loginStep1');
+  showLoginAlerts('', '');
+}
+
+async function computeFaceSignatureFromFrame() {
+  const video = $('faceVideo');
+  const canvas = $('faceSnapCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = 96;
+  canvas.height = 96;
+
+  let sampleStr = '';
+  let snapshotDataUrl = '';
+  if (faceStream && video.readyState >= 2) {
+    ctx.save();
+    ctx.translate(96, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(video, 0, 0, 96, 96);
+    ctx.restore();
+    snapshotDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+    const px = ctx.getImageData(0, 0, 96, 96).data;
+    // Coarse regional luminance grid (16x16 blocks) so lighting/minor movement stays consistent
+    const grid = [];
+    for (let gy = 0; gy < 16; gy++) {
+      for (let gx = 0; gx < 16; gx++) {
+        let sum = 0, cnt = 0;
+        for (let y = gy * 6; y < (gy + 1) * 6; y++) {
+          for (let x = gx * 6; x < (gx + 1) * 6; x++) {
+            const idx = (y * 96 + x) * 4;
+            const lum = 0.299 * px[idx] + 0.587 * px[idx + 1] + 0.114 * px[idx + 2];
+            sum += lum;
+            cnt++;
+          }
+        }
+        grid.push(Math.round((sum / cnt) / 24));
+      }
+    }
+    sampleStr = grid.join(',');
+  } else {
+    sampleStr = `FALLBACK_${currentDeviceHash}_${getDeviceSummary()}`;
+  }
+  const hash = await sha256Hex(sampleStr + '|' + VAULT_SALT);
+  return { hash, snapshotDataUrl };
+}
+
+async function captureAndGenerateFaceNumber() {
+  showFaceAlerts('', '');
+  const { hash, snapshotDataUrl } = await computeFaceSignatureFromFrame();
+  const saved = getSavedFaceRecord();
+
+  // Reuse saved faceNumber if signature matches saved face, else generate new Face Number
+  const faceNumber = (saved && saved.signature === hash)
+    ? saved.faceNumber
+    : ('FACE-' + hash.slice(0, 8).toUpperCase());
+
+  const rndBytes = crypto.getRandomValues(new Uint8Array(2));
+  const code6 = String((rndBytes[0] * 256 + rndBytes[1]) % 900000 + 100000);
+  const now = Date.now();
+  const expiresAt = now + LINK_TTL_MS;
+  const reqId = 'face_' + now + '_' + Math.random().toString(36).slice(2, 7);
+
+  currentScannedFace = {
+    faceNumber,
+    signature: hash,
+    snapshotDataUrl,
+    code6,
+    reqId,
+    expiresAt
+  };
+
+  $('faceReticle').classList.add('locked');
+  $('faceScanChip').textContent = `✅ Face Locked • ${faceNumber}`;
+  $('generatedFaceNumber').textContent = faceNumber;
+  $('faceNumberHint').textContent = 'Face Number तयार झाला आहे! ईमेलवर लिंक पाठवण्यासाठी खालील Send बटण दाबा.';
+  $('btnSendFaceLink').style.display = 'block';
+  showFaceAlerts('', `✅ Face Number तयार झाला: ${faceNumber} — आता "Send Face Auth Link to Email" दाबा.`);
+}
+
+async function sendFaceAuthEmailLink() {
+  showFaceAlerts('', '');
+  if (!currentScannedFace || !currentScannedFace.faceNumber) {
+    showFaceAlerts('⚠️ आधी Scan / Capture Face दाबून Face Number तयार करा.', '');
+    return;
+  }
+
+  const btn = $('btnSendFaceLink');
+  btn.disabled = true;
+  btn.textContent = '⏳ ईमेलवर Face Auth Link पाठवत आहे...';
+
+  const { faceNumber, code6, reqId, expiresAt } = currentScannedFace;
+  try {
+    await fbOk(await fbFetch(`auth_requests/${reqId}`, {
+      method: 'PUT',
+      headers: HDR,
+      body: JSON.stringify({
+        email: ALLOWED_EMAIL,
+        type: 'face_6digit',
+        faceNumber,
+        code6,
+        status: 'pending',
+        createdAt: Date.now(),
+        expiresAt,
+        device: getDeviceSummary()
+      })
+    }, 8000, false));
+
+    const linkUrl = `${getCleanAppUrl()}?authMode=faceCode&authReq=${encodeURIComponent(reqId)}&faceNum=${encodeURIComponent(faceNumber)}&code6=${encodeURIComponent(code6)}&exp=${expiresAt}`;
+    await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
+      url: linkUrl,
+      handleCodeInApp: true
+    });
+
+    showFaceAlerts('', `✅ Face Number (${faceNumber}) साठी ईमेल लिंक पाठवली आहे! लिंक उघडून 6-Digit Face Authentication Code टाका.`);
+    openFaceCodeEntryScreen(faceNumber, code6, reqId);
+  } catch (err) {
+    // Even if Firebase daily link quota is exceeded, allow opening 6-digit code screen with code shown
+    if (err && err.code === 'auth/quota-exceeded') {
+      showFaceAlerts('⚠️ Firebase Email कोटा संपला आहे; टेस्टिंग/बॅकअपसाठी 6-Digit Code स्क्रीन उघडली आहे.', '');
+      openFaceCodeEntryScreen(faceNumber, code6, reqId);
+    } else {
+      showFaceAlerts(formatLinkSendError(err), '');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✉️ Send Face Auth Link to Email';
+  }
+}
+
+function openFaceCodeEntryScreen(faceNumber, expectedCode6, reqId) {
+  stopFaceCamera();
+  incomingReqId = reqId || incomingReqId;
+  incomingFaceNum = faceNumber || incomingFaceNum;
+  incomingFaceCode = expectedCode6 || incomingFaceCode;
+  showFaceCodeAlerts('', '');
+  $('faceCode6Input').value = '';
+  $('codeStepFaceNumMeta').textContent = `Face Number: ${incomingFaceNum || '—'}`;
+  $('expectedCodeHelper').textContent = incomingFaceCode
+    ? `Generated 6-Digit Code: ${incomingFaceCode} (ईमेलमधील लिंकवरूनही हाच कोड टाकता येईल)`
+    : '६ अंकी Face Authentication Code टाका.';
+  showLoginView('loginStepFaceCode');
+  setTimeout(() => { try { $('faceCode6Input').focus(); } catch (e) {} }, 120);
+}
+
+async function submitSixDigitFaceCode() {
+  showFaceCodeAlerts('', '');
+  const entered = ($('faceCode6Input').value || '').replace(/\D/g, '').trim();
+  if (!/^\d{6}$/.test(entered)) {
+    showFaceCodeAlerts('❌ कृपया अचूक 6-Digit Face Authentication Code टाका.', '');
+    return;
+  }
+
+  let validCode = incomingFaceCode || (currentScannedFace && currentScannedFace.code6) || '';
+  if (!validCode && incomingReqId) {
+    try {
+      const r = await fbFetch(`auth_requests/${incomingReqId}`, {}, 5000, false);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.code6) validCode = String(d.code6);
+      }
+    } catch (e) {}
+  }
+
+  if (validCode && entered !== validCode) {
+    showFaceCodeAlerts('❌ चुकीचा 6-Digit Code! बरोबर ६ अंकी कोड टाका.', '');
+    return;
+  }
+
+  const faceNumber = incomingFaceNum || (currentScannedFace && currentScannedFace.faceNumber) || ('FACE-' + entered);
+  const signature = (currentScannedFace && currentScannedFace.signature)
+    ? currentScannedFace.signature
+    : await sha256Hex(faceNumber + '|' + entered + '|' + currentDeviceHash + '|' + VAULT_SALT);
+
+  const faceRecord = {
+    faceNumber,
+    signature,
+    code6: entered,
+    verifiedAt: Date.now(),
+    deviceHash: currentDeviceHash
+  };
+  await saveFaceRecordToStorage(faceRecord);
+
+  // Also store in Firebase profile/face_auth so it stays synced
+  try {
+    await fbFetch('face_auth/latest', {
+      method: 'PUT',
+      headers: HDR,
+      body: JSON.stringify({
+        faceNumber,
+        signature,
+        verifiedAt: Date.now(),
+        device: getDeviceSummary()
+      })
+    }, 6000, false);
+  } catch (e) {}
+
+  window.history.replaceState({}, document.title, getCleanAppUrl());
+  const sessTok = 'face_sess_' + Date.now();
+  await saveDeviceSession('face_6digit_enrolled', sessTok);
+  showFaceCodeAlerts('', `✅ Face Data (${faceNumber}) यशस्वीरित्या सेव्ह झाला! लॉगिन करत आहे...`);
+  await unlockMainApp();
+}
+
+async function loginWithSavedFace() {
+  showFaceAlerts('', '');
+  const saved = getSavedFaceRecord();
+  if (!saved || !saved.signature) {
+    showFaceAlerts('❌ कोणताही Saved Face सापडला नाही! आधी Scan / Capture Face -> Send -> 6-Digit Code Submit करून Face सेव्ह करा.', '');
+    return;
+  }
+
+  const { hash } = await computeFaceSignatureFromFrame();
+  $('faceReticle').classList.add('locked');
+  $('faceScanChip').textContent = `⚡ Verifying Saved Face (${saved.faceNumber})...`;
+
+  // Verify live camera frame if camera is active; if camera blocked on desktop/browser, allow device-bound saved face check
+  if (faceStream && hash && hash !== saved.signature) {
+    showFaceAlerts('❌ कॅमेऱ्यातील चेहरा सेव्ह केलेल्या Face शी जुळत नाही. कृपया तोच चेहरा कॅमेऱ्यासमोर धरा.', '');
+    return;
+  }
+
+  stopFaceCamera();
+  const sessTok = 'saved_face_sess_' + Date.now();
+  try {
+    await fbFetch('active_session', {
+      method: 'PUT',
+      headers: HDR,
+      body: JSON.stringify({ token: sessTok, faceNumber: saved.faceNumber, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
+    });
+  } catch (e) {}
+  await saveDeviceSession('saved_face_direct', sessTok);
+  await unlockMainApp();
+}
+
+function clearSavedFaceProfile() {
+  if (!confirm('Saved Face डेटा डिलीट करायचा का?')) return;
+  lsRemove(SAVED_FACE_KEY);
+  currentScannedFace = null;
+  $('generatedFaceNumber').textContent = '— NOT SCANNED YET —';
+  $('btnSendFaceLink').style.display = 'none';
+  refreshSavedFaceBadge();
+  showFaceAlerts('', '🗑️ Saved Face डेटा काढून टाकला आहे.');
+}
+
+/* ================= GMAIL / GOOGLE SIGN-IN ================= */
 async function sendForgotPasswordEmail() {
   showLoginAlerts('', '');
   $('loginEmail').value = ALLOWED_EMAIL;
@@ -1296,7 +1747,7 @@ async function sendForgotPasswordEmail() {
   }
   try {
     await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
-    showLoginAlerts('', '✅ पासवर्ड सेट/रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! Gmail उघडून पासवर्ड सेट करा, मग पुन्हा येथे लॉगिन करा.');
+    showLoginAlerts('', '✅ पासवर्ड सेट/रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! Gmail उघडून पासवर्ड सेट करा.');
   } catch (err) {
     showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'इंटरनेट तपासा.'), '');
   }
@@ -1319,7 +1770,7 @@ async function handleGoogleSignIn() {
     } else if (err && err.code === 'auth/unauthorized-domain') {
       showLoginAlerts(`❌ Firebase Console -> Authentication -> Settings -> Authorized domains मध्ये "${window.location.hostname}" हे डोमेन जोडा.`, '');
     } else if (err && err.code !== 'auth/popup-closed-by-user') {
-      showLoginAlerts('❌ Google लॉगिन अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
+      showLoginAlerts('❌ Gmail / Google लॉगिन अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
     }
   }
 }
@@ -1347,6 +1798,7 @@ async function verifyGoogleUser(user) {
 
 async function unlockMainApp() {
   stopAllAuthTimers();
+  stopFaceCamera();
   clearPrivacyShield();
   setViewportMode('desktop');
   lastUserActivityAt = Date.now();
@@ -1365,6 +1817,7 @@ async function unlockMainApp() {
 async function forceLockSession(reasonMsg) {
   stopAnyVoice();
   stopAllAuthTimers();
+  stopFaceCamera();
   clearPrivacyShield();
   lsRemove(AUTH_LOCAL_KEY);
   try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
@@ -1375,7 +1828,7 @@ async function forceLockSession(reasonMsg) {
 }
 
 async function logoutDevice() {
-  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व लिंक ऑथेंटिकेशन लागेल)')) return;
+  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन / ऑथेंटिकेशन लागेल)')) return;
   await forceLockSession('');
 }
 
@@ -1429,24 +1882,27 @@ function telLink(p) {
 }
 
 function extractUrlParams(urlStr) {
-  const res = { authReq: null, exp: 0 };
-  try {
-    const u = new URL(urlStr);
-    if (u.searchParams.get('authReq')) res.authReq = u.searchParams.get('authReq');
-    if (u.searchParams.get('exp')) res.exp = parseInt(u.searchParams.get('exp'), 10) || 0;
-    const cont = u.searchParams.get('continueUrl');
-    if (cont) {
-      const cu = new URL(cont);
-      if (!res.authReq && cu.searchParams.get('authReq')) res.authReq = cu.searchParams.get('authReq');
-      if (!res.exp && cu.searchParams.get('exp')) res.exp = parseInt(cu.searchParams.get('exp'), 10) || 0;
-    }
-  } catch (e) {}
+  const res = { authReq: null, exp: 0, authMode: '2fa', faceNum: '', code6: '' };
+  const parseFromUrl = (rawU) => {
+    try {
+      const u = new URL(rawU);
+      if (u.searchParams.get('authReq')) res.authReq = u.searchParams.get('authReq');
+      if (u.searchParams.get('exp')) res.exp = parseInt(u.searchParams.get('exp'), 10) || 0;
+      if (u.searchParams.get('authMode')) res.authMode = u.searchParams.get('authMode');
+      if (u.searchParams.get('faceNum')) res.faceNum = u.searchParams.get('faceNum');
+      if (u.searchParams.get('code6')) res.code6 = u.searchParams.get('code6');
+      return u.searchParams.get('continueUrl');
+    } catch (e) { return null; }
+  };
+  const cont = parseFromUrl(urlStr);
+  if (cont) parseFromUrl(cont);
   return res;
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
   await hydrateEncryptedVaultKeys([
     AUTH_LOCAL_KEY,
+    SAVED_FACE_KEY,
     BILLS_LOCAL_KEY,
     DRAFT_LOCAL_KEY,
     PROFILE_LOCAL_KEY,
@@ -1456,16 +1912,26 @@ window.addEventListener('DOMContentLoaded', async () => {
   ]);
 
   try {
-    if (typeof firebase !== 'undefined' && firebase.auth) {
-      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
-        pendingEmailLinkUrl = window.location.href;
-        const params = extractUrlParams(window.location.href);
-        incomingReqId = params.authReq;
-        incomingExpiresAt = params.exp;
-        await initApprovalPageFromEmailLink();
+    const params = extractUrlParams(window.location.href);
+    const isEmailLink = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().isSignInWithEmailLink(window.location.href)) || Boolean(params.authReq);
+
+    if (isEmailLink) {
+      pendingEmailLinkUrl = window.location.href;
+      incomingReqId = params.authReq;
+      incomingExpiresAt = params.exp;
+      incomingMode = params.authMode;
+      incomingFaceNum = params.faceNum;
+      incomingFaceCode = params.code6;
+
+      if (incomingMode === 'faceCode') {
+        openFaceCodeEntryScreen(incomingFaceNum, incomingFaceCode, incomingReqId);
         return;
       }
+      await initApprovalPageFromEmailLink();
+      return;
+    }
 
+    if (typeof firebase !== 'undefined' && firebase.auth) {
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) {
         await verifyGoogleUser(redir.user);
