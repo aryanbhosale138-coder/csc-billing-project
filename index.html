@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1024">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Customer Bill / Statement - Digital Seva Kendra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,19 +17,19 @@
 <style>
 :root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-width:980px}
+body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
 
-/* PRIVACY SHIELD BLUR WHEN TAB SWITCHED OR INSPECT DETECTED */
+/* PRIVACY SHIELD BLUR WHEN TAB SWITCHED OR MINIMIZED */
 body.privacy-blur #homeSection,
 body.privacy-blur #historySection,
 body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-select:none;transition:filter .15s ease}
-#privacyShieldOverlay{position:fixed;inset:0;background:rgba(15,41,74,.78);backdrop-filter:blur(12px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#privacyShieldOverlay{position:fixed;inset:0;background:rgba(15,41,74,.82);backdrop-filter:blur(12px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #privacyShieldOverlay .sh-ico{font-size:48px;margin-bottom:10px}
 #privacyShieldOverlay h2{font-size:22px;color:var(--gold);margin-bottom:6px}
-#privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5}
+#privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5;margin-bottom:16px}
 
 /* LOGIN & REMOTE EMAIL LINK AUTHENTICATION SCREEN */
-.login-wrap{width:100%;max-width:490px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:28px;border:1px solid var(--bd);display:none}
+.login-wrap{width:100%;max-width:490px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:20px;border:1px solid var(--bd);display:none}
 .login-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:26px 24px;text-align:center}
 .login-h .lock-ico{font-size:38px;margin-bottom:6px;display:block}
 .login-h h1{font-size:23px;color:var(--gold);margin-bottom:4px}
@@ -42,13 +42,13 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:9px;font-size:16px;outline:none;transition:border-color .2s}
 .lfield input:focus{border-color:var(--blue)}
 .eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
-.l-links{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px}
+.l-links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px;text-align:left}
 .login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
 .login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
 .sec-alert-banner{background:#7f1d1d;color:#fef2f2;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;display:none;line-height:1.45;border:1px solid #ef4444}
 .auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:18px;text-align:center;line-height:1.6}
-.auth-card-box .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:5px 12px;border-radius:20px;font-size:13.5px;margin:6px 0}
+.auth-card-box .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:5px 12px;border-radius:20px;font-size:13.5px;margin:6px 0;word-break:break-all}
 .dev-meta{font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--bd);padding:6px 10px;border-radius:7px;margin-top:8px}
 .auth-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .pulse-wait{display:inline-block;margin-top:10px;padding:6px 14px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:20px;font-size:13px;font-weight:800;animation:pulse 1.5s infinite}
@@ -60,15 +60,15 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .b-google:hover{background:#f8fafc;border-color:#94a3b8}
 .login-note{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
 
-.home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
-.home-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:32px 24px;position:relative}
+.home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:20px;border:1px solid var(--bd);text-align:center;display:none}
+.home-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:44px 24px 30px;position:relative}
 .home-h h1{font-size:24px;margin-bottom:6px;color:var(--gold)}.home-h p{font-size:14px;color:#e2e8f0}
 .logout-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .logout-btn:hover{background:rgba(220,38,38,.85)}
 .enc-badge{position:absolute;top:12px;left:12px;background:rgba(16,185,129,.22);color:#a7f3d0;border:1px solid rgba(16,185,129,.45);padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700}
 .sync{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);color:#a7f3d0}
 #homeStats{margin-top:14px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}
-.hbtns{padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.hbtns{padding:26px 24px;display:flex;flex-direction:column;gap:16px}
 .big{padding:16px;min-height:54px;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .b-new{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}.b-old{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:none}
@@ -87,11 +87,11 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 
 #billingSection{width:100%;display:none;flex-direction:column;align-items:center}
 .toolbar{width:100%;max-width:960px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;margin-bottom:14px;border:1px solid var(--bd)}
-.trow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
-.vc{flex:1;display:flex;align-items:center;gap:10px;background:#eef2ff;padding:8px 12px;border-radius:10px;border:1.5px solid #c7d2fe;flex-wrap:nowrap}
+.trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vc{flex:1;display:flex;align-items:center;gap:10px;background:#eef2ff;padding:8px 12px;border-radius:10px;border:1.5px solid #c7d2fe;flex-wrap:wrap}
 .vc label{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
 .vc select{padding:10px 12px;min-height:46px;border-radius:8px;border:1px solid #a5b4fc;font-size:14.5px;font-weight:700;background:#fff;color:var(--navy)}
-.bvoice{flex:1;min-width:240px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 22px;min-height:54px;border:none;border-radius:9px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(79,70,229,.32)}
+.bvoice{flex:1;min-width:220px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 22px;min-height:54px;border:none;border-radius:9px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(79,70,229,.32)}
 .bvoice.listening{background:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.015)}}
 .acts{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -100,7 +100,7 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 #voiceStatus{width:100%;max-width:960px;background:#fef3c7;color:#92400e;padding:12px 16px;border-radius:9px;margin-bottom:12px;font-size:14px;font-weight:600;text-align:center;display:none;border:1.5px solid var(--gold);line-height:1.5}
 #voiceInterimText{display:block;font-size:13px;color:#b45309;font-style:italic;margin-top:3px}
 .inv{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.08);overflow:hidden;border:1px solid var(--bd)}
-.banner{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:16px}
+.banner{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
 .cinfo h1{font-size:24px;margin-bottom:4px;outline:none;line-height:1.4}.cinfo p{font-size:13.5px;color:#cbd5e1;line-height:1.5;outline:none}
 .edh{border-bottom:1px dashed rgba(255,255,255,.45)}
 .badge{text-align:right;white-space:nowrap}.badge h2{font-size:21px;font-weight:800;color:var(--gold);margin-bottom:8px}
@@ -126,7 +126,7 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .tw{padding:10px 30px;width:100%}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 thead th{background:#f8fafc;border-top:1px solid var(--bd);border-bottom:2px solid var(--bd);text-align:left;padding:11px 10px;font-size:13px;font-weight:700}
-th.sr{width:62px;text-align:center}th.amt{text-align:right;width:160px}th.del{width:42px}
+th.sr{width:54px;text-align:center}th.amt{text-align:right;width:150px}th.del{width:42px}
 tbody td{padding:8px 6px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
 .src{text-align:center;font-weight:700;color:var(--mut);font-size:13.5px}
 tbody td input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:6px;font-size:16px}
@@ -136,7 +136,7 @@ tbody td .iwm input{padding-right:36px}
 .sr-row td{background:#f8fafc;font-weight:700;padding:11px 10px;font-size:14px}
 .sr-row.pd td{background:#f0fdf4;color:var(--grn)}.sr-row.bl td{background:#eff6ff;color:var(--navy);font-size:15px;font-weight:800;border-bottom:2px solid var(--navy)}
 .piw{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;width:100%}
-.pii{width:115px!important;text-align:right!important;padding:6px 8px!important;font-weight:800!important;color:var(--grn)!important;border:1px solid #86efac!important;border-radius:6px!important;font-size:16px!important}
+.pii{width:110px!important;text-align:right!important;padding:6px 8px!important;font-weight:800!important;color:var(--grn)!important;border:1px solid #86efac!important;border-radius:6px!important;font-size:16px!important}
 .addrow{padding:10px 30px 14px}
 .bottom{padding:16px 30px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
 .qr{border:2px dashed var(--blue);background:#f8fafc;border-radius:10px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -151,13 +151,32 @@ tbody td .iwm input{padding-right:36px}
 .foot{background:#f8fafc;padding:13px 30px;border-top:1px solid var(--bd);text-align:center;font-size:12.5px;color:var(--mut)}
 .mir{display:block;width:100%;font-family:'Noto Sans Devanagari','Segoe UI',sans-serif!important;font-size:15px;font-weight:600;line-height:1.75!important;padding:4px 2px!important;color:var(--tx);white-space:normal!important;overflow-wrap:break-word!important}
 
-/* JPG EXPORT MODE */
+/* RESPONSIVE MOBILE & TABLET ADJUSTMENTS */
+@media (max-width: 768px) {
+  body{padding:10px}
+  .acts{grid-template-columns:repeat(2,1fr)}
+  .banner,.strip,.kpis,.cust,.th,.chips,.tw,.addrow,.bottom,.foot{padding-left:14px;padding-right:14px}
+  .badge{text-align:left}
+  .kpis{grid-template-columns:1fr;gap:8px}
+  .cust{grid-template-columns:1fr;gap:12px}
+  .bottom{grid-template-columns:1fr;gap:16px}
+  .sum{text-align:center}
+  th.amt{width:118px}
+  .pii{width:92px!important}
+  .scard{grid-template-columns:1fr 1fr;gap:8px}
+  .scard .sinfo{grid-column:1 / -1}
+  .scard .samt{grid-column:1 / -1;text-align:left}
+  .scard .slot{display:none}
+}
+
+/* JPG EXPORT MODE (FIXED 820PX DESKTOP RECEIPT LAYOUT) */
 .exp{width:820px!important;max-width:820px!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 .exp,.exp *{letter-spacing:0!important;word-spacing:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
 .exp .no-print,.exp .mic,.exp .imp,.exp .del,.exp .delete-cell,.exp .addrow,.exp .upl,.exp .chips{display:none!important}
 .exp .iwm,.exp .pw{display:block!important}.exp .dpw{border:none!important;background:transparent!important;padding:0!important;display:inline-block!important}.exp .edh{border-bottom:none!important}
-.exp .banner{flex-direction:row!important;padding:22px 30px!important}.exp .badge{width:auto!important;text-align:right!important;border:none!important;padding:0!important;display:block!important}
-.exp .cust{grid-template-columns:repeat(2,1fr)!important;padding:14px 30px!important}.exp .kpis{padding:16px 30px 4px!important;gap:14px!important}.exp .kpi{text-align:left!important;padding:12px 16px!important}.exp .kpi .v{font-size:21px!important}
+.exp .banner{flex-direction:row!important;padding:22px 30px!important}.exp .cinfo h1,.exp .cinfo p{padding-bottom:3px!important;line-height:1.55!important}
+.exp .badge{width:auto!important;text-align:right!important;border:none!important;padding:0!important;display:block!important}
+.exp .cust{grid-template-columns:repeat(2,1fr)!important;padding:14px 30px!important}.exp .kpis{grid-template-columns:repeat(3,1fr)!important;padding:16px 30px 4px!important;gap:14px!important}.exp .kpi{text-align:left!important;padding:12px 16px!important}.exp .kpi .v{font-size:21px!important}
 .exp .tw{padding:8px 30px!important}.exp td,.exp th{line-height:1.6!important;padding-top:7px!important;padding-bottom:7px!important;overflow:visible!important}
 .exp .bottom{grid-template-columns:1.05fr .95fr!important;padding:14px 30px 20px!important}.exp .qrp{width:320px!important;height:320px!important}.exp .sum{text-align:right!important}
 </style>
@@ -168,7 +187,8 @@ tbody td .iwm input{padding-right:36px}
 <div id="privacyShieldOverlay">
   <span class="sh-ico">🛡️</span>
   <h2>Privacy Shield Active</h2>
-  <p>ग्राहकांचा डेटा सुरक्षित ठेवण्यासाठी स्क्रीन लपवली आहे. पुन्हा अ‍ॅप उघडण्यासाठी या विंडोवर क्लिक करा.</p>
+  <p>ग्राहकांचा डेटा सुरक्षित ठेवण्यासाठी स्क्रीन लपवली आहे. पुन्हा अ‍ॅप उघडण्यासाठी खालील बटणावर क्लिक करा.</p>
+  <button type="button" class="big b-save" style="padding:12px 24px;font-size:15px" onclick="clearPrivacyShield()">👁️ स्क्रीन पुन्हा उघडा (Resume)</button>
 </div>
 
 <!-- ================= LOGIN & REMOTE EMAIL LINK AUTHENTICATION SCREEN ================= -->
@@ -342,10 +362,10 @@ tbody td .iwm input{padding-right:36px}
       <div class="kpi bal"><div class="t" id="kpiBalTitle">Balance Due (बाकी)</div><div class="v" id="kpiBalanceDue">₹0.00</div></div>
     </section>
     <section class="cust">
-      <div class="ig"><label>Customer Name</label>
+      <div class="ig"><label for="custName">Customer Name</label>
         <div class="iwm"><input type="text" id="custName" list="custList" placeholder="Enter or speak customer name" oninput="touch()" onchange="autoFillPhone()"><datalist id="custList"></datalist>
           <button type="button" class="mic no-print" onclick="toggleFieldVoice('custName',this)">🎤</button></div></div>
-      <div class="ig"><label>WhatsApp / Mobile Number</label>
+      <div class="ig"><label for="custPhone">WhatsApp / Mobile Number</label>
         <div class="pf"><div class="pw"><input type="tel" id="custPhone" inputmode="numeric" placeholder="10-digit mobile number" oninput="touch()">
           <button type="button" class="mic no-print" onclick="toggleFieldVoice('custPhone',this)">🎤</button></div>
           <button type="button" class="imp no-print" onclick="importFromContacts()">📱 Contacts</button></div></div>
@@ -417,6 +437,7 @@ const PENDING_KEY = 'csc_pending_sync_v1';
 /* ================= 1. SHA-256 HASHING & 2. AES-GCM 256-BIT ENCRYPTION VAULT ================= */
 const VAULT_PREFIX = 'ENC_V1:';
 const VAULT_SALT = 'CSC_VAULT_753D6_ARYAN_SECURE_SALT_2026';
+const DEVICE_SEED_KEY = 'csc_stable_device_seed_v1';
 let cryptoAesKey = null;
 let currentDeviceHash = '';
 
@@ -426,14 +447,26 @@ async function sha256Hex(str) {
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+function getOrCreateStableDeviceSeed() {
+  try {
+    let seed = localStorage.getItem(DEVICE_SEED_KEY);
+    if (!seed || seed.length < 16) {
+      const rnd = crypto.getRandomValues(new Uint8Array(16));
+      seed = [...rnd].map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEVICE_SEED_KEY, seed);
+    }
+    return seed;
+  } catch (e) {
+    return 'fallback_device_seed_753d6';
+  }
+}
+
 async function computeDeviceFingerprintHash() {
+  // Uses stable browser traits + persistent installation seed (immune to phone rotation or external monitor resize)
   const rawProps = [
+    getOrCreateStableDeviceSeed(),
     navigator.userAgent || '',
     navigator.language || '',
-    navigator.platform || '',
-    String(navigator.hardwareConcurrency || ''),
-    String(screen.width || '') + 'x' + String(screen.height || ''),
-    String(screen.colorDepth || ''),
     Intl.DateTimeFormat().resolvedOptions().timeZone || ''
   ].join('|');
   return await sha256Hex(rawProps + '|' + VAULT_SALT);
@@ -477,10 +510,7 @@ async function encryptVaultString(plainText) {
 
 async function decryptVaultString(storedText) {
   if (!storedText) return null;
-  if (!storedText.startsWith(VAULT_PREFIX)) {
-    // Legacy plaintext migration support: return as-is so it gets re-encrypted on next save
-    return storedText;
-  }
+  if (!storedText.startsWith(VAULT_PREFIX)) return storedText;
   if (!cryptoAesKey) await initVaultCrypto();
   const bin = atob(storedText.slice(VAULT_PREFIX.length));
   const bytes = new Uint8Array(bin.length);
@@ -491,15 +521,28 @@ async function decryptVaultString(storedText) {
   return new TextDecoder().decode(plainBuf);
 }
 
-// Synchronous memory mirror + Asynchronous AES-GCM encrypted localStorage writer
+// Synchronous memory mirror + race-safe asynchronous AES-GCM encrypted localStorage writer
 const memVault = new Map();
+const vaultWriteGen = new Map();
+
 function lsSet(k, v) {
   memVault.set(k, v);
+  const gen = (vaultWriteGen.get(k) || 0) + 1;
+  vaultWriteGen.set(k, gen);
   encryptVaultString(v).then(enc => {
-    try { localStorage.setItem(k, enc); } catch (e) {}
+    if (vaultWriteGen.get(k) === gen) {
+      try { localStorage.setItem(k, enc); } catch (e) {}
+    }
   }).catch(() => {});
   return true;
 }
+
+function lsRemove(k) {
+  memVault.delete(k);
+  vaultWriteGen.set(k, (vaultWriteGen.get(k) || 0) + 1);
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+
 function lsGet(k) {
   return memVault.has(k) ? memVault.get(k) : null;
 }
@@ -513,12 +556,10 @@ async function hydrateEncryptedVaultKeys(keys) {
         const plain = await decryptVaultString(raw);
         if (plain !== null) {
           memVault.set(k, plain);
-          // Re-save in encrypted form if it was previously unencrypted
           if (!raw.startsWith(VAULT_PREFIX)) lsSet(k, plain);
         }
       }
     } catch (e) {
-      // If tampered or copied from another device, wipe unreadable ciphertext
       try { localStorage.removeItem(k); } catch (_) {}
     }
   }
@@ -574,60 +615,69 @@ document.addEventListener('contextmenu', (e) => {
   }
 }, true);
 
-// Detect DevTools Docking / Window Dimension Anomaly while logged in
-let baselineOuterInnerDiffW = window.outerWidth - window.innerWidth;
-let baselineOuterInnerDiffH = window.outerHeight - window.innerHeight;
+// Zoom-aware DevTools Dock Detection (ignores browser zoom changes)
+const initDpr = window.devicePixelRatio || 1;
+const baselineOuterInnerDiffW = Math.max(0, window.outerWidth - window.innerWidth * initDpr);
+const baselineOuterInnerDiffH = Math.max(0, window.outerHeight - window.innerHeight * initDpr);
 setInterval(() => {
-  if (!isDeviceLoggedIn() || document.hidden) return;
-  const dw = window.outerWidth - window.innerWidth;
-  const dh = window.outerHeight - window.innerHeight;
-  if ((dw - baselineOuterInnerDiffW > 170) || (dh - baselineOuterInnerDiffH > 170)) {
+  if (!isDeviceLoggedIn() || document.hidden || window.outerWidth === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const dw = window.outerWidth - window.innerWidth * dpr;
+  const dh = window.outerHeight - window.innerHeight * dpr;
+  if ((dw - baselineOuterInnerDiffW > 200) || (dh - baselineOuterInnerDiffH > 200)) {
     triggerAntiInspectLock('🚨 SECURITY LOCK: Developer Tools (Inspect Window) आढळल्यामुळे अ‍ॅप तात्काळ लॉक केले गेले आहे!');
   }
-}, 1200);
+}, 1500);
 
-// Privacy Shield on Tab Switch / Minimize
+// Privacy Shield on Tab Switch / Minimize (avoids false blur on native selects/dialogs)
 document.addEventListener('visibilitychange', () => {
   if (!isDeviceLoggedIn()) return;
   if (document.hidden) activatePrivacyShield(true);
   else clearPrivacyShield();
 });
 window.addEventListener('blur', () => {
-  if (isDeviceLoggedIn()) activatePrivacyShield(true);
+  if (!isDeviceLoggedIn()) return;
+  setTimeout(() => {
+    if (document.hidden || !document.hasFocus()) activatePrivacyShield(true);
+  }, 150);
 });
 window.addEventListener('focus', () => {
   clearPrivacyShield();
 });
-$('privacyShieldOverlay').addEventListener('click', () => {
-  clearPrivacyShield();
-});
 
 /* ================= 5. FIREBASE ID TOKEN AUTHENTICATED FETCH ================= */
-async function getFirebaseIdToken() {
+async function getFirebaseIdToken(forceRefresh = false) {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-      return await firebase.auth().currentUser.getIdToken();
+      return await firebase.auth().currentUser.getIdToken(forceRefresh);
     }
   } catch (e) {}
   return null;
 }
 
 async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  let tokenQuery = '';
-  if (useAuthToken) {
-    const tok = await getFirebaseIdToken();
-    if (tok) tokenQuery = `?auth=${encodeURIComponent(tok)}`;
+  const run = async (forceRefresh) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    let tokenQuery = '';
+    if (useAuthToken) {
+      const tok = await getFirebaseIdToken(forceRefresh);
+      if (tok) tokenQuery = `?auth=${encodeURIComponent(tok)}`;
+    }
+    return fetch(`${FIREBASE_DB_URL}/${path}.json${tokenQuery}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
+  };
+  let res = await run(false);
+  if (res.status === 401 && useAuthToken) {
+    res = await run(true);
   }
-  return fetch(`${FIREBASE_DB_URL}/${path}.json${tokenQuery}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
+  return res;
 }
 
 /* ================= ADVANCED 15-MIN TIMED EMAIL LINK AUTH + BRUTE-FORCE GUARD ================= */
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
 const AUTH_LOCAL_KEY = 'csc_device_auth_session_v3';
 const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v1';
-const LINK_TTL_MS = 15 * 60 * 1000; // 15 Minutes Exact Limit
-const IDLE_LOCK_MS = 30 * 60 * 1000; // 30 Minutes Inactivity Auto-Lock
+const LINK_TTL_MS = 15 * 60 * 1000;
+const IDLE_LOCK_MS = 30 * 60 * 1000;
 
 let pendingEmailLinkUrl = null;
 let incomingReqId = null;
@@ -686,10 +736,7 @@ function isDeviceLoggedIn() {
     const data = JSON.parse(raw);
     if (!data || data.loggedIn !== true) return false;
     if (String(data.email || '').toLowerCase() !== ALLOWED_EMAIL) return false;
-    // Verify SHA-256 Device Fingerprint Hash matches this exact device
-    if (currentDeviceHash && data.deviceHash && data.deviceHash !== currentDeviceHash) {
-      return false;
-    }
+    if (currentDeviceHash && data.deviceHash && data.deviceHash !== currentDeviceHash) return false;
     return true;
   } catch (e) { return false; }
 }
@@ -779,7 +826,6 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
   activeAuthReqId = reqId;
   activeExpiresAt = expiresAt;
 
-  // 1. Live 15-Minute Countdown on Main Device
   const tickCountdown = async () => {
     const left = activeExpiresAt - Date.now();
     const badge = $('waitCountdownBadge');
@@ -793,7 +839,7 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
         try {
           await fbFetch(`auth_requests/${expId}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: HDR,
             body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
           }, 5000, false);
         } catch (e) {}
@@ -805,10 +851,8 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
   waitCountdownTimer = setInterval(tickCountdown, 1000);
   tickCountdown();
 
-  // 2. Poll Firebase every 2 seconds for Approved / Cancelled / Expired status
   const checkStatus = async () => {
-    if (!activeAuthReqId) return;
-    if (Date.now() >= activeExpiresAt) return;
+    if (!activeAuthReqId || Date.now() >= activeExpiresAt) return;
     try {
       const r = await fbFetch(`auth_requests/${activeAuthReqId}`, {}, 5000, false);
       if (!r.ok) return;
@@ -819,11 +863,10 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
         stopAllAuthTimers();
         const doneId = activeAuthReqId;
         activeAuthReqId = null;
-        // Permanently expire/consume the link record immediately upon login
         try {
           await fbFetch(`auth_requests/${doneId}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: HDR,
             body: JSON.stringify({ status: 'expired_used', consumedAt: Date.now() })
           }, 5000, false);
         } catch (e) {}
@@ -831,7 +874,7 @@ function startWaitingForRemoteApproval(reqId, expiresAt) {
         try {
           await fbFetch('active_session', {
             method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            headers: HDR,
             body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
           });
         } catch (e) {}
@@ -861,7 +904,7 @@ async function dispatchFirebaseAuthLink(email) {
 
   await fbOk(await fbFetch(`auth_requests/${reqId}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: HDR,
     body: JSON.stringify({
       email,
       status: 'pending',
@@ -872,11 +915,10 @@ async function dispatchFirebaseAuthLink(email) {
   }, 8000, false));
 
   const returnUrl = `${getCleanAppUrl()}?authReq=${encodeURIComponent(reqId)}&exp=${expiresAt}`;
-  const actionCodeSettings = {
+  await firebase.auth().sendSignInLinkToEmail(email, {
     url: returnUrl,
     handleCodeInApp: true
-  };
-  await firebase.auth().sendSignInLinkToEmail(email, actionCodeSettings);
+  });
   return { reqId, expiresAt };
 }
 
@@ -904,7 +946,7 @@ async function triggerTenFailedAttemptsLockout() {
   try {
     await fbFetch('security_alerts/latest', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: HDR,
       body: JSON.stringify({
         unread: true,
         attempts: 10,
@@ -954,8 +996,11 @@ async function handleEmailPasswordStep(ev) {
   btn.textContent = '⏳ पासवर्ड तपासत आहे व लिंक पाठवत आहे...';
 
   try {
-    await firebase.auth().signInWithEmailAndPassword(email, pass);
-    // Keep Firebase user signed in so ID Token is ready for Firebase Security Rules
+    const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
+    if (!cred || !cred.user || String(cred.user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      await firebase.auth().signOut();
+      throw { code: 'auth/invalid-credential' };
+    }
     setFailedAttempts(0);
   } catch (err) {
     btn.disabled = false;
@@ -997,7 +1042,7 @@ async function resendAuthLink() {
       try {
         await fbFetch(`auth_requests/${activeAuthReqId}`, {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          headers: HDR,
           body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
         }, 5000, false);
       } catch (e) {}
@@ -1018,7 +1063,7 @@ function backToStep1() {
     try {
       fbFetch(`auth_requests/${oldId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: HDR,
         body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
       }, 5000, false);
     } catch (e) {}
@@ -1045,13 +1090,10 @@ async function initApprovalPageFromEmailLink() {
   const effectiveExp = (reqData && reqData.expiresAt) ? reqData.expiresAt : incomingExpiresAt;
   incomingExpiresAt = effectiveExp || (Date.now() + LINK_TTL_MS);
 
-  if (reqData && reqData.device) {
-    $('requestDeviceMeta').textContent = `🖥️ विनंती करणारे डिव्हाइस: ${reqData.device}`;
-  } else {
-    $('requestDeviceMeta').textContent = '🖥️ Digital Seva Kendra Admin Login';
-  }
+  $('requestDeviceMeta').textContent = (reqData && reqData.device)
+    ? `🖥️ विनंती करणारे डिव्हाइस: ${reqData.device}`
+    : '🖥️ Digital Seva Kendra Admin Login';
 
-  // Check if already used, expired, or > 15 minutes old
   if ((reqData && (reqData.status === 'approved' || reqData.status === 'expired' || reqData.status === 'expired_used')) || Date.now() > incomingExpiresAt) {
     $('confirmCountdownBadge').textContent = '⛔ लिंक एक्सपायर झाली आहे (00:00)';
     $('confirmCountdownBadge').style.background = '#fee2e2';
@@ -1061,7 +1103,6 @@ async function initApprovalPageFromEmailLink() {
     return;
   }
 
-  // If previously cancelled but still within 15 mins -> show Cancelled state + Retry button ONLY
   if (reqData && reqData.status === 'cancelled') {
     $('confirmButtonsRow').style.display = 'none';
     $('retryContainer').style.display = 'block';
@@ -1071,7 +1112,6 @@ async function initApprovalPageFromEmailLink() {
     $('retryContainer').style.display = 'none';
   }
 
-  // Start 15-Minute Auto-Expiry Countdown on Approval Page
   const tickConfirm = async () => {
     const left = incomingExpiresAt - Date.now();
     const badge = $('confirmCountdownBadge');
@@ -1086,7 +1126,7 @@ async function initApprovalPageFromEmailLink() {
         try {
           await fbFetch(`auth_requests/${incomingReqId}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: HDR,
             body: JSON.stringify({ status: 'expired', expiredAt: Date.now() })
           }, 5000, false);
         } catch (e) {}
@@ -1126,20 +1166,19 @@ async function confirmEmailLinkAuth() {
       }
     }
 
-    const linkUrl = pendingEmailLinkUrl || window.location.href;
+    const linkUrl = (pendingEmailLinkUrl || window.location.href).trim();
     const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, linkUrl);
     const signedEmail = String((res && res.user && res.user.email) || ALLOWED_EMAIL).toLowerCase();
     if (signedEmail !== ALLOWED_EMAIL) {
       await firebase.auth().signOut();
       throw new Error('अनधिकृत ईमेल खाते!');
     }
-    await firebase.auth().signOut();
+    // Note: Do NOT sign out ALLOWED_EMAIL here so same-browser tabs keep their valid Firebase ID Token
 
-    // Mark approved AND immediately expire the link for any future clicks
     if (incomingReqId) {
       await fbOk(await fbFetch(`auth_requests/${incomingReqId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: HDR,
         body: JSON.stringify({
           status: 'approved',
           approvedAt: Date.now(),
@@ -1183,7 +1222,7 @@ async function cancelEmailLinkAuth() {
     if (incomingReqId) {
       await fbFetch(`auth_requests/${incomingReqId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: HDR,
         body: JSON.stringify({ status: 'cancelled', cancelledAt: Date.now() })
       }, 5000, false);
     }
@@ -1207,7 +1246,7 @@ async function retryApprovalFromCancel() {
     if (incomingReqId) {
       await fbFetch(`auth_requests/${incomingReqId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: HDR,
         body: JSON.stringify({ status: 'pending', retriedAt: Date.now() })
       }, 5000, false);
     }
@@ -1271,7 +1310,7 @@ async function verifyGoogleUser(user) {
   try {
     await fbFetch('active_session', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: HDR,
       body: JSON.stringify({ token: sessTok, deviceHash: currentDeviceHash, device: getDeviceSummary(), loginAt: Date.now() })
     });
   } catch (e) {}
@@ -1286,7 +1325,7 @@ async function unlockMainApp() {
   try {
     await fbFetch('security_alerts/latest', {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: HDR,
       body: JSON.stringify({ unread: false, acknowledgedAt: Date.now() })
     }, 5000, false);
   } catch (e) {}
@@ -1299,8 +1338,7 @@ async function forceLockSession(reasonMsg) {
   stopAnyVoice();
   stopAllAuthTimers();
   clearPrivacyShield();
-  memVault.delete(AUTH_LOCAL_KEY);
-  try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
+  lsRemove(AUTH_LOCAL_KEY);
   try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
   showLoginView('loginStep1');
   updateAttemptUI(getFailedAttempts());
@@ -1319,12 +1357,17 @@ const markPending = (id, op) => { const p = getPending(); p[id] = op; lsSet(PEND
 const clearPending = id => { const p = getPending(); delete p[id]; lsSet(PENDING_KEY, JSON.stringify(p)); };
 async function syncPending() {
   const pp = getPendingProfile();
-  if (Object.keys(pp).length) { try { await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(pp) })); memVault.delete(PROFILE_PENDING_KEY); localStorage.removeItem(PROFILE_PENDING_KEY); } catch (e) { return false; } }
+  if (Object.keys(pp).length) {
+    try {
+      await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(pp) }));
+      lsRemove(PROFILE_PENDING_KEY);
+    } catch (e) { return false; }
+  }
   const p = getPending();
   for (const id of Object.keys(p)) {
     try {
       if (p[id] === 'del') { const r = await fbFetch(`bills/${id}`, { method: 'DELETE' }); if (!r.ok) throw 0; }
-      else { const b = allSavedBills.find(x => x.id === id); if (b) { const r = await fbFetch(`bills/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); if (!r.ok) throw 0; } }
+      else { const b = allSavedBills.find(x => x.id === id); if (b) { const r = await fbFetch(`bills/${id}`, { method: 'PUT', headers: HDR, body: JSON.stringify(b) }); if (!r.ok) throw 0; } }
       clearPending(id);
     } catch (e) { return false; }
   }
@@ -1346,8 +1389,11 @@ function paintBadge() {
   else { b.textContent = '☁️ Firebase Connected (read)' + tail; b.style.color = '#6ee7b7'; }
 }
 async function testWrite() {
-  try { await fbOk(await fbFetch('bills/_ping', { method: 'PUT', headers: HDR, body: JSON.stringify({ t: Date.now() }) })); try { await fbFetch('bills/_ping', { method: 'DELETE' }); } catch (e) {} FB.write = true; FB.why = ''; }
-  catch (e) { if (e.http) { FB.write = false; FB.why = e.message; } }
+  try {
+    await fbOk(await fbFetch('bills/_ping', { method: 'PUT', headers: HDR, body: JSON.stringify({ t: Date.now() }) }));
+    try { await fbFetch('bills/_ping', { method: 'DELETE' }); } catch (e) {}
+    FB.write = true; FB.why = '';
+  } catch (e) { if (e.http) { FB.write = false; FB.why = e.message; } }
 }
 function telLink(p) {
   const d = String(p || '').replace(/\D/g, ''), n = d.length >= 10 ? '+91' + d.slice(-10) : (d.length >= 6 ? d : '');
@@ -1371,7 +1417,6 @@ function extractUrlParams(urlStr) {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-  // Hydrate and decrypt all localStorage vault items into memory first
   await hydrateEncryptedVaultKeys([
     AUTH_LOCAL_KEY,
     BILLS_LOCAL_KEY,
@@ -1384,7 +1429,6 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
-      // 1. Opened from Gmail Verification Link -> Show ONLY Authenticate / Cancel approval screen
       if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
         pendingEmailLinkUrl = window.location.href;
         const params = extractUrlParams(window.location.href);
@@ -1394,7 +1438,6 @@ window.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      // 2. Check Google Sign-In redirect result
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) {
         await verifyGoogleUser(redir.user);
@@ -1419,16 +1462,14 @@ async function startAppAfterAuth() {
     window.addEventListener('online', () => { if (isDeviceLoggedIn()) fetchAllBills(true); });
     document.addEventListener('visibilitychange', () => { if (isDeviceLoggedIn() && !document.hidden && !inEditor()) fetchAllBills(); });
 
-    // Track activity for 30-min Inactivity Auto-Lock
     ['click', 'keydown', 'touchstart', 'input'].forEach(evt => {
       document.addEventListener(evt, () => { lastUserActivityAt = Date.now(); }, { passive: true });
     });
 
-    // Periodic background sync + Inactivity Auto-Lock + Session Hash Binding verification
     setInterval(() => {
       if (!isDeviceLoggedIn()) return;
       if (Date.now() - lastUserActivityAt > IDLE_LOCK_MS) {
-        forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे सुरक्षिततेसाठी अ‍ॅप आपोआप लॉक केले गेले आहे.');
+        forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे सुरक्षिततेसाठी अ‍ॅप तात्काळ लॉक केले गेले आहे.');
         return;
       }
       if (!document.hidden && !inEditor()) fetchAllBills();
@@ -1550,12 +1591,12 @@ function collectEditor() {
 async function saveCurrentBillToDatabase(silent = false) {
   const custName = $('custName').value.trim() || 'Customer', custPhone = $('custPhone').value.trim(), billDate = $('billDate').value;
   const totals = calculateTotals(), { rows, paid: paidAmount } = collectEditor();
-  if (rows.length === 0 && paidAmount === 0) { if (!silent) alert('Please enter at least one item or paid amount.'); return; }
+  if (rows.length === 0 && paidAmount === 0) { if (!silent) alert('Please enter at least one item or paid amount.'); return false; }
   if (!currentEditingBillId) currentEditingBillId = 'bill_' + Date.now();
   if (baseUpdated) {
     try {
       const r = await fbFetch(`bills/${currentEditingBillId}/updatedAt`, {}, 5000);
-      if (r.ok) { const ru = await r.json(); if (ru && ru > baseUpdated && !confirm('⚠️ हे बिल दुसऱ्या मोबाईल/ब्राउझरवर बदलले गेले आहे.\n\nOK = माझे बदल ठेवा (तिकडचे बदल जातील)\nCancel = सेव्ह करू नका (सर्व्हरवरचे ठेवा)')) { alert('सेव्ह केले नाही. Saved Bills मधून हे बिल पुन्हा उघडा.'); fetchAllBills(); return; } }
+      if (r.ok) { const ru = await r.json(); if (ru && ru > baseUpdated && !confirm('⚠️ हे बिल दुसऱ्या मोबाईल/ब्राउझरवर बदलले गेले आहे.\n\nOK = माझे बदल ठेवा (तिकडचे बदल जातील)\nCancel = सेव्ह करू नका (सर्व्हरवरचे ठेवा)')) { alert('सेव्ह केले नाही. Saved Bills मधून हे बिल पुन्हा उघडा.'); fetchAllBills(); return false; } }
     } catch (e) {}
   }
   const billRecord = { id: currentEditingBillId, custName, custPhone, billDate, totalAmount: totals.totalBill, paidAmount, balanceDue: totals.balanceDue, rows, updatedAt: Date.now() };
@@ -1573,6 +1614,7 @@ async function saveCurrentBillToDatabase(silent = false) {
     paintBadge();
     if (!silent) alert(err.http ? '⚠️ फोनमध्ये AES-256 एन्क्रिप्शनसह सेव्ह झाले, पण Firebase ने नाकारले: ' + err.message : '✅ Bill saved locally in AES-256 encrypted vault (internet आल्यावर आपोआप sync होईल).');
   }
+  return true;
 }
 async function deleteCurrentBillFromEditor() {
   if (!confirm(`Delete ${$('custName').value.trim() || 'this bill'}?`)) return;
@@ -1633,6 +1675,7 @@ function remindCustomer(id) {
 }
 function loadBillForEdit(id) {
   const b = allSavedBills.find(x => x.id === id); if (!b) return;
+  stopAnyVoice();
   currentEditingBillId = b.id; dirty = false; baseUpdated = b.updatedAt || 0;
   $('custName').value = b.custName || ''; $('custPhone').value = b.custPhone || ''; $('paidAmountInput').value = b.paidAmount || '';
   if (calendarInstance && b.billDate) calendarInstance.setDate(b.billDate, false); else if (b.billDate) $('billDate').value = b.billDate;
@@ -1646,14 +1689,25 @@ function loadBillForEdit(id) {
 /* ================= PROFILE & QR ================= */
 let profTimer;
 function saveCenterProfile() {
-  $('homeCenterTitle').innerText = $('centerName').innerText; $('homeCenterSubtitle').innerText = $('centerDetails').innerText;
-  clearTimeout(profTimer); profTimer = setTimeout(() => pushProfile({ centerName: $('centerName').innerHTML, centerDetails: $('centerDetails').innerHTML }), 900);
+  const titleText = $('centerName').innerText.trim() || DEFAULT_EN_TITLE;
+  const subText = $('centerDetails').innerText.trim() || DEFAULT_EN_SUBTITLE;
+  $('homeCenterTitle').innerText = titleText;
+  $('homeCenterSubtitle').innerText = subText;
+  clearTimeout(profTimer);
+  profTimer = setTimeout(() => pushProfile({ centerName: titleText, centerDetails: subText }), 900);
 }
 async function pushProfile(fields) {
   let cur = {}; try { cur = JSON.parse(lsGet(PROFILE_LOCAL_KEY)) || {}; } catch (e) {}
   const { qrImage, ...rest } = fields; lsSet(PROFILE_LOCAL_KEY, JSON.stringify({ ...cur, ...rest }));
   lsSet(PROFILE_PENDING_KEY, JSON.stringify({ ...getPendingProfile(), ...fields }));
-  try { await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(fields) })); memVault.delete(PROFILE_PENDING_KEY); localStorage.removeItem(PROFILE_PENDING_KEY); paintBadge(); } catch (e) { if (!e.http) { FB.read = false; FB.why = 'Check Internet Connection'; } paintBadge(); }
+  try {
+    await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(fields) }));
+    lsRemove(PROFILE_PENDING_KEY);
+    paintBadge();
+  } catch (e) {
+    if (!e.http) { FB.read = false; FB.why = 'Check Internet Connection'; }
+    paintBadge();
+  }
 }
 async function loadCenterProfileAndQR() {
   let p = null;
@@ -1661,11 +1715,12 @@ async function loadCenterProfileAndQR() {
   if (!p) { try { p = JSON.parse(lsGet(PROFILE_LOCAL_KEY)); } catch (e) {} }
   const pp = getPendingProfile(); if (Object.keys(pp).length) p = { ...(p || {}), ...pp };
   if (p) {
-    let t = p.centerName || DEFAULT_EN_TITLE, s = p.centerDetails || DEFAULT_EN_SUBTITLE;
+    let t = String(p.centerName || DEFAULT_EN_TITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_TITLE;
+    let s = String(p.centerDetails || DEFAULT_EN_SUBTITLE).replace(/<[^>]*>/g, '').trim() || DEFAULT_EN_SUBTITLE;
     if (t.includes('कस्टमर हिशोब बिल')) t = DEFAULT_EN_TITLE;
     if (s.includes('सेवा व कागदपत्रे खर्चाचा सविस्तर तपशील')) s = DEFAULT_EN_SUBTITLE;
-    $('centerName').innerHTML = t; $('homeCenterTitle').innerText = $('centerName').innerText;
-    $('centerDetails').innerHTML = s; $('homeCenterSubtitle').innerText = $('centerDetails').innerText;
+    $('centerName').innerText = t; $('homeCenterTitle').innerText = t;
+    $('centerDetails').innerText = s; $('homeCenterSubtitle').innerText = s;
     if (p.qrImage) { qrMem = p.qrImage; lsSet(GLOBAL_QR_KEY, p.qrImage); }
   }
   loadSavedGlobalQR();
@@ -1675,7 +1730,9 @@ function loadSavedGlobalQR() {
   if (q && /^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(q)) { $('qrPreview').innerHTML = `<img src="${q}" alt="Payment QR">`; $('qrUploadLabel').textContent = '🔄 Change QR'; }
 }
 function handleQRUpload(ev) {
-  const file = ev.target.files[0]; if (!file) return;
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
   const rd = new FileReader();
   rd.onload = e => {
     const img = new Image();
@@ -1862,7 +1919,7 @@ const PK = '(?:जमा|दिले|दिलं|दिली|अ[ॅऍ]ड�
 const PAID1 = new RegExp(`(?:^|\\s)${PK}\\s*(?:रक्कम|रुपये|rs\\.?|₹)?\\s*(\\d+(?:\\.\\d+)?)(?=\\s|$)`, 'i');
 const PAID2 = new RegExp(`(?:^|\\s)(\\d+(?:\\.\\d+)?)\\s*(?:रुपये|₹|rs\\.?)?\\s*${PK}(?=\\s|$)`, 'i');
 
-function processSmart(raw) {
+async function processSmart(raw) {
   const spoken = spokenDigits(raw), lowRaw = raw.toLowerCase().trim();
   const pm = lowRaw.match(/^(?:व्हॉट्सॲप\s*नंबर|मोबाईल\s*नंबर|फोन\s*नंबर|मोबाईल|नंबर|mobile\s*number|phone\s*number|whatsapp\s*number|mobile|phone|number)\s*[:\-]?\s*(.+)$/i);
   const phoneSrc = pm ? spokenDigits(pm[1]) : spoken;
@@ -1876,7 +1933,11 @@ function processSmart(raw) {
     if (tb.rows.length) { deleteRow(tb.rows[tb.rows.length - 1].querySelector('.drb')); setVStat('🗑️ Last row removed.'); }
     return;
   }
-  if (/^(?:बिल\s*)?(?:सेव्ह|save)(?:\s*(?:करा|बिल|bill))?$/i.test(t)) { saveCurrentBillToDatabase(true); setVStat('💾 Bill saved.'); return; }
+  if (/^(?:बिल\s*)?(?:सेव्ह|save)(?:\s*(?:करा|बिल|bill))?$/i.test(t)) {
+    const ok = await saveCurrentBillToDatabase(true);
+    setVStat(ok ? '💾 Bill saved.' : '⚠️ Bill रिकामे आहे (आधी काम किंवा रक्कम भरा).');
+    return;
+  }
 
   const nm = t.match(/^(?:ग्राहकाचे\s*नाव|कस्टमर\s*नाव|कस्टमर\s*नेम|ग्राहक\s*नाव|ग्राहक|कस्टमर|नाव|customer\s*name|name)\s*[:\-]?\s*(.+)$/i);
   if (nm && nm[1].trim()) {
@@ -1895,7 +1956,7 @@ function processSmart(raw) {
   let pmatch = t.match(PAID1) || t.match(PAID2);
   if (pmatch) {
     const v = parseFloat(pmatch[1]);
-    if (v > 0) { $('paidAmountInput').value = v; calculateTotals(); touch(); setVStat(`✅ Paid Amount (जमा): ₹${v.toFixed(2)}`); }
+    if (v >= 0) { $('paidAmountInput').value = v; calculateTotals(); touch(); setVStat(`✅ Paid Amount (जमा): ₹${v.toFixed(2)}`); }
     t = t.replace(pmatch[0], ' ').replace(/\s+/g, ' ').trim();
     if (!t) return;
   }
@@ -1999,7 +2060,8 @@ function toast(msg, ms = 9000) {
   t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms);
 }
 async function shareJPGOnWhatsApp() {
-  stopAnyVoice(); saveCurrentBillToDatabase(true);
+  stopAnyVoice();
+  await saveCurrentBillToDatabase(true);
   const mobile = isMobile(), custName = $('custName').value.trim() || 'Customer', rawPhone = $('custPhone').value.replace(/\D/g, '');
   const { totalBill, paidAmount, balanceDue } = calculateTotals(), msg = statementMsg(custName, totalBill, paidAmount, balanceDue);
   const url = rawPhone.length >= 10 ? `https://wa.me/91${rawPhone.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
