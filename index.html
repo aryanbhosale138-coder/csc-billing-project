@@ -19,7 +19,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-width:980px}
 
-/* LOGIN & 2FA SCREEN */
+/* LOGIN & LINK AUTHENTICATION SCREEN */
 .login-wrap{width:100%;max-width:480px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:34px;border:1px solid var(--bd);display:none}
 .login-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 26px;text-align:center}
 .login-h .lock-ico{font-size:38px;margin-bottom:6px;display:block}
@@ -30,12 +30,14 @@ body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-directi
 .lfield-box{position:relative;display:flex;align-items:center}
 .lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:9px;font-size:16px;outline:none;transition:border-color .2s}
 .lfield input:focus{border-color:var(--blue)}
-.otp-input{text-align:center;letter-spacing:8px;font-size:24px!important;font-weight:800;color:var(--navy);padding:12px!important}
 .eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
 .l-links{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 .link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px}
 .login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.45}
 .login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.45}
+.auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:18px;text-align:center;line-height:1.6}
+.auth-card-box .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:5px 12px;border-radius:20px;font-size:13.5px;margin:8px 0}
+.auth-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;margin:2px 0}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--bd)}
 .divider:not(:empty)::before{margin-right:10px}.divider:not(:empty)::after{margin-left:10px}
@@ -146,14 +148,12 @@ tbody td .iwm input{padding-right:36px}
 </head>
 <body>
 
-<iframe name="otpHiddenFrame" id="otpHiddenFrame" style="display:none"></iframe>
-
-<!-- ================= LOGIN & 2FA SCREEN ================= -->
+<!-- ================= LOGIN & EMAIL LINK AUTHENTICATION SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Admin Security Login • Two-Factor Authentication</p>
+    <p>Admin Security Login • Email Link Authentication</p>
   </div>
 
   <!-- STEP 1: EMAIL + PASSWORD OR GOOGLE SIGN-IN -->
@@ -178,7 +178,7 @@ tbody td .iwm input{padding-right:36px}
     <div class="login-err" id="loginErrorMsg"></div>
     <div class="login-ok" id="loginInfoMsg"></div>
 
-    <button type="submit" class="big b-new" id="btnSendOtp" style="width:100%">📩 पुढे जा (Email वर OTP पाठवा)</button>
+    <button type="submit" class="big b-new" id="btnSendLink" style="width:100%">📩 पुढे जा (Email वर Authentication Link पाठवा)</button>
 
     <div class="divider">किंवा (OR)</div>
 
@@ -187,28 +187,48 @@ tbody td .iwm input{padding-right:36px}
       <span>Sign in with Google</span>
     </button>
 
-    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. या डिव्हाइसमध्ये एकदा लॉगिन केल्यावर ते कायम Save राहील.</p>
+    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. एकदा ऑथेंटिकेट केल्यावर या डिव्हाइसमध्ये लॉगिन कायम Save राहील.</p>
   </form>
 
-  <!-- STEP 2: 6-DIGIT EMAIL OTP VERIFICATION -->
-  <form class="login-body" id="loginStep2" style="display:none" onsubmit="handleVerifyOtpStep(event)">
-    <div style="text-align:center;font-size:14px;color:var(--tx);line-height:1.5">
-      तुमच्या <strong id="otpTargetEmail">aryanbhosale138@gmail.com</strong> या ईमेलवर <strong>६-अंकी ऑथेंटिकेशन कोड (OTP)</strong> पाठवला आहे.
+  <!-- STEP 2: WAITING FOR EMAIL LINK CLICK -->
+  <div class="login-body" id="loginStep2" style="display:none">
+    <div class="auth-card-box">
+      <div style="font-size:34px;margin-bottom:6px">📧</div>
+      <div style="font-size:16px;font-weight:800;color:var(--navy)">Verification Link पाठवली आहे!</div>
+      <div class="mail-badge" id="linkTargetEmail">aryanbhosale138@gmail.com</div>
+      <p style="font-size:14px;color:var(--tx);margin-top:6px">
+        तुमचे <strong>Gmail</strong> उघडा आणि त्यातील <strong>Authentication Link</strong> वर क्लिक करा. लिंकवर क्लिक केल्यावर <strong>Authenticate / Cancel</strong> पेज उघडेल.
+      </p>
     </div>
-    <div class="lfield">
-      <label for="loginOtpInput" style="text-align:center">6-Digit Authentication Code टाका</label>
-      <div class="lfield-box">
-        <input type="text" id="loginOtpInput" class="otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
-      </div>
-    </div>
-    <div class="login-err" id="otpErrorMsg"></div>
-    <div class="login-ok" id="otpInfoMsg"></div>
-    <button type="submit" class="big b-save" style="width:100%">✅ Verify &amp; Login करा</button>
+
+    <div class="login-err" id="linkSentErrorMsg"></div>
+    <div class="login-ok" id="linkSentInfoMsg"></div>
+
     <div class="l-links">
       <button type="button" class="link-btn" onclick="backToStep1()">⬅️ मागे जा</button>
-      <button type="button" class="link-btn" onclick="resendEmailOtp()">🔄 पुन्हा OTP पाठवा</button>
+      <button type="button" class="link-btn" onclick="resendAuthLink()">🔄 पुन्हा लिंक पाठवा (Resend)</button>
     </div>
-  </form>
+  </div>
+
+  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK) -->
+  <div class="login-body" id="loginStepConfirm" style="display:none">
+    <div class="auth-card-box">
+      <div style="font-size:38px;margin-bottom:6px">🛡️</div>
+      <h2 style="font-size:19px;color:var(--navy);margin-bottom:6px">Login Authentication</h2>
+      <div class="mail-badge">aryanbhosale138@gmail.com</div>
+      <p style="font-size:14.5px;color:var(--tx);margin-top:8px">
+        तुम्ही ईमेलमधील व्हेरिफिकेशन लिंकद्वारे प्रवेश करत आहात. लॉगिन पूर्ण करण्यासाठी <strong>Authenticate</strong> दाबा किंवा रद्द करण्यासाठी <strong>Cancel</strong> दाबा.
+      </p>
+    </div>
+
+    <div class="login-err" id="confirmErrorMsg"></div>
+    <div class="login-ok" id="confirmInfoMsg"></div>
+
+    <div class="auth-btn-row">
+      <button type="button" class="big b-save" id="btnConfirmAuth" onclick="confirmEmailLinkAuth()">✅ Authenticate</button>
+      <button type="button" class="big b-del" id="btnCancelAuth" onclick="cancelEmailLinkAuth()">❌ Cancel</button>
+    </div>
+  </div>
 </div>
 
 <!-- ================= HOME SCREEN ================= -->
@@ -358,14 +378,10 @@ function fbFetch(path, opt = {}, ms = 8000) {
   return fetch(`${FIREBASE_DB_URL}/${path}.json`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
 }
 
-/* ================= BUILT-IN 2FA EMAIL OTP + GOOGLE SIGN-IN ================= */
+/* ================= FIREBASE EMAIL LINK AUTHENTICATION + GOOGLE SIGN-IN ================= */
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
 const AUTH_LOCAL_KEY = 'csc_device_auth_session_v2';
-const EMAIL_OTP_AJAX = 'https://formsubmit.co/ajax/' + ALLOWED_EMAIL;
-const EMAIL_OTP_FORM = 'https://formsubmit.co/' + ALLOWED_EMAIL;
-
-let pendingOtpCode = null;
-let pendingOtpExpiry = 0;
+let pendingEmailLinkUrl = null;
 
 function isDeviceLoggedIn() {
   try {
@@ -387,6 +403,10 @@ function saveDeviceSession(method) {
   } catch (e) {}
 }
 
+function getCleanAppUrl() {
+  return window.location.href.split('?')[0].split('#')[0];
+}
+
 function showLoginAlerts(errTxt, okTxt) {
   const e1 = $('loginErrorMsg'), o1 = $('loginInfoMsg');
   e1.style.display = errTxt ? 'block' : 'none';
@@ -395,12 +415,20 @@ function showLoginAlerts(errTxt, okTxt) {
   o1.textContent = okTxt || '';
 }
 
-function showOtpAlerts(errTxt, okTxt) {
-  const e2 = $('otpErrorMsg'), o2 = $('otpInfoMsg');
+function showLinkSentAlerts(errTxt, okTxt) {
+  const e2 = $('linkSentErrorMsg'), o2 = $('linkSentInfoMsg');
   e2.style.display = errTxt ? 'block' : 'none';
   e2.textContent = errTxt || '';
   o2.style.display = okTxt ? 'block' : 'none';
   o2.textContent = okTxt || '';
+}
+
+function showConfirmAlerts(errTxt, okTxt) {
+  const e3 = $('confirmErrorMsg'), o3 = $('confirmInfoMsg');
+  e3.style.display = errTxt ? 'block' : 'none';
+  e3.textContent = errTxt || '';
+  o3.style.display = okTxt ? 'block' : 'none';
+  o3.textContent = okTxt || '';
 }
 
 function togglePassVisibility() {
@@ -408,55 +436,40 @@ function togglePassVisibility() {
   inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
-function submitOtpViaHiddenForm(otp) {
-  const f = document.createElement('form');
-  f.method = 'POST';
-  f.action = EMAIL_OTP_FORM;
-  f.target = 'otpHiddenFrame';
-  f.style.display = 'none';
-  const fields = {
-    _subject: `Login OTP: ${otp} - Digital Seva Kendra`,
-    _template: 'table',
-    _captcha: 'false',
-    Service: 'Digital Seva Kendra Billing',
-    Authentication_Code_OTP: otp,
-    Valid_For: '5 Minutes',
-    Message: `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`
-  };
-  Object.entries(fields).forEach(([k, v]) => {
-    const inp = document.createElement('input');
-    inp.type = 'hidden';
-    inp.name = k;
-    inp.value = v;
-    f.appendChild(inp);
-  });
-  document.body.appendChild(f);
-  f.submit();
-  setTimeout(() => f.remove(), 3000);
+function showLoginView(stepId) {
+  $('loginSection').style.display = 'block';
+  $('homeSection').style.display = 'none';
+  $('historySection').style.display = 'none';
+  $('billingSection').style.display = 'none';
+  $('loginStep1').style.display = stepId === 'loginStep1' ? 'flex' : 'none';
+  $('loginStep2').style.display = stepId === 'loginStep2' ? 'flex' : 'none';
+  $('loginStepConfirm').style.display = stepId === 'loginStepConfirm' ? 'flex' : 'none';
 }
 
-async function dispatchOtpToGmail(otp) {
-  const fd = new FormData();
-  fd.append('_subject', `Login OTP: ${otp} - Digital Seva Kendra`);
-  fd.append('_template', 'table');
-  fd.append('_captcha', 'false');
-  fd.append('Service', 'Digital Seva Kendra Billing');
-  fd.append('Authentication_Code_OTP', otp);
-  fd.append('Valid_For', '5 Minutes');
-  fd.append('Message', `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`);
+async function dispatchFirebaseAuthLink(email) {
+  const actionCodeSettings = {
+    url: getCleanAppUrl(),
+    handleCodeInApp: true
+  };
+  await firebase.auth().sendSignInLinkToEmail(email, actionCodeSettings);
+  try { localStorage.setItem('csc_email_for_signin', email); } catch (e) {}
+}
 
-  try {
-    const res = await fetch(EMAIL_OTP_AJAX, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: fd
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return true;
-  } catch (e) {
-    submitOtpViaHiddenForm(otp);
-    return true;
+function formatLinkSendError(err) {
+  const code = err && err.code ? err.code : '';
+  if (code === 'auth/operation-not-allowed') {
+    return '⚠️ Firebase Console -> Authentication -> Sign-in method -> Email/Password मध्ये जाऊन "Email link (passwordless sign-in)" हा पर्याय Enable करा.';
   }
+  if (code === 'auth/unauthorized-domain') {
+    return `❌ Firebase Console -> Authentication -> Settings -> Authorized domains मध्ये "${window.location.hostname}" हे डोमेन जोडा.`;
+  }
+  if (code === 'auth/invalid-continue-uri') {
+    return '⚠️ ही फाईल थेट मेमरीमधून (file://) न उघडता तुमच्या वेबसाइट लिंकवरून (https://...) उघडा.';
+  }
+  if (code === 'auth/too-many-requests') {
+    return '⚠️ खूप वेळा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Sign in with Google वापरा.';
+  }
+  return '❌ ऑथेंटिकेशन लिंक पाठवता आली नाही: ' + (err.message || 'इंटरनेट तपासा.');
 }
 
 async function handleEmailPasswordStep(ev) {
@@ -473,19 +486,24 @@ async function handleEmailPasswordStep(ev) {
     showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा आणि पेज पुन्हा रिफ्रेश करा.', '');
     return;
   }
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+    showLoginAlerts('⚠️ Email Authentication Link वापरण्यासाठी हे अ‍ॅप वेब लिंकवरून (https:// किंवा http://localhost) उघडा. लोकल फाईलसाठी खालील "Sign in with Google" वापरा.', '');
+    return;
+  }
 
-  const btn = $('btnSendOtp');
+  const btn = $('btnSendLink');
   btn.disabled = true;
-  btn.textContent = '⏳ पासवर्ड तपासत आहे व OTP पाठवत आहे...';
+  btn.textContent = '⏳ पासवर्ड तपासत आहे व लिंक पाठवत आहे...';
 
   try {
     await firebase.auth().signInWithEmailAndPassword(email, pass);
+    await firebase.auth().signOut();
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
+    btn.textContent = '📩 पुढे जा (Email वर Authentication Link पाठवा)';
     const code = err && err.code ? err.code : '';
     if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
-      showLoginAlerts('❌ Google लॉगिन केल्यामुळे जुना पासवर्ड Unlink झाला आहे! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून पासवर्ड पुन्हा सेट करा.', '');
+      showLoginAlerts('❌ पासवर्ड चुकीचा आहे किंवा Google लॉगिनमुळे जुना पासवर्ड Unlink झाला आहे! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून पासवर्ड सेट करा.', '');
     } else if (code === 'auth/too-many-requests') {
       showLoginAlerts('⚠️ खूप वेळा चुकीचा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Google ने लॉगिन करा.', '');
     } else {
@@ -494,54 +512,76 @@ async function handleEmailPasswordStep(ev) {
     return;
   }
 
-  const otp = String(Math.floor(100000 + Math.random() * 900000));
-  pendingOtpCode = otp;
-  pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
-
-  await dispatchOtpToGmail(otp);
-  $('otpTargetEmail').textContent = email;
-  $('loginStep1').style.display = 'none';
-  $('loginStep2').style.display = 'flex';
-  $('loginOtpInput').value = '';
-  showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा).');
-  $('loginOtpInput').focus();
-
-  btn.disabled = false;
-  btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
+  try {
+    await dispatchFirebaseAuthLink(email);
+    $('linkTargetEmail').textContent = email;
+    showLoginView('loginStep2');
+    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर ऑथेंटिकेशन लिंक पाठवली आहे! Gmail उघडून त्या लिंकवर क्लिक करा.');
+  } catch (err) {
+    showLoginAlerts(formatLinkSendError(err), '');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📩 पुढे जा (Email वर Authentication Link पाठवा)';
+  }
 }
 
-async function resendEmailOtp() {
-  showOtpAlerts('', '⏳ नवीन OTP पाठवत आहे...');
-  const otp = String(Math.floor(100000 + Math.random() * 900000));
-  pendingOtpCode = otp;
-  pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
-  await dispatchOtpToGmail(otp);
-  showOtpAlerts('', '✅ नवीन ६-अंकी OTP तुमच्या ईमेलवर पाठवला आहे.');
+async function resendAuthLink() {
+  showLinkSentAlerts('', '⏳ पुन्हा ऑथेंटिकेशन लिंक पाठवत आहे...');
+  try {
+    await dispatchFirebaseAuthLink(ALLOWED_EMAIL);
+    showLinkSentAlerts('', '✅ नवीन ऑथेंटिकेशन लिंक aryanbhosale138@gmail.com वर पाठवली आहे!');
+  } catch (err) {
+    showLinkSentAlerts(formatLinkSendError(err), '');
+  }
 }
 
 function backToStep1() {
-  pendingOtpCode = null;
-  $('loginStep2').style.display = 'none';
-  $('loginStep1').style.display = 'flex';
+  showLoginView('loginStep1');
   showLoginAlerts('', '');
 }
 
-async function handleVerifyOtpStep(ev) {
-  ev.preventDefault();
-  const entered = $('loginOtpInput').value.trim();
-  if (!pendingOtpCode || Date.now() > pendingOtpExpiry) {
-    showOtpAlerts('❌ OTP ची वेळ संपली आहे. "पुन्हा OTP पाठवा" वर क्लिक करा.', '');
-    return;
+async function confirmEmailLinkAuth() {
+  showConfirmAlerts('', '');
+  const btn = $('btnConfirmAuth');
+  const cancelBtn = $('btnCancelAuth');
+  btn.disabled = true;
+  cancelBtn.disabled = true;
+  btn.textContent = '⏳ Authenticating...';
+
+  try {
+    const linkUrl = pendingEmailLinkUrl || window.location.href;
+    const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, linkUrl);
+    const signedEmail = String((res && res.user && res.user.email) || ALLOWED_EMAIL).toLowerCase();
+    if (signedEmail !== ALLOWED_EMAIL) {
+      await firebase.auth().signOut();
+      throw new Error('अनधिकृत ईमेल खाते!');
+    }
+    try { localStorage.removeItem('csc_email_for_signin'); } catch (e) {}
+    pendingEmailLinkUrl = null;
+    window.history.replaceState({}, document.title, getCleanAppUrl());
+    saveDeviceSession('email_link');
+    $('loginPass').value = '';
+    await unlockMainApp();
+  } catch (err) {
+    btn.disabled = false;
+    cancelBtn.disabled = false;
+    btn.textContent = '✅ Authenticate';
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/invalid-action-code' || code === 'auth/expired-action-code') {
+      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एकदा वापरली गेली आहे किंवा तिची वेळ संपली आहे. Cancel दाबून पुन्हा नवीन लिंक पाठवा.', '');
+    } else {
+      showConfirmAlerts('❌ Authentication अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
+    }
   }
-  if (entered !== pendingOtpCode) {
-    showOtpAlerts('❌ चुकीचा OTP कोड! ईमेलवरील ६-अंकी कोड पुन्हा तपासा.', '');
-    return;
-  }
-  pendingOtpCode = null;
-  saveDeviceSession('email_2fa');
-  $('loginPass').value = '';
-  $('loginOtpInput').value = '';
-  await unlockMainApp();
+}
+
+async function cancelEmailLinkAuth() {
+  pendingEmailLinkUrl = null;
+  try { localStorage.removeItem('csc_email_for_signin'); } catch (e) {}
+  window.history.replaceState({}, document.title, getCleanAppUrl());
+  try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
+  showLoginView('loginStep1');
+  showLoginAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे.', '');
 }
 
 async function sendForgotPasswordEmail() {
@@ -600,16 +640,11 @@ async function unlockMainApp() {
 }
 
 async function logoutDevice() {
-  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व OTP लागेल)')) return;
+  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व लिंक ऑथेंटिकेशन लागेल)')) return;
   stopAnyVoice();
   try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
   try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
-  $('homeSection').style.display = 'none';
-  $('historySection').style.display = 'none';
-  $('billingSection').style.display = 'none';
-  $('loginStep2').style.display = 'none';
-  $('loginStep1').style.display = 'flex';
-  $('loginSection').style.display = 'block';
+  showLoginView('loginStep1');
   showLoginAlerts('', '');
 }
 
@@ -657,6 +692,15 @@ function telLink(p) {
 window.addEventListener('DOMContentLoaded', async () => {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
+      // 1. Check if opened from Email Authentication Link -> Show Authenticate / Cancel page
+      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
+        pendingEmailLinkUrl = window.location.href;
+        showLoginView('loginStepConfirm');
+        showConfirmAlerts('', '');
+        return;
+      }
+
+      // 2. Check Google Sign-In redirect result
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) {
         await verifyGoogleUser(redir.user);
@@ -666,10 +710,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {}
 
   if (!isDeviceLoggedIn()) {
-    $('loginSection').style.display = 'block';
-    $('homeSection').style.display = 'none';
-    $('historySection').style.display = 'none';
-    $('billingSection').style.display = 'none';
+    showLoginView('loginStep1');
     return;
   }
   await unlockMainApp();
