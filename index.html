@@ -38,6 +38,7 @@ body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-directi
 .auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:18px;text-align:center;line-height:1.6}
 .auth-card-box .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:5px 12px;border-radius:20px;font-size:13.5px;margin:8px 0}
 .auth-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.pulse-wait{display:inline-block;margin-top:10px;padding:6px 14px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:20px;font-size:12.5px;font-weight:700;animation:pulse 1.5s infinite}
 .divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;margin:2px 0}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--bd)}
 .divider:not(:empty)::before{margin-right:10px}.divider:not(:empty)::after{margin-left:10px}
@@ -148,7 +149,7 @@ tbody td .iwm input{padding-right:36px}
 </head>
 <body>
 
-<!-- ================= LOGIN & EMAIL LINK AUTHENTICATION SCREEN ================= -->
+<!-- ================= LOGIN & REMOTE EMAIL LINK AUTHENTICATION SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
     <span class="lock-ico">🔐</span>
@@ -190,15 +191,16 @@ tbody td .iwm input{padding-right:36px}
     <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. एकदा ऑथेंटिकेट केल्यावर या डिव्हाइसमध्ये लॉगिन कायम Save राहील.</p>
   </form>
 
-  <!-- STEP 2: WAITING FOR EMAIL LINK CLICK -->
+  <!-- STEP 2: WAITING ON MAIN DEVICE FOR REMOTE APPROVAL -->
   <div class="login-body" id="loginStep2" style="display:none">
     <div class="auth-card-box">
       <div style="font-size:34px;margin-bottom:6px">📧</div>
       <div style="font-size:16px;font-weight:800;color:var(--navy)">Verification Link पाठवली आहे!</div>
       <div class="mail-badge" id="linkTargetEmail">aryanbhosale138@gmail.com</div>
       <p style="font-size:14px;color:var(--tx);margin-top:6px">
-        तुमचे <strong>Gmail</strong> उघडा आणि त्यातील <strong>Authentication Link</strong> वर क्लिक करा. लिंकवर क्लिक केल्यावर <strong>Authenticate / Cancel</strong> पेज उघडेल.
+        तुमचे <strong>Gmail</strong> उघडा (मोबाईलवर किंवा दुसऱ्या टॅबमध्ये) आणि त्यातील <strong>Authentication Link</strong> वर क्लिक करा. तिथे <strong>Authenticate</strong> दाबताच <strong>हे मुख्य पेज आपोआप लॉगिन होईल!</strong>
       </p>
+      <div class="pulse-wait">⏳ Gmail मधील लिंकवरून मंजुरीची वाट पाहत आहे...</div>
     </div>
 
     <div class="login-err" id="linkSentErrorMsg"></div>
@@ -210,21 +212,21 @@ tbody td .iwm input{padding-right:36px}
     </div>
   </div>
 
-  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK) -->
+  <!-- STEP 3: AUTHENTICATE OR CANCEL CONFIRMATION PAGE (OPENED FROM EMAIL LINK ONLY) -->
   <div class="login-body" id="loginStepConfirm" style="display:none">
     <div class="auth-card-box">
       <div style="font-size:38px;margin-bottom:6px">🛡️</div>
-      <h2 style="font-size:19px;color:var(--navy);margin-bottom:6px">Login Authentication</h2>
+      <h2 style="font-size:19px;color:var(--navy);margin-bottom:6px">Login Authentication Request</h2>
       <div class="mail-badge">aryanbhosale138@gmail.com</div>
       <p style="font-size:14.5px;color:var(--tx);margin-top:8px">
-        तुम्ही ईमेलमधील व्हेरिफिकेशन लिंकद्वारे प्रवेश करत आहात. लॉगिन पूर्ण करण्यासाठी <strong>Authenticate</strong> दाबा किंवा रद्द करण्यासाठी <strong>Cancel</strong> दाबा.
+        तुमच्या मुख्य डिव्हाइसवर लॉगिन करण्यासाठी मंजुरी (Approval) द्या. मुख्य डिव्हाइसवर लॉगिन चालू करण्यासाठी <strong>Authenticate</strong> दाबा किंवा रद्द करण्यासाठी <strong>Cancel</strong> दाबा.
       </p>
     </div>
 
     <div class="login-err" id="confirmErrorMsg"></div>
     <div class="login-ok" id="confirmInfoMsg"></div>
 
-    <div class="auth-btn-row">
+    <div class="auth-btn-row" id="confirmButtonsRow">
       <button type="button" class="big b-save" id="btnConfirmAuth" onclick="confirmEmailLinkAuth()">✅ Authenticate</button>
       <button type="button" class="big b-del" id="btnCancelAuth" onclick="cancelEmailLinkAuth()">❌ Cancel</button>
     </div>
@@ -378,10 +380,13 @@ function fbFetch(path, opt = {}, ms = 8000) {
   return fetch(`${FIREBASE_DB_URL}/${path}.json`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
 }
 
-/* ================= FIREBASE EMAIL LINK AUTHENTICATION + GOOGLE SIGN-IN ================= */
+/* ================= REMOTE EMAIL LINK AUTHENTICATION + GOOGLE SIGN-IN ================= */
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
 const AUTH_LOCAL_KEY = 'csc_device_auth_session_v2';
 let pendingEmailLinkUrl = null;
+let incomingReqId = null;
+let activeAuthReqId = null;
+let authPollTimer = null;
 
 function isDeviceLoggedIn() {
   try {
@@ -436,6 +441,13 @@ function togglePassVisibility() {
   inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
+function stopAuthPolling() {
+  if (authPollTimer) {
+    clearInterval(authPollTimer);
+    authPollTimer = null;
+  }
+}
+
 function showLoginView(stepId) {
   $('loginSection').style.display = 'block';
   $('homeSection').style.display = 'none';
@@ -446,13 +458,56 @@ function showLoginView(stepId) {
   $('loginStepConfirm').style.display = stepId === 'loginStepConfirm' ? 'flex' : 'none';
 }
 
+function startWaitingForRemoteApproval(reqId) {
+  stopAuthPolling();
+  activeAuthReqId = reqId;
+
+  const checkStatus = async () => {
+    if (!activeAuthReqId) return;
+    try {
+      const r = await fbFetch(`auth_requests/${activeAuthReqId}`, {}, 5000);
+      if (!r.ok) return;
+      const data = await r.json();
+      if (!data) return;
+
+      if (data.status === 'approved') {
+        stopAuthPolling();
+        const doneId = activeAuthReqId;
+        activeAuthReqId = null;
+        try { await fbFetch(`auth_requests/${doneId}`, { method: 'DELETE' }); } catch (e) {}
+        saveDeviceSession('email_link_remote');
+        $('loginPass').value = '';
+        await unlockMainApp();
+      } else if (data.status === 'cancelled') {
+        stopAuthPolling();
+        const doneId = activeAuthReqId;
+        activeAuthReqId = null;
+        try { await fbFetch(`auth_requests/${doneId}`, { method: 'DELETE' }); } catch (e) {}
+        showLoginView('loginStep1');
+        showLoginAlerts('❌ ईमेलवरील लिंकवरून ही लॉगिन विनंती रद्द (Cancel) केली गेली आहे.', '');
+      }
+    } catch (e) {}
+  };
+
+  authPollTimer = setInterval(checkStatus, 2000);
+  checkStatus();
+}
+
 async function dispatchFirebaseAuthLink(email) {
+  const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  await fbOk(await fbFetch(`auth_requests/${reqId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, status: 'pending', createdAt: Date.now() })
+  }));
+
+  const returnUrl = `${getCleanAppUrl()}?authReq=${encodeURIComponent(reqId)}`;
   const actionCodeSettings = {
-    url: getCleanAppUrl(),
+    url: returnUrl,
     handleCodeInApp: true
   };
   await firebase.auth().sendSignInLinkToEmail(email, actionCodeSettings);
-  try { localStorage.setItem('csc_email_for_signin', email); } catch (e) {}
+  return reqId;
 }
 
 function formatLinkSendError(err) {
@@ -513,10 +568,11 @@ async function handleEmailPasswordStep(ev) {
   }
 
   try {
-    await dispatchFirebaseAuthLink(email);
+    const reqId = await dispatchFirebaseAuthLink(email);
     $('linkTargetEmail').textContent = email;
     showLoginView('loginStep2');
-    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर ऑथेंटिकेशन लिंक पाठवली आहे! Gmail उघडून त्या लिंकवर क्लिक करा.');
+    showLinkSentAlerts('', '✅ aryanbhosale138@gmail.com वर ऑथेंटिकेशन लिंक पाठवली आहे! Gmail मधील लिंकवर Authenticate दाबताच हे पेज आपोआप उघडेल.');
+    startWaitingForRemoteApproval(reqId);
   } catch (err) {
     showLoginAlerts(formatLinkSendError(err), '');
   } finally {
@@ -528,14 +584,24 @@ async function handleEmailPasswordStep(ev) {
 async function resendAuthLink() {
   showLinkSentAlerts('', '⏳ पुन्हा ऑथेंटिकेशन लिंक पाठवत आहे...');
   try {
-    await dispatchFirebaseAuthLink(ALLOWED_EMAIL);
+    if (activeAuthReqId) {
+      try { await fbFetch(`auth_requests/${activeAuthReqId}`, { method: 'DELETE' }); } catch (e) {}
+    }
+    const reqId = await dispatchFirebaseAuthLink(ALLOWED_EMAIL);
     showLinkSentAlerts('', '✅ नवीन ऑथेंटिकेशन लिंक aryanbhosale138@gmail.com वर पाठवली आहे!');
+    startWaitingForRemoteApproval(reqId);
   } catch (err) {
     showLinkSentAlerts(formatLinkSendError(err), '');
   }
 }
 
 function backToStep1() {
+  stopAuthPolling();
+  if (activeAuthReqId) {
+    const oldId = activeAuthReqId;
+    activeAuthReqId = null;
+    try { fbFetch(`auth_requests/${oldId}`, { method: 'DELETE' }); } catch (e) {}
+  }
   showLoginView('loginStep1');
   showLoginAlerts('', '');
 }
@@ -556,19 +622,28 @@ async function confirmEmailLinkAuth() {
       await firebase.auth().signOut();
       throw new Error('अनधिकृत ईमेल खाते!');
     }
-    try { localStorage.removeItem('csc_email_for_signin'); } catch (e) {}
+    await firebase.auth().signOut();
+
+    if (incomingReqId) {
+      await fbOk(await fbFetch(`auth_requests/${incomingReqId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'approved', approvedAt: Date.now() })
+      }));
+    }
+
     pendingEmailLinkUrl = null;
     window.history.replaceState({}, document.title, getCleanAppUrl());
-    saveDeviceSession('email_link');
-    $('loginPass').value = '';
-    await unlockMainApp();
+    $('confirmButtonsRow').style.display = 'none';
+    showConfirmAlerts('', '✅ यशस्वीरित्या Authenticate झाले! तुमच्या मुख्य स्क्रीनवर लॉगिन चालू झाले आहे. आता तुम्ही हा टॅब बंद (Close) करू शकता.');
+    try { window.close(); } catch (e) {}
   } catch (err) {
     btn.disabled = false;
     cancelBtn.disabled = false;
     btn.textContent = '✅ Authenticate';
     const code = err && err.code ? err.code : '';
     if (code === 'auth/invalid-action-code' || code === 'auth/expired-action-code') {
-      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एकदा वापरली गेली आहे किंवा तिची वेळ संपली आहे. Cancel दाबून पुन्हा नवीन लिंक पाठवा.', '');
+      showConfirmAlerts('❌ ही ऑथेंटिकेशन लिंक एकदा वापरली गेली आहे किंवा तिची वेळ संपली आहे. मुख्य पेजवरून पुन्हा नवीन लिंक पाठवा.', '');
     } else {
       showConfirmAlerts('❌ Authentication अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
     }
@@ -576,12 +651,26 @@ async function confirmEmailLinkAuth() {
 }
 
 async function cancelEmailLinkAuth() {
+  const btn = $('btnConfirmAuth');
+  const cancelBtn = $('btnCancelAuth');
+  btn.disabled = true;
+  cancelBtn.disabled = true;
+
+  try {
+    if (incomingReqId) {
+      await fbFetch(`auth_requests/${incomingReqId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'cancelled', cancelledAt: Date.now() })
+      });
+    }
+  } catch (e) {}
+
   pendingEmailLinkUrl = null;
-  try { localStorage.removeItem('csc_email_for_signin'); } catch (e) {}
   window.history.replaceState({}, document.title, getCleanAppUrl());
-  try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
-  showLoginView('loginStep1');
-  showLoginAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे.', '');
+  $('confirmButtonsRow').style.display = 'none';
+  showConfirmAlerts('❌ तुम्ही लॉगिन विनंती रद्द (Cancel) केली आहे. आता तुम्ही हा टॅब बंद (Close) करू शकता.', '');
+  try { window.close(); } catch (e) {}
 }
 
 async function sendForgotPasswordEmail() {
@@ -634,6 +723,7 @@ async function verifyGoogleUser(user) {
 }
 
 async function unlockMainApp() {
+  stopAuthPolling();
   $('loginSection').style.display = 'none';
   $('homeSection').style.display = 'block';
   await startAppAfterAuth();
@@ -642,6 +732,7 @@ async function unlockMainApp() {
 async function logoutDevice() {
   if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व लिंक ऑथेंटिकेशन लागेल)')) return;
   stopAnyVoice();
+  stopAuthPolling();
   try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
   try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
   showLoginView('loginStep1');
@@ -689,12 +780,26 @@ function telLink(p) {
   return n ? `<a class="btn b-call" href="tel:${n}">📞 Call</a>` : '';
 }
 
+function extractAuthReqId(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    if (u.searchParams.get('authReq')) return u.searchParams.get('authReq');
+    const cont = u.searchParams.get('continueUrl');
+    if (cont) {
+      const cu = new URL(cont);
+      if (cu.searchParams.get('authReq')) return cu.searchParams.get('authReq');
+    }
+  } catch (e) {}
+  return null;
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
-      // 1. Check if opened from Email Authentication Link -> Show Authenticate / Cancel page
+      // 1. Opened from Gmail Verification Link -> Show ONLY Authenticate / Cancel approval screen (never unlock main app here)
       if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
         pendingEmailLinkUrl = window.location.href;
+        incomingReqId = extractAuthReqId(window.location.href);
         showLoginView('loginStepConfirm');
         showConfirmAlerts('', '');
         return;
