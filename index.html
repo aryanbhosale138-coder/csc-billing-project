@@ -406,23 +406,21 @@ function togglePassVisibility() {
 }
 
 async function dispatchOtpToGmail(otp) {
+  const fd = new FormData();
+  fd.append('_subject', `Login OTP: ${otp} - Digital Seva Kendra`);
+  fd.append('_template', 'table');
+  fd.append('_captcha', 'false');
+  fd.append('Service', 'Digital Seva Kendra Billing');
+  fd.append('Authentication_Code_OTP', otp);
+  fd.append('Valid_For', '5 Minutes');
+  fd.append('Message', `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`);
+
   const res = await fetch(EMAIL_OTP_ENDPOINT, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify({
-      _subject: `Login OTP: ${otp} - Digital Seva Kendra`,
-      _template: 'table',
-      _captcha: 'false',
-      Service: 'Digital Seva Kendra Billing',
-      Authentication_Code_OTP: otp,
-      Valid_For: '5 Minutes',
-      Message: `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`
-    })
+    headers: { 'Accept': 'application/json' },
+    body: fd
   });
-  if (!res.ok) throw new Error('Email service error');
+  if (!res.ok) throw new Error('Email service error (' + res.status + ')');
   return true;
 }
 
@@ -447,26 +445,40 @@ async function handleEmailPasswordStep(ev) {
 
   try {
     await firebase.auth().signInWithEmailAndPassword(email, pass);
-    const otp = String(Math.floor(100000 + Math.random() * 900000));
-    pendingOtpCode = otp;
-    pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
+      showLoginAlerts('❌ पासवर्ड चुकीचा आहे! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून नवीन पासवर्ड सेट करा.', '');
+    } else if (code === 'auth/too-many-requests') {
+      showLoginAlerts('⚠️ खूप वेळा चुकीचा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Google ने लॉगिन करा.', '');
+    } else {
+      showLoginAlerts('❌ Firebase Auth त्रुटी: ' + (err.message || 'इंटरनेट तपासा.'), '');
+    }
+    return;
+  }
 
+  // Password verified! Now send 6-digit OTP (with Firebase Email Link fallback)
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  pendingOtpCode = otp;
+  pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
+
+  try {
     await dispatchOtpToGmail(otp);
-
     $('otpTargetEmail').textContent = email;
     $('loginStep1').style.display = 'none';
     $('loginStep2').style.display = 'flex';
     $('loginOtpInput').value = '';
-    showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा, किंवा खाली Sign in with Google वापरा).');
+    showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा).');
     $('loginOtpInput').focus();
-  } catch (err) {
-    const code = err && err.code ? err.code : '';
-    if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
-      showLoginAlerts('❌ पासवर्ड चुकीचा आहे किंवा सेट केलेला नाही! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून नवीन पासवर्ड सेट करा.', '');
-    } else if (code === 'auth/too-many-requests') {
-      showLoginAlerts('⚠️ खूप वेळा चुकीचा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Google ने लॉगिन करा.', '');
-    } else {
-      showLoginAlerts('❌ लॉगिन त्रुटी: ' + (err.message || 'इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'), '');
+  } catch (otpErr) {
+    try {
+      const cleanUrl = window.location.href.split('#')[0].split('?')[0];
+      await firebase.auth().sendSignInLinkToEmail(email, { url: cleanUrl, handleCodeInApp: true });
+      showLoginAlerts('', '✅ पासवर्ड बरोबर आहे! तुमच्या Gmail वर Google/Firebase ची लॉगिन लिंक पाठवली आहे—Gmail उघडून त्या लिंकवर क्लिक करा.');
+    } catch (linkErr) {
+      showLoginAlerts('⚠️ पासवर्ड बरोबर आहे, पण OTP पाठवता आला नाही (' + (otpErr.message || 'Network block') + '). Firebase Console मध्ये ' + window.location.hostname + ' हे Authorized Domain जोडल्यावर खालील "Sign in with Google" वापरा.', '');
     }
   } finally {
     btn.disabled = false;
@@ -483,7 +495,7 @@ async function resendEmailOtp() {
     await dispatchOtpToGmail(otp);
     showOtpAlerts('', '✅ नवीन ६-अंकी OTP तुमच्या ईमेलवर पाठवला आहे.');
   } catch (e) {
-    showOtpAlerts('❌ OTP पाठवताना अडचण आली. इंटरनेट तपासा.', '');
+    showOtpAlerts('❌ OTP पाठवताना अडचण आली. कृपया Sign in with Google वापरा.', '');
   }
 }
 
@@ -523,7 +535,7 @@ async function sendForgotPasswordEmail() {
     await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
     showLoginAlerts('', '✅ पासवर्ड रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! तुमचा Gmail Inbox (किंवा Spam) तपासा.');
   } catch (err) {
-    showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'Firebase Console मध्ये Email/Password चालू आहे का ते तपासा.'), '');
+    showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'इंटरनेट तपासा.'), '');
   }
 }
 
@@ -541,6 +553,8 @@ async function handleGoogleSignIn() {
   } catch (err) {
     if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
       firebase.auth().signInWithRedirect(provider);
+    } else if (err && err.code === 'auth/unauthorized-domain') {
+      showLoginAlerts(`❌ Firebase Console -> Authentication -> Settings -> Authorized domains मध्ये "${window.location.hostname}" हे डोमेन जोडा.`, '');
     } else if (err && err.code !== 'auth/popup-closed-by-user') {
       showLoginAlerts('❌ Google लॉगिन अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
     }
@@ -623,6 +637,14 @@ function telLink(p) {
 window.addEventListener('DOMContentLoaded', async () => {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
+      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
+        const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, window.location.href);
+        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+        if (res && res.user) {
+          await verifyGoogleUser(res.user);
+          return;
+        }
+      }
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) {
         await verifyGoogleUser(redir.user);
