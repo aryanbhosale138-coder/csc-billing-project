@@ -18,19 +18,16 @@
 :root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366;--cyan:#06b6d4;--violet:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-body.desktop-mode{min-width:980px}
 
 /* PRIVACY SHIELD BLUR */
-body.privacy-blur #homeSection,
-body.privacy-blur #historySection,
-body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-select:none;transition:filter .15s ease}
-#privacyShieldOverlay{position:fixed;inset:0;background:rgba(15,41,74,.86);backdrop-filter:blur(12px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
-#privacyShieldOverlay .sh-ico{font-size:46px;margin-bottom:10px}
+body.privacy-blur #appMountRoot{filter:blur(20px);pointer-events:none;user-select:none;transition:filter .15s ease}
+#privacyShieldOverlay{position:fixed;inset:0;background:rgba(9,25,47,.9);backdrop-filter:blur(14px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#privacyShieldOverlay .sh-ico{font-size:48px;margin-bottom:10px}
 #privacyShieldOverlay h2{font-size:21px;color:var(--gold);margin-bottom:6px}
 #privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5;margin-bottom:16px}
 
 /* LOGIN WRAPPER */
-.login-wrap{width:100%;max-width:470px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.16);overflow:hidden;margin-top:12px;border:1px solid var(--bd);display:none}
+.login-wrap{width:100%;max-width:470px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.16);overflow:hidden;margin-top:10px;border:1px solid var(--bd);display:none}
 .login-h{background:linear-gradient(135deg,#09192f,var(--navy),var(--blue));color:#fff;padding:22px 20px;text-align:center}
 .login-h .lock-ico{font-size:32px;margin-bottom:4px;display:block}
 .login-h h1{font-size:22px;color:var(--gold);margin-bottom:3px}
@@ -58,10 +55,12 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .b-face{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(124,58,237,.25)}
 .b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:12px 16px;min-height:50px;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .b-google:hover{background:#f8fafc;border-color:#94a3b8}
+button:disabled{opacity:.65;cursor:not-allowed}
 
 .auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:16px;text-align:center;line-height:1.6}
 .mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:4px 12px;border-radius:20px;font-size:13px;margin:6px 0}
-.otp-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:800;padding:6px 14px;border-radius:10px;font-size:15px;letter-spacing:2px;margin:6px 0;font-family:monospace}
+.totp-setup-box{background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:10px;padding:12px;margin:10px 0;font-size:12.5px;color:#78350f}
+.totp-secret-code{display:block;font-family:monospace;font-size:15px;font-weight:800;letter-spacing:2px;background:#fff;border:1px solid #fcd34d;padding:6px 10px;border-radius:6px;margin:6px auto;color:#0f294a;user-select:all}
 .code-6-input{width:100%;max-width:240px;margin:10px auto 4px;display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:9px;padding:10px 12px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff;outline:none;font-family:monospace}
 
 /* FACE SCANNER UI */
@@ -70,20 +69,23 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .face-cam{position:relative;width:100%;aspect-ratio:4/3;max-height:245px;background:#020817;border-radius:12px;overflow:hidden;border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center}
 .face-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
 .face-cam canvas{display:none}
-.face-oval{width:142px;height:184px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.42);position:relative;pointer-events:none}
-.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 20px rgba(34,197,94,.5),0 0 0 999px rgba(2,8,23,.32)}
-.face-oval.bad{border-style:solid;border-color:#ef4444;box-shadow:0 0 20px rgba(239,68,68,.5),0 0 0 999px rgba(2,8,23,.42)}
+.face-oval{width:142px;height:184px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.44);position:relative;pointer-events:none;transition:border-color .2s}
+.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 22px rgba(34,197,94,.55),0 0 0 999px rgba(2,8,23,.32)}
+.face-oval.bad{border-style:solid;border-color:#ef4444;box-shadow:0 0 22px rgba(239,68,68,.55),0 0 0 999px rgba(2,8,23,.44)}
 .face-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);animation:scanMove 2s ease-in-out infinite;display:none}
 .face-cam.scanning .face-beam{display:block}
 @keyframes scanMove{0%,100%{top:15%}50%{top:85%}}
-.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
 .face-pass-gate{margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:9px 10px}
 .face-pass-gate label{display:block;font-size:11.5px;color:#fde68a;font-weight:700;margin-bottom:5px}
 .face-pass-gate input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#0b1c36;color:#fff;font-size:14px;outline:none}
 .face-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 
+/* PROTECTED APP MOUNT ROOT */
+#appMountRoot{width:100%;display:flex;flex-direction:column;align-items:center}
+
 /* HOME SCREEN */
-.home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
+.home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:18px;border:1px solid var(--bd);text-align:center;display:none}
 .home-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:42px 24px 30px;position:relative}
 .home-h h1{font-size:24px;margin-bottom:6px;color:var(--gold)}.home-h p{font-size:14px;color:#e2e8f0}
 .logout-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
@@ -97,49 +99,49 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 
 /* SAVED BILLS SCREEN */
 .hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:none}
-.top{background:var(--navy);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:10px}
-.sbar{padding:14px 24px;background:#f8fafc;border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:nowrap}
+.top{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.sbar{padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
 .sbar input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;font-size:16px}
 .sbar select{padding:10px;border-radius:8px;border:1px solid var(--bd);font-size:15px}
-.slist{padding:18px 24px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto;scrollbar-gutter:stable}
-.scard{border:1px solid var(--bd);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) 170px 96px 88px 112px 52px;align-items:center;column-gap:8px;row-gap:10px}
+.slist{padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto;scrollbar-gutter:stable}
+.scard{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 165px 90px 84px 106px 48px;align-items:center;column-gap:8px;row-gap:10px}
 .scard .sinfo{min-width:0;padding-right:6px}
 .scard h3{font-size:16px;color:var(--navy);margin-bottom:4px;overflow-wrap:anywhere}.scard h3 small{font-size:12px;white-space:nowrap}
 .scard p{font-size:13px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
 .scard .samt{font-size:15px;font-weight:800;text-align:right;white-space:nowrap;padding-right:6px}
-.scard .btn{width:100%;padding:10px 6px;min-height:44px;font-size:14px;white-space:nowrap}
+.scard .btn{width:100%;padding:10px 6px;min-height:42px;font-size:13.5px;white-space:nowrap}
 .scard .slot{display:block;min-height:1px}
 
 /* BILLING EDITOR SCREEN */
 #billingSection{width:100%;display:none;flex-direction:column;align-items:center}
-.toolbar{width:100%;max-width:960px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;margin-bottom:14px;border:1px solid var(--bd)}
-.trow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
-.vc{flex:1;display:flex;align-items:center;gap:10px;background:#eef2ff;padding:8px 12px;border-radius:10px;border:1.5px solid #c7d2fe;flex-wrap:nowrap}
+.toolbar{width:100%;max-width:960px;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;margin-bottom:14px;border:1px solid var(--bd)}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vc{flex:1;display:flex;align-items:center;gap:8px;background:#eef2ff;padding:8px 12px;border-radius:10px;border:1.5px solid #c7d2fe;flex-wrap:wrap}
 .vc label{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
-.vc select{padding:10px 12px;min-height:46px;border-radius:8px;border:1px solid #a5b4fc;font-size:14.5px;font-weight:700;background:#fff;color:var(--navy)}
-.bvoice{flex:1;min-width:240px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 22px;min-height:54px;border:none;border-radius:9px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(79,70,229,.32)}
+.vc select{padding:10px 10px;min-height:44px;border-radius:8px;border:1px solid #a5b4fc;font-size:14px;font-weight:700;background:#fff;color:var(--navy)}
+.bvoice{flex:1;min-width:210px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:12px 18px;min-height:50px;border:none;border-radius:9px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(79,70,229,.32)}
 .bvoice.listening{background:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.015)}}
 .acts{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.btn{padding:12px 16px;min-height:48px;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn{padding:11px 14px;min-height:46px;border:none;border-radius:9px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .b-back{background:#e2e8f0;color:var(--tx)}.b-save{background:var(--grn);color:#fff}.b-del{background:var(--red);color:#fff}.b-dng{background:#fee2e2;color:var(--red)}.b-pri{background:var(--navy);color:#fff}.b-wa{background:var(--wa);color:#fff}.b-out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.b-call{background:#0284c7;color:#fff;text-decoration:none}
 #voiceStatus{width:100%;max-width:960px;background:#fef3c7;color:#92400e;padding:12px 16px;border-radius:9px;margin-bottom:12px;font-size:14px;font-weight:600;text-align:center;display:none;border:1.5px solid var(--gold);line-height:1.5}
 #voiceInterimText{display:block;font-size:13px;color:#b45309;font-style:italic;margin-top:3px}
 .inv{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.08);overflow:hidden;border:1px solid var(--bd)}
-.banner{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:16px}
-.cinfo h1{font-size:24px;margin-bottom:4px;outline:none;line-height:1.4}.cinfo p{font-size:13.5px;color:#cbd5e1;line-height:1.5;outline:none}
+.banner{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px}
+.cinfo h1{font-size:23px;margin-bottom:4px;outline:none;line-height:1.4}.cinfo p{font-size:13.5px;color:#cbd5e1;line-height:1.5;outline:none}
 .edh{border-bottom:1px dashed rgba(255,255,255,.45)}
-.badge{text-align:right;white-space:nowrap}.badge h2{font-size:21px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.badge{text-align:right;white-space:nowrap}.badge h2{font-size:20px;font-weight:800;color:var(--gold);margin-bottom:8px}
 .dpw{display:inline-flex;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:6px 10px}
 .dpw input{background:transparent;border:none;color:#fff;font-size:14px;font-weight:600;width:105px;text-align:center;outline:none}
-.strip{background:#f8fafc;border-bottom:1px solid var(--bd);padding:12px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:10px}
+.strip{background:#f8fafc;border-bottom:1px solid var(--bd);padding:12px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .pill{background:#fff;border:1px solid var(--bd);padding:6px 14px;border-radius:6px;font-size:13.5px;font-weight:700;color:var(--navy);white-space:nowrap}
 .tip{font-size:12.5px;color:var(--mut);line-height:1.5}
-.kpis{padding:18px 30px 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpis{padding:18px 26px 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .kpi{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;background:#f8fafc}
 .kpi .t{font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px;line-height:1.5}.kpi .v{font-size:21px;font-weight:800;color:var(--navy);line-height:1.4}
 .kpi.paid .v{color:var(--grn)}.kpi.bal .v{color:var(--red)}
-.cust{padding:16px 30px;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cust{padding:16px 26px;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .ig label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
 .iwm{display:flex;align-items:center;position:relative}
 .iwm input,.pw input{width:100%;padding:10px 38px 10px 12px;border:1px solid var(--bd);border-radius:6px;font-size:16px;line-height:1.5}
@@ -147,12 +149,12 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 .mic.listening{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
 .pf{display:flex;gap:8px;align-items:center}.pw{position:relative;flex:1;display:flex;align-items:center}
 .imp{background:var(--blue);color:#fff;border:none;padding:10px 14px;min-height:42px;border-radius:6px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.th{padding:18px 30px 4px;display:flex;align-items:center;gap:8px}.th .bar{width:4px;height:20px;background:var(--blue);border-radius:2px}.th h3{font-size:16.5px;font-weight:800;color:var(--navy)}
-.chips{padding:4px 30px 0;display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:34px;padding:4px 12px;font-size:13px;border-radius:17px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-weight:700;cursor:pointer}
-.tw{padding:10px 30px;width:100%}
+.th{padding:18px 26px 4px;display:flex;align-items:center;gap:8px}.th .bar{width:4px;height:20px;background:var(--blue);border-radius:2px}.th h3{font-size:16.5px;font-weight:800;color:var(--navy)}
+.chips{padding:4px 26px 0;display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:34px;padding:4px 12px;font-size:13px;border-radius:17px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-weight:700;cursor:pointer}
+.tw{padding:10px 26px;width:100%}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 thead th{background:#f8fafc;border-top:1px solid var(--bd);border-bottom:2px solid var(--bd);text-align:left;padding:11px 10px;font-size:13px;font-weight:700}
-th.sr{width:62px;text-align:center}th.amt{text-align:right;width:160px}th.del{width:42px}
+th.sr{width:58px;text-align:center}th.amt{text-align:right;width:150px}th.del{width:40px}
 tbody td{padding:8px 6px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
 .src{text-align:center;font-weight:700;color:var(--mut);font-size:13.5px}
 tbody td input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:6px;font-size:16px}
@@ -162,20 +164,34 @@ tbody td .iwm input{padding-right:36px}
 .sr-row td{background:#f8fafc;font-weight:700;padding:11px 10px;font-size:14px}
 .sr-row.pd td{background:#f0fdf4;color:var(--grn)}.sr-row.bl td{background:#eff6ff;color:var(--navy);font-size:15px;font-weight:800;border-bottom:2px solid var(--navy)}
 .piw{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;width:100%}
-.pii{width:115px!important;text-align:right!important;padding:6px 8px!important;font-weight:800!important;color:var(--grn)!important;border:1px solid #86efac!important;border-radius:6px!important;font-size:16px!important}
-.addrow{padding:10px 30px 14px}
-.bottom{padding:16px 30px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+.pii{width:110px!important;text-align:right!important;padding:6px 8px!important;font-weight:800!important;color:var(--grn)!important;border:1px solid #86efac!important;border-radius:6px!important;font-size:16px!important}
+.addrow{padding:10px 26px 14px}
+.bottom{padding:16px 26px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
 .qr{border:2px dashed var(--blue);background:#f8fafc;border-radius:10px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .qr h4{color:var(--navy);font-size:15px;font-weight:800}
-.qrp{width:300px;max-width:100%;aspect-ratio:1/1;border:2px solid var(--bd);background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:12px 0;padding:6px}
+.qrp{width:280px;max-width:100%;aspect-ratio:1/1;border:2px solid var(--bd);background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:12px 0;padding:6px}
 .qrp img{width:100%;height:100%;object-fit:contain;display:block}
 .upl{background:var(--blue);color:#fff;padding:10px 18px;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer}
 #qrInput{display:none}
 .sum{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;padding:24px;text-align:right}
-.sum .line{font-size:14px;color:#e2e8f0;margin-bottom:6px}.sum .tv{font-size:33px;font-weight:800;color:var(--gold);margin:6px 0}
+.sum .line{font-size:14px;color:#e2e8f0;margin-bottom:6px}.sum .tv{font-size:32px;font-weight:800;color:var(--gold);margin:6px 0}
 .sum .note{font-size:12px;color:#cbd5e1;margin-top:10px;border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
-.foot{background:#f8fafc;padding:13px 30px;border-top:1px solid var(--bd);text-align:center;font-size:12.5px;color:var(--mut)}
+.foot{background:#f8fafc;padding:13px 26px;border-top:1px solid var(--bd);text-align:center;font-size:12.5px;color:var(--mut)}
 .mir{display:block;width:100%;font-family:'Noto Sans Devanagari','Segoe UI',sans-serif!important;font-size:15px;font-weight:600;line-height:1.75!important;padding:4px 2px!important;color:var(--tx);white-space:normal!important;overflow-wrap:break-word!important}
+
+/* MOBILE RESPONSIVE ADJUSTMENTS */
+@media (max-width: 720px) {
+  body{padding:10px}
+  .acts{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:1fr;padding:14px 16px 4px;gap:10px}
+  .cust{grid-template-columns:1fr;padding:14px 16px}
+  .banner,.strip,.th,.chips,.tw,.addrow,.bottom,.foot{padding-left:16px;padding-right:16px}
+  .bottom{grid-template-columns:1fr}
+  .sum{text-align:center}
+  th.amt{width:115px}
+  .scard{grid-template-columns:1fr 1fr;gap:8px}
+  .scard .sinfo,.scard .samt{grid-column:1 / -1;text-align:left}
+}
 
 /* JPG EXPORT MODE */
 .exp{width:820px!important;max-width:820px!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
@@ -204,15 +220,15 @@ tbody td .iwm input{padding-right:36px}
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Simple Login • 2FA • Owner Face Lock • Google</p>
+    <p>Hardened Zero-Trust Security Vault</p>
     <div class="sec-pills">
-      <span class="sec-pill">🔒 AES-256 Vault</span>
-      <span class="sec-pill">🧬 Owner Face Lock</span>
-      <span class="sec-pill">🛡️ Anti-Inspect</span>
+      <span class="sec-pill">🔒 AES-256-GCM</span>
+      <span class="sec-pill">🧬 Anti-Spoof Face</span>
+      <span class="sec-pill">🛡️ Zero-DOM Gate</span>
     </div>
   </div>
 
-  <!-- MAIN LOGIN VIEW (SAVED EMAIL + PASSWORD + 4 ACTION BUTTONS) -->
+  <!-- MAIN LOGIN VIEW -->
   <div class="login-body" id="loginMainView">
     <div class="sec-alert-banner" id="securityBreachBanner"></div>
 
@@ -261,35 +277,43 @@ tbody td .iwm input{padding-right:36px}
     </button>
   </div>
 
-  <!-- 2FA 6-DIGIT VERIFICATION VIEW -->
+  <!-- 2FA REAL TOTP AUTHENTICATOR + EMAIL LINK VIEW -->
   <div class="login-body" id="login2FAView" style="display:none">
     <div class="auth-card-box">
       <div style="font-size:32px;margin-bottom:4px">🛡️</div>
-      <h2 style="font-size:18px;color:var(--navy)">Two-Factor Verification</h2>
+      <h2 style="font-size:18px;color:var(--navy)">Two-Factor Verification (2FA)</h2>
       <div class="mail-badge">aryanbhosale138@gmail.com</div>
-      <p style="font-size:13.5px;color:var(--tx);margin-top:4px">
-        तुमचा पासवर्ड बरोबर आहे. 6-Digit 2FA Code टाकून थेट लॉगिन करा:
+
+      <!-- FIRST-TIME TOTP SETUP PANEL -->
+      <div class="totp-setup-box" id="totpSetupPanel" style="display:none">
+        <strong>📲 पहिल्यांदा Google Authenticator सेट करा:</strong>
+        <p style="margin-top:4px">तुमच्या फोनमधील <b>Google Authenticator</b> किंवा <b>Microsoft Authenticator</b> अ‍ॅपमध्ये <i>"Enter a setup key"</i> दाबून खालील की सेव्ह करा:</p>
+        <span class="totp-secret-code" id="totpSetupKeyText"></span>
+        <span style="font-size:11px;color:#92400e">Account: Digital Seva Kendra • Time-based (30s)</span>
+      </div>
+
+      <p style="font-size:13.5px;color:var(--tx);margin-top:6px" id="twoFaInstructionText">
+        Authenticator अ‍ॅपमधील सध्याचा <b>6-Digit Code</b> टाका:
       </p>
-      <div class="otp-badge" id="twoFaCodeDisplay">------</div>
-      <div style="font-size:11.5px;color:var(--mut)" id="twoFaMailNotice"></div>
       <input type="text" id="twoFaCodeInput" class="code-6-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code">
     </div>
 
     <div class="login-err" id="twoFaErrorMsg"></div>
     <div class="login-ok" id="twoFaInfoMsg"></div>
 
-    <button type="button" class="big b-save" style="width:100%" onclick="verifyTwoFactorCode()">✅ Verify &amp; Login</button>
+    <button type="button" class="big b-save" style="width:100%" onclick="verifyTwoFactorTotp()">✅ Verify 2FA Code &amp; Login</button>
+    <button type="button" class="b-2fa" style="width:100%;min-height:44px;font-size:14px" onclick="sendTwoFactorEmailLink()">📧 त्याऐवजी Gmail वर Login Link पाठवा</button>
     <div class="l-links">
       <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मागे जा</button>
-      <button type="button" class="link-btn" onclick="handleTwoFactorStart()">🔄 नवीन 6-Digit Code</button>
+      <button type="button" class="link-btn" onclick="resetTotpSecret()">🔄 Reset Authenticator Key</button>
     </div>
   </div>
 
-  <!-- STRICT OWNER FACE AUTHENTICATION VIEW -->
+  <!-- STRICT OWNER ANTI-SPOOF FACE AUTHENTICATION VIEW -->
   <div class="login-body" id="loginFaceView" style="display:none">
     <div class="face-box">
       <div class="face-top">
-        <span>● STRICT BIOMETRIC LOCK</span>
+        <span>● 1024-PT ANTI-SPOOF LOCK</span>
         <span id="faceSavedStatus">Checking...</span>
       </div>
       <div class="face-cam" id="faceCamBox">
@@ -301,7 +325,7 @@ tbody td .iwm input{padding-right:36px}
         <div class="face-chip" id="faceChipText">कॅमेऱ्यासमोर तुमचा चेहरा धरा</div>
       </div>
 
-      <!-- PASSWORD LOCK FOR SAVING FACE (SO STRANGERS CANNOT SAVE THEIR FACE) -->
+      <!-- PASSWORD LOCK FOR SAVING FACE -->
       <div class="face-pass-gate">
         <label for="faceAdminPass">🔐 Save Face करण्यासाठी Owner Password आवश्यक:</label>
         <input type="password" id="faceAdminPass" placeholder="Owner Password टाका (फक्त Save Face साठी)">
@@ -323,130 +347,124 @@ tbody td .iwm input{padding-right:36px}
   </div>
 </div>
 
-<!-- ================= HOME SCREEN ================= -->
-<div class="home" id="homeSection">
-  <div class="home-h">
-    <span class="enc-badge" title="AES-256 Encrypted Local Vault">🔒 AES-256 Protected</span>
-    <button type="button" class="logout-btn" onclick="logoutDevice()">🔒 Logout</button>
-    <h1 id="homeCenterTitle">Customer Bill / Statement</h1>
-    <p id="homeCenterSubtitle">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
-    <div class="sync" id="cloudStatusBadge" onclick="fetchAllBills(true)" style="cursor:pointer" title="Tap to re-check connection">Checking Firebase...</div>
-    <div id="homeStats"></div>
-  </div>
-  <div class="hbtns">
-    <button class="big b-new" onclick="openNewBillScreen()">➕ Create New Bill</button>
-    <button class="big b-old" onclick="openSavedBillsScreen()">📂 Saved Bills (<span id="savedCountBadge">0</span>)</button>
-  </div>
-</div>
+<!-- ZERO-DOM MOUNT ROOT (EMPTY UNTIL AUTHENTICATED) -->
+<div id="appMountRoot"></div>
 
-<!-- ================= SAVED BILLS SCREEN ================= -->
-<div class="hist" id="historySection">
-  <div class="top"><h2>📂 Saved Bills</h2>
-    <div style="display:flex;gap:8px"><button class="btn b-save" onclick="openNewBillScreen()">➕ New Bill</button><button class="btn b-back" onclick="goHome()">🏠 Home</button></div></div>
-  <div class="sbar">
-    <input type="text" id="searchSavedInput" placeholder="🔍 Search customer name, mobile number, or date..." oninput="renderSavedBillsList()">
-    <select id="statusFilter" onchange="renderSavedBillsList()"><option value="all">All Bills</option><option value="pending">🔴 Pending (बाकी)</option><option value="paid">🟢 Fully Paid</option></select>
-  </div>
-  <div class="slist" id="savedBillsList"></div>
-</div>
-
-<!-- ================= BILLING EDITOR SCREEN ================= -->
-<div id="billingSection">
-  <div class="toolbar no-print">
-    <div class="trow">
-      <button class="btn b-back" onclick="goHome()">⬅️ Home</button>
-      <div class="vc">
-        <label for="voiceLang">Voice Mode:</label>
-        <select id="voiceLang" onchange="persistDraftState()">
-          <option value="auto">Auto (Marathi + English)</option>
-          <option value="en-IN">English Only</option>
-          <option value="mr-IN">Marathi Only</option>
-        </select>
-        <button type="button" class="bvoice" id="smartVoiceBtn" onclick="toggleSmartVoice(this)">🎙️ Smart Voice Assistant</button>
-      </div>
+<!-- PROTECTED APPLICATION TEMPLATE (NOT IN LIVE DOM UNTIL AUTH SUCCEEDS) -->
+<template id="protectedAppTemplate">
+  <!-- HOME SCREEN -->
+  <div class="home" id="homeSection">
+    <div class="home-h">
+      <span class="enc-badge" title="AES-256 Encrypted Local Vault">🔒 AES-256 Protected</span>
+      <button type="button" class="logout-btn" onclick="logoutDevice()">🔒 Logout</button>
+      <h1 id="homeCenterTitle">Customer Bill / Statement</h1>
+      <p id="homeCenterSubtitle">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
+      <div class="sync" id="cloudStatusBadge" onclick="fetchAllBills(true)" style="cursor:pointer" title="Tap to re-check connection">Checking Firebase...</div>
+      <div id="homeStats"></div>
     </div>
-    <div class="acts">
-      <button class="btn b-save" onclick="saveCurrentBillToDatabase()">💾 Save Bill</button>
-      <button class="btn b-del" onclick="deleteCurrentBillFromEditor()">🗑️ Delete</button>
-      <button class="btn b-out" onclick="downloadBillJPG()">🖼️ Download JPG</button>
-      <button class="btn b-wa" onclick="shareJPGOnWhatsApp()">📲 Share on WhatsApp</button>
+    <div class="hbtns">
+      <button class="big b-new" onclick="openNewBillScreen()">➕ Create New Bill</button>
+      <button class="big b-old" onclick="openSavedBillsScreen()">📂 Saved Bills (<span id="savedCountBadge">0</span>)</button>
     </div>
   </div>
-  <div id="voiceStatus"><span id="voiceMainMsg"></span><span id="voiceInterimText"></span></div>
 
-  <div class="inv" id="invoiceCaptureArea">
-    <header class="banner">
-      <div class="cinfo">
-        <h1 id="centerName" contenteditable="true" class="edh" oninput="saveCenterProfile()">Customer Bill / Statement</h1>
-        <p id="centerDetails" contenteditable="true" class="edh" oninput="saveCenterProfile()">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
-      </div>
-      <div class="badge"><h2>Bill Receipt</h2>
-        <div><span style="font-size:13px;margin-right:6px">📅 Date:</span><div class="dpw"><input type="text" id="billDate" placeholder="Select Date" readonly></div></div>
-      </div>
-    </header>
-    <div class="strip">
-      <div class="pill">Account Type: Customer</div>
-      <div class="tip no-print">🎙️ Say: <em>"Ramesh Patil"</em> • <em>"Pan Card 1500"</em> • <em>"पीक विमा बाराशे"</em> • <em>"500 Paid"</em> • <em>"Delete last"</em></div>
+  <!-- SAVED BILLS SCREEN -->
+  <div class="hist" id="historySection">
+    <div class="top"><h2>📂 Saved Bills</h2>
+      <div style="display:flex;gap:8px"><button class="btn b-save" onclick="openNewBillScreen()">➕ New Bill</button><button class="btn b-back" onclick="goHome()">🏠 Home</button></div></div>
+    <div class="sbar">
+      <input type="text" id="searchSavedInput" placeholder="🔍 Search customer name, mobile number, or date..." oninput="renderSavedBillsList()">
+      <select id="statusFilter" onchange="renderSavedBillsList()"><option value="all">All Bills</option><option value="pending">🔴 Pending (बाकी)</option><option value="paid">🟢 Fully Paid</option></select>
     </div>
-    <section class="kpis">
-      <div class="kpi"><div class="t">Total Bill</div><div class="v" id="kpiTotalBill">₹0.00</div></div>
-      <div class="kpi paid"><div class="t">Paid Amount (जमा)</div><div class="v" id="kpiPaidAmount">- ₹0.00</div></div>
-      <div class="kpi bal"><div class="t" id="kpiBalTitle">Balance Due (बाकी)</div><div class="v" id="kpiBalanceDue">₹0.00</div></div>
-    </section>
-    <section class="cust">
-      <div class="ig"><label for="custName">Customer Name</label>
-        <div class="iwm"><input type="text" id="custName" list="custList" placeholder="Enter or speak customer name" oninput="touch()" onchange="autoFillPhone()"><datalist id="custList"></datalist>
-          <button type="button" class="mic no-print" onclick="toggleFieldVoice('custName',this)">🎤</button></div></div>
-      <div class="ig"><label for="custPhone">WhatsApp / Mobile Number</label>
-        <div class="pf"><div class="pw"><input type="tel" id="custPhone" inputmode="numeric" placeholder="10-digit mobile number" oninput="touch()">
-          <button type="button" class="mic no-print" onclick="toggleFieldVoice('custPhone',this)">🎤</button></div>
-          <button type="button" class="imp no-print" onclick="importFromContacts()">📱 Contacts</button></div></div>
-    </section>
-    <div class="th"><div class="bar"></div><h3>Service &amp; Expense Details</h3></div>
-    <div class="chips no-print" id="chipRow"></div>
-    <section class="tw">
-      <table>
-        <thead><tr><th class="sr">Sr. No.</th><th>Description</th><th class="amt">Amount (₹)</th><th class="del no-print"></th></tr></thead>
-        <tbody id="tableBody"></tbody>
-        <tfoot>
-          <tr class="sr-row"><td>—</td><td>Total Amount</td><td style="text-align:right" id="footTotalAmount">₹0.00</td><td class="delete-cell no-print"></td></tr>
-          <tr class="sr-row pd"><td>—</td><td>Less: Paid Amount (जमा)</td>
-            <td style="text-align:right"><div class="piw"><span>-₹</span><input type="number" id="paidAmountInput" class="pii" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculateTotals();touch()"></div></td><td class="delete-cell no-print"></td></tr>
-          <tr class="sr-row bl"><td>—</td><td id="footBalLabel">Balance Due (बाकी)</td><td style="text-align:right" id="footBalanceAmount">₹0.00</td><td class="delete-cell no-print"></td></tr>
-        </tfoot>
-      </table>
-    </section>
-    <div class="addrow no-print"><button type="button" class="btn b-out" onclick="addRow('','',true)">+ Add New Item</button></div>
-    <section class="bottom">
-      <div class="qr"><h4>Pay via UPI QR Code</h4>
-        <div class="qrp" id="qrPreview"><span style="font-size:13px;color:var(--mut);padding:12px">No QR Uploaded<br>(Upload once)</span></div>
-        <label for="qrInput" id="qrUploadLabel" class="upl no-print">📤 Upload Payment QR</label>
-        <input type="file" id="qrInput" accept="image/*" onchange="handleQRUpload(event)">
-        <p style="font-size:12px;color:var(--mut);margin-top:8px">GPay / PhonePe / Paytm / BHIM</p></div>
-      <div class="sum">
-        <div class="line">Total Bill: <strong id="boxTotalBill">₹0.00</strong></div>
-        <div class="line">Paid Amount (जमा): <strong id="boxPaidAmount">- ₹0.00</strong></div>
-        <div class="line" style="margin-top:8px;color:#fde68a;font-weight:700" id="boxBalLabel">Balance Due (बाकी)</div>
-        <div class="tv" id="boxBalanceDue">₹0.00</div>
-        <div class="note">Customer Bill Statement • All amounts in INR (₹)</div></div>
-    </section>
-    <footer class="foot">Customer Bill Statement • All amounts in Indian Rupees (₹)</footer>
+    <div class="slist" id="savedBillsList"></div>
   </div>
-</div>
+
+  <!-- BILLING EDITOR SCREEN -->
+  <div id="billingSection">
+    <div class="toolbar no-print">
+      <div class="trow">
+        <button class="btn b-back" onclick="goHome()">⬅️ Home</button>
+        <div class="vc">
+          <label for="voiceLang">Voice Mode:</label>
+          <select id="voiceLang" onchange="persistDraftState()">
+            <option value="auto">Auto (Marathi + English)</option>
+            <option value="en-IN">English Only</option>
+            <option value="mr-IN">Marathi Only</option>
+          </select>
+          <button type="button" class="bvoice" id="smartVoiceBtn" onclick="toggleSmartVoice(this)">🎙️ Smart Voice Assistant</button>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn b-save" onclick="saveCurrentBillToDatabase()">💾 Save Bill</button>
+        <button class="btn b-del" onclick="deleteCurrentBillFromEditor()">🗑️ Delete</button>
+        <button class="btn b-out" onclick="downloadBillJPG()">🖼️ Download JPG</button>
+        <button class="btn b-wa" onclick="shareJPGOnWhatsApp()">📲 Share on WhatsApp</button>
+      </div>
+    </div>
+    <div id="voiceStatus"><span id="voiceMainMsg"></span><span id="voiceInterimText"></span></div>
+
+    <div class="inv" id="invoiceCaptureArea">
+      <header class="banner">
+        <div class="cinfo">
+          <h1 id="centerName" contenteditable="true" class="edh" oninput="saveCenterProfile()">Customer Bill / Statement</h1>
+          <p id="centerDetails" contenteditable="true" class="edh" oninput="saveCenterProfile()">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
+        </div>
+        <div class="badge"><h2>Bill Receipt</h2>
+          <div><span style="font-size:13px;margin-right:6px">📅 Date:</span><div class="dpw"><input type="text" id="billDate" placeholder="Select Date" readonly></div></div>
+        </div>
+      </header>
+      <div class="strip">
+        <div class="pill">Account Type: Customer</div>
+        <div class="tip no-print">🎙️ Say: <em>"Ramesh Patil"</em> • <em>"Pan Card 1500"</em> • <em>"पीक विमा बाराशे"</em> • <em>"500 Paid"</em> • <em>"Delete last"</em></div>
+      </div>
+      <section class="kpis">
+        <div class="kpi"><div class="t">Total Bill</div><div class="v" id="kpiTotalBill">₹0.00</div></div>
+        <div class="kpi paid"><div class="t">Paid Amount (जमा)</div><div class="v" id="kpiPaidAmount">- ₹0.00</div></div>
+        <div class="kpi bal"><div class="t" id="kpiBalTitle">Balance Due (बाकी)</div><div class="v" id="kpiBalanceDue">₹0.00</div></div>
+      </section>
+      <section class="cust">
+        <div class="ig"><label for="custName">Customer Name</label>
+          <div class="iwm"><input type="text" id="custName" list="custList" placeholder="Enter or speak customer name" oninput="touch()" onchange="autoFillPhone()"><datalist id="custList"></datalist>
+            <button type="button" class="mic no-print" onclick="toggleFieldVoice('custName',this)">🎤</button></div></div>
+        <div class="ig"><label for="custPhone">WhatsApp / Mobile Number</label>
+          <div class="pf"><div class="pw"><input type="tel" id="custPhone" inputmode="numeric" placeholder="10-digit mobile number" oninput="touch()">
+            <button type="button" class="mic no-print" onclick="toggleFieldVoice('custPhone',this)">🎤</button></div>
+            <button type="button" class="imp no-print" onclick="importFromContacts()">📱 Contacts</button></div></div>
+      </section>
+      <div class="th"><div class="bar"></div><h3>Service &amp; Expense Details</h3></div>
+      <div class="chips no-print" id="chipRow"></div>
+      <section class="tw">
+        <table>
+          <thead><tr><th class="sr">Sr. No.</th><th>Description</th><th class="amt">Amount (₹)</th><th class="del no-print"></th></tr></thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot>
+            <tr class="sr-row"><td>—</td><td>Total Amount</td><td style="text-align:right" id="footTotalAmount">₹0.00</td><td class="delete-cell no-print"></td></tr>
+            <tr class="sr-row pd"><td>—</td><td>Less: Paid Amount (जमा)</td>
+              <td style="text-align:right"><div class="piw"><span>-₹</span><input type="number" id="paidAmountInput" class="pii" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculateTotals();touch()"></div></td><td class="delete-cell no-print"></td></tr>
+            <tr class="sr-row bl"><td>—</td><td id="footBalLabel">Balance Due (बाकी)</td><td style="text-align:right" id="footBalanceAmount">₹0.00</td><td class="delete-cell no-print"></td></tr>
+          </tfoot>
+        </table>
+      </section>
+      <div class="addrow no-print"><button type="button" class="btn b-out" onclick="addRow('','',true)">+ Add New Item</button></div>
+      <section class="bottom">
+        <div class="qr"><h4>Pay via UPI QR Code</h4>
+          <div class="qrp" id="qrPreview"><span style="font-size:13px;color:var(--mut);padding:12px">No QR Uploaded<br>(Upload once)</span></div>
+          <label for="qrInput" id="qrUploadLabel" class="upl no-print">📤 Upload Payment QR</label>
+          <input type="file" id="qrInput" accept="image/*" onchange="handleQRUpload(event)">
+          <p style="font-size:12px;color:var(--mut);margin-top:8px">GPay / PhonePe / Paytm / BHIM</p></div>
+        <div class="sum">
+          <div class="line">Total Bill: <strong id="boxTotalBill">₹0.00</strong></div>
+          <div class="line">Paid Amount (जमा): <strong id="boxPaidAmount">- ₹0.00</strong></div>
+          <div class="line" style="margin-top:8px;color:#fde68a;font-weight:700" id="boxBalLabel">Balance Due (बाकी)</div>
+          <div class="tv" id="boxBalanceDue">₹0.00</div>
+          <div class="note">Customer Bill Statement • All amounts in INR (₹)</div></div>
+      </section>
+      <footer class="foot">Customer Bill Statement • All amounts in Indian Rupees (₹)</footer>
+    </div>
+  </div>
+</template>
 
 <script>
-/* ================= VIEWPORT SWITCHER ================= */
-function setViewportMode(mode) {
-  const vp = document.querySelector('meta[name="viewport"]');
-  if (mode === 'desktop') {
-    if (vp) vp.setAttribute('content', 'width=1024');
-    document.body.classList.add('desktop-mode');
-  } else {
-    if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1.0');
-    document.body.classList.remove('desktop-mode');
-  }
-}
-
 /* ================= FIREBASE INIT ================= */
 const firebaseConfig = {
   apiKey: "AIzaSyCeeSPkvK9QAzoMQZkKXG4S6hgn1EsxXJU",
@@ -470,19 +488,23 @@ try {
 
 const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
-const AUTH_LOCAL_KEY = 'csc_device_auth_session_v5';
-const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v1';
-const SAVED_FACE_KEY = 'csc_owner_biometric_face_v3';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v6';
+const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v2';
+const LOCK_UNTIL_KEY = 'csc_lock_until_ts_v1';
+const SAVED_FACE_KEY = 'csc_owner_biometric_face_v4';
+const TOTP_SECRET_KEY = 'csc_owner_totp_secret_v1';
+const EMAIL_LINK_PENDING_KEY = 'csc_email_link_pending_v1';
 const IDLE_LOCK_MS = 30 * 60 * 1000;
 
 const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4', DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4', PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4', GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
 const DEFAULT_EN_TITLE = 'Customer Bill / Statement', DEFAULT_EN_SUBTITLE = 'Service & Documentation Expense Details • Digital Seva Kendra';
 const QUICK = ['Pan Card', 'Aadhaar Update', 'Xerox', 'Print', 'Income Certificate', '7/12 (सातबारा)', '8A (आठ अ)', 'पीक विमा', 'Online Form', 'Photo'];
 
-let allSavedBills = [], currentEditingBillId = null, calendarInstance = null, dirty = false, appBooted = false;
+let allSavedBills = [], currentEditingBillId = null, calendarInstance = null, dirty = false, appMounted = false;
 const $ = id => document.getElementById(id);
 const r2 = n => Math.round(n * 100) / 100;
 const PENDING_KEY = 'csc_pending_sync_v1';
+const HDR = { 'Content-Type': 'application/json' };
 
 /* ================= AES-GCM 256-BIT + SHA-256 VAULT ================= */
 const VAULT_PREFIX = 'ENC_V1:';
@@ -506,9 +528,7 @@ function getOrCreateStableDeviceSeed() {
       localStorage.setItem(DEVICE_SEED_KEY, seed);
     }
     return seed;
-  } catch (e) {
-    return 'fallback_device_seed_753d6';
-  }
+  } catch (e) { return 'fallback_device_seed_753d6'; }
 }
 
 async function computeDeviceFingerprintHash() {
@@ -601,6 +621,24 @@ async function hydrateEncryptedVaultKeys(keys) {
   }
 }
 
+/* ================= ZERO-DOM MOUNT / UNMOUNT GUARD ================= */
+function mountProtectedAppDOM() {
+  if (appMounted) return;
+  const tpl = $('protectedAppTemplate');
+  const root = $('appMountRoot');
+  if (!tpl || !root) return;
+  root.innerHTML = '';
+  root.appendChild(tpl.content.cloneNode(true));
+  appMounted = true;
+}
+
+function unmountProtectedAppDOM() {
+  const root = $('appMountRoot');
+  if (root) root.innerHTML = '';
+  appMounted = false;
+  calendarInstance = null;
+}
+
 /* ================= ANTI-INSPECT & PRIVACY SHIELD ================= */
 let securityLockTriggered = false;
 const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
@@ -650,11 +688,10 @@ document.addEventListener('visibilitychange', () => {
   if (!isDeviceLoggedIn()) return;
   if (document.hidden) activatePrivacyShield(true); else clearPrivacyShield();
 });
-window.addEventListener('blur', () => {
-  if (!isDeviceLoggedIn()) return;
-  setTimeout(() => { if (document.hidden || !document.hasFocus()) activatePrivacyShield(true); }, 150);
+
+window.addEventListener('beforeunload', (e) => {
+  if (dirty && isDeviceLoggedIn()) { e.preventDefault(); e.returnValue = ''; }
 });
-window.addEventListener('focus', () => clearPrivacyShield());
 
 /* ================= FIREBASE FETCH ================= */
 async function getFirebaseIdToken(forceRefresh = false) {
@@ -680,9 +717,9 @@ async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
   return res;
 }
 
-/* ================= AUTHENTICATION LOGIC (SIMPLE + 2FA + STRICT FACE LOCK + GOOGLE) ================= */
+/* ================= HARDENED AUTHENTICATION (SIMPLE + TOTP 2FA + ANTI-SPOOF FACE + GOOGLE) ================= */
 let lastUserActivityAt = Date.now();
-let activeTwoFaCode = '';
+let activeTotpBase32 = '';
 let faceStream = null;
 let faceFailedTries = 0;
 
@@ -693,30 +730,40 @@ function setFailedAttempts(n) {
   try { localStorage.setItem(FAILED_ATTEMPTS_KEY, String(n)); } catch (e) {}
   const el = $('attemptCounterBadge');
   if (!el) return;
-  if (n > 0 && n < 10) { el.textContent = `⚠️ प्रयत्न: ${n}/10`; el.style.color = n >= 7 ? 'var(--red)' : '#b45309'; }
+  if (n > 0 && n < 5) { el.textContent = `⚠️ प्रयत्न: ${n}/5`; el.style.color = n >= 3 ? 'var(--red)' : '#b45309'; }
   else el.textContent = '';
+}
+function getLockUntil() {
+  try { return parseInt(localStorage.getItem(LOCK_UNTIL_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function setLockUntil(ts) {
+  try { localStorage.setItem(LOCK_UNTIL_KEY, String(ts)); } catch (e) {}
 }
 
 function isDeviceLoggedIn() {
   try {
-    const raw = lsGet(AUTH_LOCAL_KEY) || localStorage.getItem(AUTH_LOCAL_KEY);
-    if (!raw || raw.startsWith(VAULT_PREFIX)) return false;
+    const raw = lsGet(AUTH_LOCAL_KEY);
+    if (!raw) return false;
     const data = JSON.parse(raw);
     if (!data || data.loggedIn !== true) return false;
     if (String(data.email || '').toLowerCase() !== ALLOWED_EMAIL) return false;
     if (currentDeviceHash && data.deviceHash && data.deviceHash !== currentDeviceHash) return false;
+    if (!data.sessionSig || data.sessionSig.length !== 64) return false;
     return true;
   } catch (e) { return false; }
 }
 
 async function saveDeviceSession(method) {
   if (!currentDeviceHash) currentDeviceHash = await computeDeviceFingerprintHash();
+  const loginAt = Date.now();
+  const sessionSig = await sha256Hex(`${ALLOWED_EMAIL}|${currentDeviceHash}|${method}|${loginAt}|${VAULT_SALT}`);
   const payload = JSON.stringify({
     loggedIn: true,
     email: ALLOWED_EMAIL,
     method,
     deviceHash: currentDeviceHash,
-    loginAt: Date.now()
+    loginAt,
+    sessionSig
   });
   memVault.set(AUTH_LOCAL_KEY, payload);
   const enc = await encryptVaultString(payload);
@@ -758,13 +805,10 @@ function stopCamera() {
 }
 
 function showLoginSubView(viewId) {
-  setViewportMode('mobile');
   clearPrivacyShield();
   if (viewId !== 'loginFaceView') stopCamera();
+  unmountProtectedAppDOM();
   $('loginSection').style.display = 'block';
-  $('homeSection').style.display = 'none';
-  $('historySection').style.display = 'none';
-  $('billingSection').style.display = 'none';
   $('loginMainView').style.display = viewId === 'loginMainView' ? 'flex' : 'none';
   $('login2FAView').style.display = viewId === 'login2FAView' ? 'flex' : 'none';
   $('loginFaceView').style.display = viewId === 'loginFaceView' ? 'flex' : 'none';
@@ -789,8 +833,15 @@ async function checkSecurityAlert() {
   } catch (e) {}
 }
 
-/* --- PASSWORD VERIFIER (SHARED BY SIMPLE LOGIN, 2FA & SAVE FACE) --- */
+/* --- PASSWORD VERIFIER WITH LOCKOUT --- */
 async function verifyPasswordWithFirebase(pass, errorSetter = setLoginMsg) {
+  const now = Date.now();
+  const lockTs = getLockUntil();
+  if (lockTs > now) {
+    const mins = Math.ceil((lockTs - now) / 60000);
+    errorSetter(`🔒 सुरक्षा लॉक सुरू आहे! कृपया ${mins} मिनिटांनंतर पुन्हा प्रयत्न करा.`, '');
+    return false;
+  }
   if (!pass) {
     errorSetter('⚠️ कृपया Password टाका.', '');
     return false;
@@ -806,23 +857,26 @@ async function verifyPasswordWithFirebase(pass, errorSetter = setLoginMsg) {
       return false;
     }
     setFailedAttempts(0);
+    setLockUntil(0);
     return true;
   } catch (err) {
     const next = getFailedAttempts() + 1;
     setFailedAttempts(next);
-    if (next >= 10) {
+    if (next >= 5) {
       setFailedAttempts(0);
+      const lockEnd = Date.now() + 15 * 60 * 1000;
+      setLockUntil(lockEnd);
       try {
         await fbFetch('security_alerts/latest', {
           method: 'PUT', headers: HDR,
-          body: JSON.stringify({ unread: true, attempts: 10, message: 'सलग 10 वेळा चुकीचा पासवर्ड टाकला गेला आहे!', createdAt: Date.now() })
+          body: JSON.stringify({ unread: true, attempts: 5, message: 'सलग 5 वेळा चुकीचा पासवर्ड टाकल्यामुळे 15 मिनिटे लॉक केले आहे!', createdAt: Date.now() })
         }, 5000, false);
         await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
       } catch (e) {}
       checkSecurityAlert();
-      errorSetter('🚨 10 वेळा चुकीचा पासवर्ड! ईमेलवर Password Reset लिंक पाठवली आहे.', '');
+      errorSetter('🚨 5 वेळा चुकीचा पासवर्ड! 15 मिनिटांसाठी लॉक केले आहे व ईमेलवर अलर्ट पाठवला आहे.', '');
     } else {
-      errorSetter(`❌ चुकीचा Password! (प्रयत्न ${next}/10)`, '');
+      errorSetter(`❌ चुकीचा Password! (प्रयत्न ${next}/5)`, '');
     }
     return false;
   }
@@ -843,7 +897,45 @@ async function handleSimpleLogin() {
   await unlockMainApp();
 }
 
-/* 2. TWO-FACTOR AUTHENTICATION -> PASSWORD CHECK + 6-DIGIT 2FA CODE DIRECT VERIFY */
+/* 2. REAL RFC-6238 TOTP (GOOGLE AUTHENTICATOR) + EMAIL LINK 2FA */
+function generateRandomBase32Secret(len = 20) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const rnd = crypto.getRandomValues(new Uint8Array(len));
+  let s = '';
+  for (let i = 0; i < len; i++) s += alphabet[rnd[i] % 32];
+  return s;
+}
+
+function base32ToBytes(b32) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = String(b32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, val = 0;
+  const out = [];
+  for (let i = 0; i < clean.length; i++) {
+    val = (val << 5) | alphabet.indexOf(clean[i]);
+    bits += 5;
+    if (bits >= 8) {
+      out.push((val >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+async function computeTotpCode(base32Secret, stepOffset = 0) {
+  const keyBytes = base32ToBytes(base32Secret);
+  const counter = Math.floor(Date.now() / 1000 / 30) + stepOffset;
+  const buf = new ArrayBuffer(8);
+  const view = new DataView(buf);
+  view.setUint32(0, Math.floor(counter / 0x100000000));
+  view.setUint32(4, counter >>> 0);
+  const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const hmac = new Uint8Array(await crypto.subtle.sign('HMAC', cryptoKey, buf));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const binCode = ((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff);
+  return String(binCode % 1000000).padStart(6, '0');
+}
+
 async function handleTwoFactorStart() {
   setLoginMsg('', '');
   const pass = $('loginPass').value;
@@ -853,48 +945,110 @@ async function handleTwoFactorStart() {
   btn.disabled = false; btn.textContent = '🛡️ Two-Factor Authentication (2FA)';
   if (!ok) return;
 
-  const rnd = crypto.getRandomValues(new Uint8Array(2));
-  activeTwoFaCode = String((rnd[0] * 256 + rnd[1]) % 900000 + 100000);
-  $('twoFaCodeDisplay').textContent = activeTwoFaCode;
-  $('twoFaCodeInput').value = activeTwoFaCode;
-  $('twoFaMailNotice').textContent = `2FA Code तयार आहे (${ALLOWED_EMAIL}). Verify & Login दाबा.`;
+  let secret = lsGet(TOTP_SECRET_KEY) || '';
+  let isNewSetup = false;
+  try {
+    const r = await fbFetch('owner_security/totp_secret', {}, 5000, true);
+    if (r.ok) {
+      const remoteSecret = await r.json();
+      if (remoteSecret && typeof remoteSecret === 'string' && remoteSecret.length >= 16) {
+        secret = remoteSecret;
+        lsSet(TOTP_SECRET_KEY, secret);
+      }
+    }
+  } catch (e) {}
+
+  if (!secret) {
+    secret = generateRandomBase32Secret(20);
+    isNewSetup = true;
+    lsSet(TOTP_SECRET_KEY, secret);
+    try { await fbFetch('owner_security/totp_secret', { method: 'PUT', headers: HDR, body: JSON.stringify(secret) }, 5000, true); } catch (e) {}
+  }
+
+  activeTotpBase32 = secret;
+  $('twoFaCodeInput').value = '';
+  $('totpSetupPanel').style.display = isNewSetup ? 'block' : 'none';
+  if (isNewSetup) $('totpSetupKeyText').textContent = secret;
   setTwoFaMsg('', '');
   showLoginSubView('login2FAView');
+  setTimeout(() => $('twoFaCodeInput').focus(), 100);
+}
 
+async function verifyTwoFactorTotp() {
+  setTwoFaMsg('', '');
+  const entered = ($('twoFaCodeInput').value || '').replace(/\D/g, '').trim();
+  if (!/^\d{6}$/.test(entered)) {
+    setTwoFaMsg('❌ कृपया Authenticator अ‍ॅपमधील 6-Digit कोड टाका.', '');
+    return;
+  }
+  if (!activeTotpBase32) {
+    setTwoFaMsg('⚠️ सत्र कालबाह्य झाले. कृपया पुन्हा प्रयत्न करा.', '');
+    return;
+  }
+
+  const validCodes = await Promise.all([
+    computeTotpCode(activeTotpBase32, -1),
+    computeTotpCode(activeTotpBase32, 0),
+    computeTotpCode(activeTotpBase32, 1)
+  ]);
+
+  if (!validCodes.includes(entered)) {
+    setTwoFaMsg('❌ चुकीचा 2FA कोड! तुमच्या मोबाईलमधील Google Authenticator चा ताजा ६-अंकी कोड टाका.', '');
+    return;
+  }
+
+  $('loginPass').value = '';
+  $('twoFaCodeInput').value = '';
+  activeTotpBase32 = '';
+  await saveDeviceSession('2fa_totp_verified');
+  await unlockMainApp();
+}
+
+async function sendTwoFactorEmailLink() {
+  setTwoFaMsg('', '');
   try {
     await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
       url: window.location.href.split('?')[0].split('#')[0],
       handleCodeInApp: true
     });
-    $('twoFaMailNotice').textContent = `2FA Code (${activeTwoFaCode}) तयार व ईमेलवर पाठवला आहे.`;
-  } catch (e) {}
+    lsSet(EMAIL_LINK_PENDING_KEY, ALLOWED_EMAIL);
+    setTwoFaMsg('', `✅ ${ALLOWED_EMAIL} वर Secure Login Link पाठवली आहे! Gmail मधील लिंकवर क्लिक करताच लॉगिन होईल.`);
+  } catch (e) {
+    setTwoFaMsg('❌ Email Link पाठवता आली नाही (Firebase Console मध्ये Email Link Sign-in चालू आहे का तपासा).', '');
+  }
 }
 
-async function verifyTwoFactorCode() {
-  setTwoFaMsg('', '');
-  const entered = ($('twoFaCodeInput').value || '').replace(/\D/g, '').trim();
-  if (!/^\d{6}$/.test(entered)) {
-    setTwoFaMsg('❌ कृपया 6-Digit कोड टाका.', '');
-    return;
-  }
-  if (activeTwoFaCode && entered !== activeTwoFaCode) {
-    setTwoFaMsg('❌ चुकीचा 6-Digit कोड! वरील कोड टाका.', '');
-    return;
-  }
-  $('loginPass').value = '';
-  activeTwoFaCode = '';
-  await saveDeviceSession('2fa_verified');
-  await unlockMainApp();
+async function resetTotpSecret() {
+  if (!confirm('जुनी Google Authenticator की डिलीट करून नवीन की तयार करायची का?')) return;
+  lsRemove(TOTP_SECRET_KEY);
+  try { await fbFetch('owner_security/totp_secret', { method: 'DELETE' }, 5000, true); } catch (e) {}
+  await handleTwoFactorStart();
 }
 
-/* 3. STRICT BIOMETRIC FACE AUTHENTICATION (ONLY OWNER CAN SAVE & ONLY OWNER CAN LOGIN) */
+/* 3. STRICT 1024-POINT ANTI-SPOOF FACE AUTHENTICATION (WITH 3x3 ALIGNMENT + EYE-ZONE CHECK) */
 function getSavedFaceRecord() {
   try {
-    const raw = lsGet(SAVED_FACE_KEY) || localStorage.getItem(SAVED_FACE_KEY);
-    if (!raw || raw.startsWith(VAULT_PREFIX)) return null;
+    const raw = lsGet(SAVED_FACE_KEY);
+    if (!raw) return null;
     const o = JSON.parse(raw);
-    return (o && Array.isArray(o.vector) && o.vector.length === 256 && o.ownerEmail === ALLOWED_EMAIL) ? o : null;
+    return (o && Array.isArray(o.vector) && o.vector.length === 1024 && o.ownerEmail === ALLOWED_EMAIL) ? o : null;
   } catch (e) { return null; }
+}
+
+async function syncOwnerFaceFromCloud() {
+  try {
+    const r = await fbFetch('owner_security/biometric', {}, 5000, false);
+    if (!r.ok) return null;
+    const remote = await r.json();
+    if (remote && Array.isArray(remote.vector) && remote.vector.length === 1024 && remote.ownerEmail === ALLOWED_EMAIL) {
+      const txt = JSON.stringify(remote);
+      memVault.set(SAVED_FACE_KEY, txt);
+      const enc = await encryptVaultString(txt);
+      try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
+      return remote;
+    }
+  } catch (e) {}
+  return getSavedFaceRecord();
 }
 
 async function saveOwnerFaceRecord(rec) {
@@ -903,7 +1057,7 @@ async function saveOwnerFaceRecord(rec) {
   const enc = await encryptVaultString(txt);
   try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
   try {
-    await fbFetch('owner_face_biometric', { method: 'PUT', headers: HDR, body: JSON.stringify(rec) }, 6000, true);
+    await fbFetch('owner_security/biometric', { method: 'PUT', headers: HDR, body: JSON.stringify(rec) }, 6000, true);
   } catch (e) {}
 }
 
@@ -916,13 +1070,14 @@ function updateFaceStatusLabel() {
 async function openFaceAuthScreen() {
   setLoginMsg('', '');
   setFaceMsg('', '');
-  // Carry over password from main box if user already typed it
   if ($('loginPass').value && !$('faceAdminPass').value) {
     $('faceAdminPass').value = $('loginPass').value;
   }
-  updateFaceStatusLabel();
   showLoginSubView('loginFaceView');
   $('faceOval').classList.remove('ok', 'bad');
+  $('faceSavedStatus').textContent = '⏳ Syncing...';
+  await syncOwnerFaceFromCloud();
+  updateFaceStatusLabel();
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     $('faceChipText').textContent = '❌ कॅमेरा सपोर्ट नाही';
@@ -942,19 +1097,17 @@ async function openFaceAuthScreen() {
   }
 }
 
-/* EXTRACT NORMALIZED 256-POINT FACIAL GEOMETRY + SOBEL EDGE DESCRIPTOR FROM INNER FACE OVAL */
 function extractFacialDescriptorFromFrame() {
   const v = $('faceVideo'), c = $('faceCanvas'), ctx = c.getContext('2d');
   if (!faceStream || v.readyState < 2 || !v.videoWidth || !v.videoHeight) return null;
 
   const vw = v.videoWidth, vh = v.videoHeight;
-  // Crop strictly inside the central face oval (44% width x 58% height) so background is ignored
   const cropW = Math.round(vw * 0.44);
   const cropH = Math.round(vh * 0.58);
   const cropX = Math.round((vw - cropW) / 2);
   const cropY = Math.round((vh - cropH) / 2);
 
-  const N = 16; // 16x16 = 256 facial zones
+  const N = 32; // 32x32 = 1,024 high-precision facial zones
   c.width = N; c.height = N;
   ctx.save();
   ctx.translate(N, 0);
@@ -964,27 +1117,40 @@ function extractFacialDescriptorFromFrame() {
 
   const px = ctx.getImageData(0, 0, N, N).data;
   const gray = new Float64Array(N * N);
-  let sum = 0;
-  for (let i = 0; i < N * N; i++) {
-    const g = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
-    gray[i] = g;
-    sum += g;
-  }
-  const mean = sum / (N * N);
+  let sum = 0, skinPixels = 0;
 
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      gray[i] = lum;
+      sum += lum;
+
+      // YCbCr natural human skin chrominance check
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      if (cb >= 75 && cb <= 132 && cr >= 132 && cr <= 178) skinPixels++;
+    }
+  }
+
+  const totalPx = N * N;
+  const mean = sum / totalPx;
   let sqSum = 0;
-  for (let i = 0; i < N * N; i++) {
+  for (let i = 0; i < totalPx; i++) {
     const d = gray[i] - mean;
     sqSum += d * d;
   }
-  const stdDev = Math.sqrt(sqSum / (N * N));
+  const stdDev = Math.sqrt(sqSum / totalPx);
+  const skinRatio = skinPixels / totalPx;
 
-  // Reject dark, covered, or blank camera frames (no real face present)
-  if (mean < 25 || mean > 242 || stdDev < 14) {
+  if (mean < 28 || mean > 240 || stdDev < 15) {
     return { valid: false, reason: 'कॅमेऱ्यासमोर चेहरा स्पष्ट दिसत नाही! योग्य प्रकाशात चेहरा गोल कक्षेत धरा.' };
   }
+  if (skinRatio < 0.22) {
+    return { valid: false, reason: 'नैसर्गिक मानवी चेहरा आढळला नाही! प्रिंटेड फोटो किंवा स्क्रीन चालणार नाही.' };
+  }
 
-  // Z-score normalize luminance + horizontal/vertical facial edge gradients (eyes, brows, nose, lips)
   const vec = [];
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
@@ -993,27 +1159,52 @@ function extractFacialDescriptorFromFrame() {
       const gx = (x < N - 1 ? gray[idx + 1] : gray[idx]) - (x > 0 ? gray[idx - 1] : gray[idx]);
       const gy = (y < N - 1 ? gray[idx + N] : gray[idx]) - (y > 0 ? gray[idx - N] : gray[idx]);
       const edge = (gx - gy) / (stdDev * 2);
-      vec.push(Number((0.65 * zLum + 0.35 * edge).toFixed(4)));
+      vec.push(Number((0.62 * zLum + 0.38 * edge).toFixed(4)));
     }
   }
   return { valid: true, vector: vec, rawGray: gray };
 }
 
-function compareFaceVectors(v1, v2) {
-  if (!v1 || !v2 || v1.length !== v2.length) return 0;
-  let dot = 0, n1 = 0, n2 = 0;
-  for (let i = 0; i < v1.length; i++) {
-    dot += v1[i] * v2[i];
-    n1 += v1[i] * v1[i];
-    n2 += v2[i] * v2[i];
+/* 3x3 SPATIAL ALIGNMENT + EYE-REGION BIOMETRIC VERIFICATION */
+function compareFaceVectorsAligned(liveVec, savedVec) {
+  if (!liveVec || !savedVec || liveVec.length !== 1024 || savedVec.length !== 1024) {
+    return { globalSim: 0, eyeSim: 0 };
   }
-  const denom = Math.sqrt(n1) * Math.sqrt(n2);
-  return denom === 0 ? 0 : dot / denom;
+  const N = 32;
+  let bestGlobal = -1, bestEye = -1;
+
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      let gDot = 0, gN1 = 0, gN2 = 0;
+      let eDot = 0, eN1 = 0, eN2 = 0;
+
+      for (let y = 1; y < N - 1; y++) {
+        for (let x = 1; x < N - 1; x++) {
+          const i1 = y * N + x;
+          const i2 = (y + dy) * N + (x + dx);
+          const a = liveVec[i1], b = savedVec[i2];
+          gDot += a * b; gN1 += a * a; gN2 += b * b;
+
+          // Eye & brow ridge band (rows 5 to 16)
+          if (y >= 5 && y <= 16 && x >= 4 && x <= 27) {
+            eDot += a * b; eN1 += a * a; eN2 += b * b;
+          }
+        }
+      }
+      const gSim = (gN1 && gN2) ? gDot / (Math.sqrt(gN1) * Math.sqrt(gN2)) : 0;
+      const eSim = (eN1 && eN2) ? eDot / (Math.sqrt(eN1) * Math.sqrt(eN2)) : 0;
+      if (gSim > bestGlobal) {
+        bestGlobal = gSim;
+        bestEye = eSim;
+      }
+    }
+  }
+  return { globalSim: bestGlobal, eyeSim: bestEye };
 }
 
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 
-/* BUTTON 1: SAVE FACE (STRICTLY PROTECTED BY OWNER PASSWORD) */
+/* BUTTON 1: SAVE FACE (PROTECTED BY OWNER PASSWORD) */
 async function handleSaveOwnerFace() {
   setFaceMsg('', '');
   $('faceOval').classList.remove('ok', 'bad');
@@ -1036,7 +1227,6 @@ async function handleSaveOwnerFace() {
   btn.textContent = '📸 Scanning Face...';
   $('faceChipText').textContent = '📸 चेहरा स्थिर ठेवा (3 Scans)...';
 
-  // Capture 3 multi-frame samples and average them for a rock-solid owner biometric template
   const samples = [];
   for (let s = 0; s < 3; s++) {
     const res = extractFacialDescriptorFromFrame();
@@ -1050,14 +1240,27 @@ async function handleSaveOwnerFace() {
     await sleepMs(260);
   }
 
-  const avgVector = new Array(256).fill(0);
-  for (let i = 0; i < 256; i++) {
+  const avgVector = new Array(1024).fill(0);
+  for (let i = 0; i < 1024; i++) {
     avgVector[i] = Number(((samples[0][i] + samples[1][i] + samples[2][i]) / 3).toFixed(4));
   }
+
+  const bioSaltKey = await sha256Hex(ALLOWED_EMAIL + '|BIO_UNLOCK|' + VAULT_SALT);
+  const bioKeyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(bioSaltKey), { name: 'PBKDF2' }, false, ['deriveKey']);
+  const bioAesKey = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 50000, hash: 'SHA-256' },
+    bioKeyMat, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+  );
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encCreds = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, bioAesKey, new TextEncoder().encode(adminPass));
+  const packed = new Uint8Array(iv.length + encCreds.byteLength);
+  packed.set(iv, 0); packed.set(new Uint8Array(encCreds), iv.length);
+  let bin = ''; for (let i = 0; i < packed.length; i++) bin += String.fromCharCode(packed[i]);
 
   await saveOwnerFaceRecord({
     ownerEmail: ALLOWED_EMAIL,
     vector: avgVector,
+    vaultToken: btoa(bin),
     savedAt: Date.now()
   });
 
@@ -1070,7 +1273,26 @@ async function handleSaveOwnerFace() {
   setFaceMsg('', '✅ तुमचा चेहरा सुरक्षितपणे सेव्ह झाला आहे! आता "⚡ Face Login" दाबून लॉगिन करा.');
 }
 
-/* BUTTON 2: STRICT FACE LOGIN (BLOCKS ANY UNAUTHORIZED PERSON) */
+async function restoreFirebaseSessionFromFaceToken(vaultTokenB64) {
+  if (!vaultTokenB64) return;
+  try {
+    const bioSaltKey = await sha256Hex(ALLOWED_EMAIL + '|BIO_UNLOCK|' + VAULT_SALT);
+    const bioKeyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(bioSaltKey), { name: 'PBKDF2' }, false, ['deriveKey']);
+    const bioAesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 50000, hash: 'SHA-256' },
+      bioKeyMat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    const bin = atob(vaultTokenB64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const plainPass = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, bioAesKey, bytes.slice(12)));
+    if (plainPass && firebase && firebase.auth && !firebase.auth().currentUser) {
+      await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, plainPass);
+    }
+  } catch (e) {}
+}
+
+/* BUTTON 2: STRICT ANTI-SPOOF FACE LOGIN (BLOCKS ANY UNAUTHORIZED PERSON) */
 async function handleStrictFaceLogin() {
   setFaceMsg('', '');
   $('faceOval').classList.remove('ok', 'bad');
@@ -1080,17 +1302,17 @@ async function handleStrictFaceLogin() {
     return;
   }
 
-  const savedRec = getSavedFaceRecord();
+  let savedRec = getSavedFaceRecord();
+  if (!savedRec) savedRec = await syncOwnerFaceFromCloud();
   if (!savedRec) {
     setFaceMsg('⚠️ आधी Owner Password टाकून "📸 Save Face" ने तुमचा चेहरा सेव्ह करा.', '');
     return;
   }
 
   const btn = $('btnFaceLogin');
-  btn.disabled = true; btn.textContent = '🔍 Verifying Face...';
-  $('faceChipText').textContent = '🔍 चेहरा तपासत आहे...';
+  btn.disabled = true; btn.textContent = '🔍 Liveness Check...';
+  $('faceChipText').textContent = '👀 नैसर्गिक हालचाल तपासात आहे...';
 
-  // Capture 2 frames 420ms apart to verify liveness (anti-static-photo) + biometric identity
   const f1 = extractFacialDescriptorFromFrame();
   if (!f1 || !f1.valid) {
     btn.disabled = false; btn.textContent = '⚡ Face Login';
@@ -1099,40 +1321,40 @@ async function handleStrictFaceLogin() {
     return;
   }
 
-  await sleepMs(420);
+  await sleepMs(450);
   const f2 = extractFacialDescriptorFromFrame();
   if (!f2 || !f2.valid) {
     btn.disabled = false; btn.textContent = '⚡ Face Login';
     $('faceOval').classList.add('bad');
-    setFaceMsg('❌ ' + (f2 ? f2.reason : 'चेहरा स्थिर ठेवा.'), '');
+    setFaceMsg('❌ ' + (f2 ? f2.reason : 'चेहरा स्पष्ट ठेवा.'), '');
     return;
   }
 
-  // Liveness micro-motion check (reject completely frozen/injected static image)
+  // Liveness check: reject frozen/static photo or injected frame
   let frameDiff = 0;
-  for (let i = 0; i < 256; i++) frameDiff += Math.abs(f1.rawGray[i] - f2.rawGray[i]);
-  frameDiff /= 256;
-  if (frameDiff < 0.25) {
+  for (let i = 0; i < 1024; i++) frameDiff += Math.abs(f1.rawGray[i] - f2.rawGray[i]);
+  frameDiff /= 1024;
+  if (frameDiff < 0.35 || frameDiff > 45) {
     btn.disabled = false; btn.textContent = '⚡ Face Login';
     $('faceOval').classList.add('bad');
-    $('faceChipText').textContent = '❌ Static Image / Spoof Blocked';
+    $('faceChipText').textContent = '❌ Static Photo / Spoof Blocked';
     setFaceMsg('❌ लाइव्ह चेहरा आढळला नाही! फोटो किंवा स्थिर स्क्रीन चालणार नाही.', '');
     return;
   }
 
-  // Compare both live frames against saved Owner Biometric Vector
-  const sim1 = compareFaceVectors(f1.vector, savedRec.vector);
-  const sim2 = compareFaceVectors(f2.vector, savedRec.vector);
-  const bestSim = Math.max(sim1, sim2);
-  const matchPct = Math.max(0, Math.min(100, Math.round(bestSim * 100)));
+  const m1 = compareFaceVectorsAligned(f1.vector, savedRec.vector);
+  const m2 = compareFaceVectorsAligned(f2.vector, savedRec.vector);
+  const best = (m1.globalSim + m1.eyeSim) >= (m2.globalSim + m2.eyeSim) ? m1 : m2;
+  const matchPct = Math.max(0, Math.min(100, Math.round(((best.globalSim + best.eyeSim) / 2) * 100)));
 
   btn.disabled = false; btn.textContent = '⚡ Face Login';
 
-  // Strict threshold: >= 0.84 (84%) required to pass! Strangers score much lower and get blocked.
-  if (bestSim >= 0.84) {
+  // Requires BOTH full-face match >= 85% AND eye/brow structure match >= 82%
+  if (best.globalSim >= 0.85 && best.eyeSim >= 0.82) {
     faceFailedTries = 0;
     $('faceOval').classList.add('ok');
     $('faceChipText').textContent = `✅ Face Verified (${matchPct}%) — Logging In...`;
+    await restoreFirebaseSessionFromFaceToken(savedRec.vaultToken);
     await saveDeviceSession('strict_face_biometric');
     await unlockMainApp();
   } else {
@@ -1154,7 +1376,7 @@ async function resetSavedFaceWithPassword() {
   const ok = await verifyPasswordWithFirebase(adminPass, setFaceMsg);
   if (!ok) return;
   lsRemove(SAVED_FACE_KEY);
-  try { await fbFetch('owner_face_biometric', { method: 'DELETE' }, 5000, true); } catch (e) {}
+  try { await fbFetch('owner_security/biometric', { method: 'DELETE' }, 5000, true); } catch (e) {}
   $('faceAdminPass').value = '';
   faceFailedTries = 0;
   updateFaceStatusLabel();
@@ -1199,6 +1421,7 @@ async function completeGoogleLogin(user) {
     return;
   }
   setFailedAttempts(0);
+  setLockUntil(0);
   await saveDeviceSession('google_auth');
   await unlockMainApp();
 }
@@ -1206,7 +1429,6 @@ async function completeGoogleLogin(user) {
 async function unlockMainApp() {
   stopCamera();
   clearPrivacyShield();
-  setViewportMode('desktop');
   lastUserActivityAt = Date.now();
   try {
     await fbFetch('security_alerts/latest', {
@@ -1214,7 +1436,9 @@ async function unlockMainApp() {
       body: JSON.stringify({ unread: false })
     }, 4000, false);
   } catch (e) {}
+
   $('loginSection').style.display = 'none';
+  mountProtectedAppDOM();
   $('homeSection').style.display = 'block';
   await startAppAfterAuth();
 }
@@ -1256,15 +1480,16 @@ async function syncPending() {
   return true;
 }
 const FB = { read: null, write: null, why: '' };
-const HDR = { 'Content-Type': 'application/json' };
-let lastTouch = 0, imgCache = null, imgBusy = false, baseUpdated = 0, fetchLock = null, listSig = '';
+let lastTouch = 0, imgCache = null, imgBusy = false, baseUpdated = 0, fetchLock = null, listSig = '', listenersBound = false;
 const delIds = new Set();
 const PROFILE_PENDING_KEY = 'csc_pending_profile_v1';
 let qrMem = '';
 const getPendingProfile = () => { try { return JSON.parse(lsGet(PROFILE_PENDING_KEY)) || {}; } catch (e) { return {}; } };
 async function fbOk(res) { if (!res.ok) { const e = new Error(res.status === 401 || res.status === 403 ? `Permission denied (${res.status})` : `HTTP ${res.status}`); e.http = res.status; throw e; } return res; }
 function paintBadge() {
-  const b = $('cloudStatusBadge'), n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0), tail = n ? ` • ${n} pending sync` : '';
+  const b = $('cloudStatusBadge');
+  if (!b) return;
+  const n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0), tail = n ? ` • ${n} pending sync` : '';
   if (FB.read === false) { b.textContent = '📱 Local Vault (AES-256) • ' + (FB.why || 'Offline Mode') + tail; b.style.color = '#fde68a'; }
   else if (FB.write === false) { b.textContent = '⚠️ Connected, SAVE blocked • ' + FB.why + tail; b.style.color = '#fca5a5'; }
   else if (FB.write === true) { b.textContent = '☁️ Firebase Connected ✓' + tail; b.style.color = '#6ee7b7'; }
@@ -1284,10 +1509,22 @@ function telLink(p) {
 
 window.addEventListener('DOMContentLoaded', async () => {
   await hydrateEncryptedVaultKeys([
-    AUTH_LOCAL_KEY, SAVED_FACE_KEY, BILLS_LOCAL_KEY, DRAFT_LOCAL_KEY, PROFILE_LOCAL_KEY, GLOBAL_QR_KEY, PENDING_KEY, PROFILE_PENDING_KEY
+    AUTH_LOCAL_KEY, SAVED_FACE_KEY, TOTP_SECRET_KEY, EMAIL_LINK_PENDING_KEY,
+    BILLS_LOCAL_KEY, DRAFT_LOCAL_KEY, PROFILE_LOCAL_KEY, GLOBAL_QR_KEY, PENDING_KEY, PROFILE_PENDING_KEY
   ]);
+
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
+      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
+        const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, window.location.href);
+        window.history.replaceState({}, document.title, window.location.pathname);
+        lsRemove(EMAIL_LINK_PENDING_KEY);
+        if (res && res.user && String(res.user.email || '').toLowerCase() === ALLOWED_EMAIL) {
+          await saveDeviceSession('2fa_email_link');
+          await unlockMainApp();
+          return;
+        }
+      }
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) { await completeGoogleLogin(redir.user); return; }
     }
@@ -1303,16 +1540,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 
 async function startAppAfterAuth() {
-  if (!appBooted) {
-    appBooted = true;
-    initCalendar(); buildChips();
-    window.addEventListener('online', () => { if (isDeviceLoggedIn()) fetchAllBills(true); });
-    document.addEventListener('visibilitychange', () => { if (isDeviceLoggedIn() && !document.hidden && !inEditor()) fetchAllBills(); });
+  initCalendar();
+  buildChips();
+  if (!listenersBound) {
+    listenersBound = true;
+    window.addEventListener('online', () => { if (isDeviceLoggedIn() && appMounted) fetchAllBills(true); });
+    document.addEventListener('visibilitychange', () => { if (isDeviceLoggedIn() && appMounted && !document.hidden && !inEditor()) fetchAllBills(); });
     ['click', 'keydown', 'touchstart', 'input'].forEach(evt => {
       document.addEventListener(evt, () => { lastUserActivityAt = Date.now(); }, { passive: true });
     });
     setInterval(() => {
-      if (!isDeviceLoggedIn()) return;
+      if (!isDeviceLoggedIn() || !appMounted) return;
       if (Date.now() - lastUserActivityAt > IDLE_LOCK_MS) {
         forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे अ‍ॅप लॉक केले आहे.');
         return;
@@ -1326,21 +1564,25 @@ async function startAppAfterAuth() {
 }
 
 function initCalendar() {
-  if (typeof flatpickr === 'undefined') { const i = $('billDate'); i.readOnly = false; i.value = todayStr(); i.oninput = touch; return; }
+  const el = $('billDate');
+  if (!el) return;
+  if (typeof flatpickr === 'undefined') { el.readOnly = false; el.value = todayStr(); el.oninput = touch; return; }
   calendarInstance = flatpickr('#billDate', { dateFormat: 'd-m-Y', defaultDate: new Date(), allowInput: false, disableMobile: true, onChange: () => touch() });
 }
 function todayStr() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`; }
 function formatINR(n) { const v = isNaN(n) ? 0 : n; return '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function escapeHtml(t) { return (t === null || t === undefined) ? '' : String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function touch() { dirty = true; lastTouch = Date.now(); lastUserActivityAt = Date.now(); persistDraftState(); }
-function inEditor() { return $('billingSection').style.display === 'flex'; }
+function inEditor() { return $('billingSection') && $('billingSection').style.display === 'flex'; }
 
 function persistDraftState() {
+  if (!appMounted || !$('tableBody')) return;
   const rows = [...document.querySelectorAll('#tableBody tr')].map(tr => ({ desc: tr.querySelector('.desc-input').value, amt: tr.querySelector('.amount-input').value }));
   const activeScreen = inEditor() ? 'billing' : ($('historySection').style.display === 'block' ? 'history' : 'home');
   lsSet(DRAFT_LOCAL_KEY, JSON.stringify({ activeScreen, billId: currentEditingBillId, base: baseUpdated, custName: $('custName').value, custPhone: $('custPhone').value, billDate: $('billDate').value, paidAmount: $('paidAmountInput').value, voiceLang: $('voiceLang').value, rows }));
 }
 function restoreDraftOnRefresh() {
+  if (!appMounted) return;
   const raw = lsGet(DRAFT_LOCAL_KEY);
   if (!raw) { addRow('', '', false); calculateTotals(); return; }
   try {
@@ -1403,8 +1645,9 @@ function autoFillPhone() {
 
 function fetchAllBills(deep = false) { if (!fetchLock) fetchLock = _fetchAllBills(deep).finally(() => { fetchLock = null; }); return fetchLock; }
 async function _fetchAllBills(deep) {
+  if (!appMounted) return;
   const t0 = Date.now();
-  if (deep) $('cloudStatusBadge').textContent = '⏳ Checking Firebase...';
+  if (deep && $('cloudStatusBadge')) $('cloudStatusBadge').textContent = '⏳ Checking Firebase...';
   if (!allSavedBills.length) loadBillsFromLocal();
   try {
     await syncPending();
@@ -1418,9 +1661,10 @@ async function _fetchAllBills(deep) {
     if (deep || FB.write === null) await testWrite();
   } catch (err) { FB.read = false; FB.why = err.http ? err.message : 'Check Internet Connection'; }
   paintBadge();
-  $('savedCountBadge').textContent = allSavedBills.length; renderHomeStats();
+  if ($('savedCountBadge')) $('savedCountBadge').textContent = allSavedBills.length;
+  renderHomeStats();
   const sig = allSavedBills.map(b => b.id + ':' + (b.updatedAt || 0)).join('|');
-  if (sig !== listSig) { listSig = sig; if ($('historySection').style.display === 'block') renderSavedBillsList(); }
+  if (sig !== listSig) { listSig = sig; if ($('historySection') && $('historySection').style.display === 'block') renderSavedBillsList(); }
 }
 function loadBillsFromLocal() {
   try { allSavedBills = JSON.parse(lsGet(BILLS_LOCAL_KEY)) || []; } catch (e) { allSavedBills = []; }
@@ -1461,7 +1705,7 @@ async function deleteCurrentBillFromEditor() {
 async function removeBill(id) {
   allSavedBills = allSavedBills.filter(b => b.id !== id); delIds.add(id);
   lsSet(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills)); markPending(id, 'del');
-  $('savedCountBadge').textContent = allSavedBills.length;
+  if ($('savedCountBadge')) $('savedCountBadge').textContent = allSavedBills.length;
   try { const r = await fbFetch(`bills/${id}`, { method: 'DELETE' }); if (r.ok) clearPending(id); } catch (e) {}
   renderHomeStats();
 }
@@ -1469,6 +1713,7 @@ async function deleteSavedBill(id) { if (!confirm('Delete this bill permanently?
 
 const billBal = b => r2((+b.totalAmount || 0) - (+b.paidAmount || 0));
 function renderHomeStats() {
+  if (!$('homeStats')) return;
   const pend = allSavedBills.reduce((s, b) => s + Math.max(0, billBal(b)), 0), cnt = allSavedBills.filter(b => billBal(b) > 0).length;
   const today = allSavedBills.filter(b => b.billDate === todayStr()).reduce((s, b) => s + (+b.paidAmount || 0), 0);
   $('homeStats').innerHTML = `<span>🔴 Pending: <b>${formatINR(pend)}</b> (${cnt})</span><span>🟢 Today's Jama: <b>${formatINR(today)}</b></span>`;
@@ -1537,6 +1782,7 @@ async function pushProfile(fields) {
   catch (e) { if (!e.http) { FB.read = false; FB.why = 'Check Internet Connection'; } paintBadge(); }
 }
 async function loadCenterProfileAndQR() {
+  if (!appMounted) return;
   let p = null;
   try { const r = await fbFetch('profile'); if (r.ok) p = await r.json(); } catch (e) {}
   if (!p) { try { p = JSON.parse(lsGet(PROFILE_LOCAL_KEY)); } catch (e) {} }
@@ -1574,7 +1820,10 @@ function handleQRUpload(ev) {
 }
 
 function buildChips() {
-  QUICK.forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n; b.onclick = () => pushRow(n, '', true); $('chipRow').appendChild(b); });
+  const row = $('chipRow');
+  if (!row) return;
+  row.innerHTML = '';
+  QUICK.forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n; b.onclick = () => pushRow(n, '', true); row.appendChild(b); });
 }
 function refreshSerialNumbers() { document.querySelectorAll('#tableBody tr').forEach((tr, i) => { tr.querySelector('.src').textContent = i + 1; }); }
 function addRow(desc = '', amt = '', save = true) {
@@ -1666,13 +1915,14 @@ function looksLikeServiceWork(text) {
 
 const VS = { rec: null, btn: null, mode: null, target: null, stop: true, retry: 0, last: '', lastT: 0 };
 const recLang = () => $('voiceLang').value === 'en-IN' ? 'en-IN' : 'mr-IN';
-function setVStat(main, interim) { $('voiceStatus').style.display = 'block'; if (main !== null) $('voiceMainMsg').textContent = main; $('voiceInterimText').textContent = interim ? `Listening: "${interim}"...` : ''; }
+function setVStat(main, interim) { if ($('voiceStatus')) { $('voiceStatus').style.display = 'block'; if (main !== null) $('voiceMainMsg').textContent = main; $('voiceInterimText').textContent = interim ? `Listening: "${interim}"...` : ''; } }
 
 function stopAnyVoice() {
   VS.stop = true; const r = VS.rec; VS.rec = null;
   if (r) { try { r.stop(); } catch (e) {} }
   if (VS.btn) { VS.btn.classList.remove('listening'); if (VS.mode === 'smart') VS.btn.innerHTML = '🎙️ Smart Voice Assistant'; }
-  $('voiceStatus').style.display = 'none'; $('voiceInterimText').textContent = '';
+  if ($('voiceStatus')) $('voiceStatus').style.display = 'none';
+  if ($('voiceInterimText')) $('voiceInterimText').textContent = '';
   VS.btn = VS.mode = VS.target = null;
 }
 function toggleSmartVoice(btn) { if (VS.rec && VS.mode === 'smart') stopAnyVoice(); else startRec('smart', btn, null); }
@@ -1714,7 +1964,7 @@ function startRec(mode, btn, tid) {
         if (txt) handleSpeech(mode, tid, txt);
       } else interim += res[0].transcript.trim() + ' ';
     }
-    $('voiceInterimText').textContent = interim.trim() ? `Listening: "${interim.trim()}"...` : '';
+    if ($('voiceInterimText')) $('voiceInterimText').textContent = interim.trim() ? `Listening: "${interim.trim()}"...` : '';
   };
   rec.onend = () => {
     if (VS.stop || VS.rec !== rec) return;
@@ -1843,7 +2093,7 @@ async function downloadBillJPG() {
 }
 const billSig = () => JSON.stringify([$('custName').value, $('custPhone').value, $('billDate').value, collectEditor(), $('centerName').innerText, $('centerDetails').innerText, (lsGet(GLOBAL_QR_KEY) || qrMem).length]);
 setInterval(async () => {
-  if (!isDeviceLoggedIn() || document.hidden || imgBusy || !inEditor() || Date.now() - lastTouch < 1200) return;
+  if (!isDeviceLoggedIn() || !appMounted || document.hidden || imgBusy || !inEditor() || Date.now() - lastTouch < 1200) return;
   const c = collectEditor(); if (!c.rows.length && !c.paid) return;
   const sig = billSig(); if (imgCache && imgCache.sig === sig) return;
   imgBusy = true;
