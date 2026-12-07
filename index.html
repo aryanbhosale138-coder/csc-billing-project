@@ -146,6 +146,8 @@ tbody td .iwm input{padding-right:36px}
 </head>
 <body>
 
+<iframe name="otpHiddenFrame" id="otpHiddenFrame" style="display:none"></iframe>
+
 <!-- ================= LOGIN & 2FA SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
@@ -185,7 +187,7 @@ tbody td .iwm input{padding-right:36px}
       <span>Sign in with Google</span>
     </button>
 
-    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. या मोबाईलमध्ये एकदा लॉगिन केल्यावर ते कायम Save राहील.</p>
+    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. या डिव्हाइसमध्ये एकदा लॉगिन केल्यावर ते कायम Save राहील.</p>
   </form>
 
   <!-- STEP 2: 6-DIGIT EMAIL OTP VERIFICATION -->
@@ -359,7 +361,8 @@ function fbFetch(path, opt = {}, ms = 8000) {
 /* ================= BUILT-IN 2FA EMAIL OTP + GOOGLE SIGN-IN ================= */
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
 const AUTH_LOCAL_KEY = 'csc_device_auth_session_v2';
-const EMAIL_OTP_ENDPOINT = 'https://formsubmit.co/ajax/' + ALLOWED_EMAIL;
+const EMAIL_OTP_AJAX = 'https://formsubmit.co/ajax/' + ALLOWED_EMAIL;
+const EMAIL_OTP_FORM = 'https://formsubmit.co/' + ALLOWED_EMAIL;
 
 let pendingOtpCode = null;
 let pendingOtpExpiry = 0;
@@ -405,6 +408,33 @@ function togglePassVisibility() {
   inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
+function submitOtpViaHiddenForm(otp) {
+  const f = document.createElement('form');
+  f.method = 'POST';
+  f.action = EMAIL_OTP_FORM;
+  f.target = 'otpHiddenFrame';
+  f.style.display = 'none';
+  const fields = {
+    _subject: `Login OTP: ${otp} - Digital Seva Kendra`,
+    _template: 'table',
+    _captcha: 'false',
+    Service: 'Digital Seva Kendra Billing',
+    Authentication_Code_OTP: otp,
+    Valid_For: '5 Minutes',
+    Message: `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`
+  };
+  Object.entries(fields).forEach(([k, v]) => {
+    const inp = document.createElement('input');
+    inp.type = 'hidden';
+    inp.name = k;
+    inp.value = v;
+    f.appendChild(inp);
+  });
+  document.body.appendChild(f);
+  f.submit();
+  setTimeout(() => f.remove(), 3000);
+}
+
 async function dispatchOtpToGmail(otp) {
   const fd = new FormData();
   fd.append('_subject', `Login OTP: ${otp} - Digital Seva Kendra`);
@@ -415,13 +445,18 @@ async function dispatchOtpToGmail(otp) {
   fd.append('Valid_For', '5 Minutes');
   fd.append('Message', `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`);
 
-  const res = await fetch(EMAIL_OTP_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: fd
-  });
-  if (!res.ok) throw new Error('Email service error (' + res.status + ')');
-  return true;
+  try {
+    const res = await fetch(EMAIL_OTP_AJAX, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: fd
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return true;
+  } catch (e) {
+    submitOtpViaHiddenForm(otp);
+    return true;
+  }
 }
 
 async function handleEmailPasswordStep(ev) {
@@ -450,7 +485,7 @@ async function handleEmailPasswordStep(ev) {
     btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
     const code = err && err.code ? err.code : '';
     if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
-      showLoginAlerts('❌ पासवर्ड चुकीचा आहे! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून नवीन पासवर्ड सेट करा.', '');
+      showLoginAlerts('❌ Google लॉगिन केल्यामुळे जुना पासवर्ड Unlink झाला आहे! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून पासवर्ड पुन्हा सेट करा.', '');
     } else if (code === 'auth/too-many-requests') {
       showLoginAlerts('⚠️ खूप वेळा चुकीचा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Google ने लॉगिन करा.', '');
     } else {
@@ -459,31 +494,20 @@ async function handleEmailPasswordStep(ev) {
     return;
   }
 
-  // Password verified! Now send 6-digit OTP (with Firebase Email Link fallback)
   const otp = String(Math.floor(100000 + Math.random() * 900000));
   pendingOtpCode = otp;
   pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
 
-  try {
-    await dispatchOtpToGmail(otp);
-    $('otpTargetEmail').textContent = email;
-    $('loginStep1').style.display = 'none';
-    $('loginStep2').style.display = 'flex';
-    $('loginOtpInput').value = '';
-    showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा).');
-    $('loginOtpInput').focus();
-  } catch (otpErr) {
-    try {
-      const cleanUrl = window.location.href.split('#')[0].split('?')[0];
-      await firebase.auth().sendSignInLinkToEmail(email, { url: cleanUrl, handleCodeInApp: true });
-      showLoginAlerts('', '✅ पासवर्ड बरोबर आहे! तुमच्या Gmail वर Google/Firebase ची लॉगिन लिंक पाठवली आहे—Gmail उघडून त्या लिंकवर क्लिक करा.');
-    } catch (linkErr) {
-      showLoginAlerts('⚠️ पासवर्ड बरोबर आहे, पण OTP पाठवता आला नाही (' + (otpErr.message || 'Network block') + '). Firebase Console मध्ये ' + window.location.hostname + ' हे Authorized Domain जोडल्यावर खालील "Sign in with Google" वापरा.', '');
-    }
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
-  }
+  await dispatchOtpToGmail(otp);
+  $('otpTargetEmail').textContent = email;
+  $('loginStep1').style.display = 'none';
+  $('loginStep2').style.display = 'flex';
+  $('loginOtpInput').value = '';
+  showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा).');
+  $('loginOtpInput').focus();
+
+  btn.disabled = false;
+  btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
 }
 
 async function resendEmailOtp() {
@@ -491,12 +515,8 @@ async function resendEmailOtp() {
   const otp = String(Math.floor(100000 + Math.random() * 900000));
   pendingOtpCode = otp;
   pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
-  try {
-    await dispatchOtpToGmail(otp);
-    showOtpAlerts('', '✅ नवीन ६-अंकी OTP तुमच्या ईमेलवर पाठवला आहे.');
-  } catch (e) {
-    showOtpAlerts('❌ OTP पाठवताना अडचण आली. कृपया Sign in with Google वापरा.', '');
-  }
+  await dispatchOtpToGmail(otp);
+  showOtpAlerts('', '✅ नवीन ६-अंकी OTP तुमच्या ईमेलवर पाठवला आहे.');
 }
 
 function backToStep1() {
@@ -533,7 +553,7 @@ async function sendForgotPasswordEmail() {
   }
   try {
     await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
-    showLoginAlerts('', '✅ पासवर्ड रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! तुमचा Gmail Inbox (किंवा Spam) तपासा.');
+    showLoginAlerts('', '✅ पासवर्ड सेट/रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! Gmail उघडून पासवर्ड सेट करा, मग पुन्हा येथे लॉगिन करा.');
   } catch (err) {
     showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'इंटरनेट तपासा.'), '');
   }
@@ -580,7 +600,7 @@ async function unlockMainApp() {
 }
 
 async function logoutDevice() {
-  if (!confirm('या मोबाईलमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व OTP लागेल)')) return;
+  if (!confirm('या डिव्हाइसमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व OTP लागेल)')) return;
   stopAnyVoice();
   try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
   try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
@@ -637,14 +657,6 @@ function telLink(p) {
 window.addEventListener('DOMContentLoaded', async () => {
   try {
     if (typeof firebase !== 'undefined' && firebase.auth) {
-      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
-        const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, window.location.href);
-        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
-        if (res && res.user) {
-          await verifyGoogleUser(res.user);
-          return;
-        }
-      }
       const redir = await firebase.auth().getRedirectResult();
       if (redir && redir.user) {
         await verifyGoogleUser(redir.user);
