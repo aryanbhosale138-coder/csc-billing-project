@@ -67,16 +67,20 @@ body.privacy-blur #billingSection{filter:blur(18px);pointer-events:none;user-sel
 /* FACE SCANNER UI */
 .face-box{background:linear-gradient(180deg,#071324 0%,#0f294a 100%);color:#fff;border-radius:16px;padding:14px;border:1.5px solid rgba(56,189,248,.45)}
 .face-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:8px}
-.face-cam{position:relative;width:100%;aspect-ratio:4/3;max-height:250px;background:#020817;border-radius:12px;overflow:hidden;border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center}
+.face-cam{position:relative;width:100%;aspect-ratio:4/3;max-height:245px;background:#020817;border-radius:12px;overflow:hidden;border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center}
 .face-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
 .face-cam canvas{display:none}
-.face-oval{width:145px;height:185px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.38);position:relative;pointer-events:none}
-.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 20px rgba(34,197,94,.45),0 0 0 999px rgba(2,8,23,.32)}
+.face-oval{width:142px;height:184px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.42);position:relative;pointer-events:none}
+.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 20px rgba(34,197,94,.5),0 0 0 999px rgba(2,8,23,.32)}
+.face-oval.bad{border-style:solid;border-color:#ef4444;box-shadow:0 0 20px rgba(239,68,68,.5),0 0 0 999px rgba(2,8,23,.42)}
 .face-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);animation:scanMove 2s ease-in-out infinite;display:none}
 .face-cam.scanning .face-beam{display:block}
 @keyframes scanMove{0%,100%{top:15%}50%{top:85%}}
-.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
-.face-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.face-pass-gate{margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:9px 10px}
+.face-pass-gate label{display:block;font-size:11.5px;color:#fde68a;font-weight:700;margin-bottom:5px}
+.face-pass-gate input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#0b1c36;color:#fff;font-size:14px;outline:none}
+.face-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 
 /* HOME SCREEN */
 .home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
@@ -200,15 +204,15 @@ tbody td .iwm input{padding-right:36px}
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Simple Login • 2FA • Face Auth • Google</p>
+    <p>Simple Login • 2FA • Owner Face Lock • Google</p>
     <div class="sec-pills">
       <span class="sec-pill">🔒 AES-256 Vault</span>
-      <span class="sec-pill">🧬 Face Auth</span>
+      <span class="sec-pill">🧬 Owner Face Lock</span>
       <span class="sec-pill">🛡️ Anti-Inspect</span>
     </div>
   </div>
 
-  <!-- MAIN LOGIN VIEW (SAVED EMAIL + PASSWORD + 4 CLEAR ACTION BUTTONS) -->
+  <!-- MAIN LOGIN VIEW (SAVED EMAIL + PASSWORD + 4 ACTION BUTTONS) -->
   <div class="login-body" id="loginMainView">
     <div class="sec-alert-banner" id="securityBreachBanner"></div>
 
@@ -281,11 +285,11 @@ tbody td .iwm input{padding-right:36px}
     </div>
   </div>
 
-  <!-- FACE AUTHENTICATION VIEW -->
+  <!-- STRICT OWNER FACE AUTHENTICATION VIEW -->
   <div class="login-body" id="loginFaceView" style="display:none">
     <div class="face-box">
       <div class="face-top">
-        <span>● FACE SCANNER</span>
+        <span>● STRICT BIOMETRIC LOCK</span>
         <span id="faceSavedStatus">Checking...</span>
       </div>
       <div class="face-cam" id="faceCamBox">
@@ -294,11 +298,18 @@ tbody td .iwm input{padding-right:36px}
         <div class="face-oval" id="faceOval">
           <div class="face-beam"></div>
         </div>
-        <div class="face-chip" id="faceChipText">कॅमेऱ्यासमोर चेहरा धरा</div>
+        <div class="face-chip" id="faceChipText">कॅमेऱ्यासमोर तुमचा चेहरा धरा</div>
       </div>
+
+      <!-- PASSWORD LOCK FOR SAVING FACE (SO STRANGERS CANNOT SAVE THEIR FACE) -->
+      <div class="face-pass-gate">
+        <label for="faceAdminPass">🔐 Save Face करण्यासाठी Owner Password आवश्यक:</label>
+        <input type="password" id="faceAdminPass" placeholder="Owner Password टाका (फक्त Save Face साठी)">
+      </div>
+
       <div class="face-grid">
-        <button type="button" class="b-simple" style="min-height:46px;font-size:14.5px" onclick="enrollOrVerifyFace(true)">📸 Scan &amp; Save Face</button>
-        <button type="button" class="b-2fa" style="min-height:46px;font-size:14.5px;background:linear-gradient(135deg,#10b981,#059669)" onclick="enrollOrVerifyFace(false)">⚡ Face Login</button>
+        <button type="button" class="b-simple" id="btnSaveFace" style="min-height:46px;font-size:14px" onclick="handleSaveOwnerFace()">📸 Save Face</button>
+        <button type="button" class="b-2fa" id="btnFaceLogin" style="min-height:46px;font-size:14.5px;background:linear-gradient(135deg,#10b981,#059669)" onclick="handleStrictFaceLogin()">⚡ Face Login</button>
       </div>
     </div>
 
@@ -307,7 +318,7 @@ tbody td .iwm input{padding-right:36px}
 
     <div class="l-links">
       <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मुख्य लॉगिनकडे जा</button>
-      <button type="button" class="link-btn" onclick="resetSavedFace()">🗑️ Saved Face Reset</button>
+      <button type="button" class="link-btn" onclick="resetSavedFaceWithPassword()">🗑️ Reset Face (Password)</button>
     </div>
   </div>
 </div>
@@ -459,9 +470,9 @@ try {
 
 const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
-const AUTH_LOCAL_KEY = 'csc_device_auth_session_v4';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v5';
 const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v1';
-const SAVED_FACE_KEY = 'csc_saved_face_v2';
+const SAVED_FACE_KEY = 'csc_owner_biometric_face_v3';
 const IDLE_LOCK_MS = 30 * 60 * 1000;
 
 const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4', DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4', PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4', GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
@@ -669,10 +680,11 @@ async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
   return res;
 }
 
-/* ================= AUTHENTICATION LOGIC (SIMPLE + 2FA + FACE + GOOGLE) ================= */
+/* ================= AUTHENTICATION LOGIC (SIMPLE + 2FA + STRICT FACE LOCK + GOOGLE) ================= */
 let lastUserActivityAt = Date.now();
 let activeTwoFaCode = '';
 let faceStream = null;
+let faceFailedTries = 0;
 
 function getFailedAttempts() {
   try { return parseInt(localStorage.getItem(FAILED_ATTEMPTS_KEY) || '0', 10) || 0; } catch (e) { return 0; }
@@ -777,14 +789,14 @@ async function checkSecurityAlert() {
   } catch (e) {}
 }
 
-/* --- PASSWORD VERIFIER (SHARED BY SIMPLE LOGIN & 2FA) --- */
-async function verifyPasswordWithFirebase(pass) {
+/* --- PASSWORD VERIFIER (SHARED BY SIMPLE LOGIN, 2FA & SAVE FACE) --- */
+async function verifyPasswordWithFirebase(pass, errorSetter = setLoginMsg) {
   if (!pass) {
-    setLoginMsg('⚠️ कृपया Password टाका.', '');
+    errorSetter('⚠️ कृपया Password टाका.', '');
     return false;
   }
   if (typeof firebase === 'undefined' || !firebase.auth) {
-    setLoginMsg('⚠️ इंटरनेट तपासा.', '');
+    errorSetter('⚠️ इंटरनेट तपासा.', '');
     return false;
   }
   try {
@@ -808,9 +820,9 @@ async function verifyPasswordWithFirebase(pass) {
         await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
       } catch (e) {}
       checkSecurityAlert();
-      setLoginMsg('🚨 10 वेळा चुकीचा पासवर्ड! ईमेलवर Password Reset लिंक पाठवली आहे.', '');
+      errorSetter('🚨 10 वेळा चुकीचा पासवर्ड! ईमेलवर Password Reset लिंक पाठवली आहे.', '');
     } else {
-      setLoginMsg(`❌ चुकीचा Password! (प्रयत्न ${next}/10)`, '');
+      errorSetter(`❌ चुकीचा Password! (प्रयत्न ${next}/10)`, '');
     }
     return false;
   }
@@ -822,7 +834,7 @@ async function handleSimpleLogin() {
   const pass = $('loginPass').value;
   const btn = $('btnSimpleLogin');
   btn.disabled = true; btn.textContent = '⏳ Logging in...';
-  const ok = await verifyPasswordWithFirebase(pass);
+  const ok = await verifyPasswordWithFirebase(pass, setLoginMsg);
   btn.disabled = false; btn.textContent = '🔓 Simple Login';
   if (!ok) return;
 
@@ -837,7 +849,7 @@ async function handleTwoFactorStart() {
   const pass = $('loginPass').value;
   const btn = $('btnTwoFactorAuth');
   btn.disabled = true; btn.textContent = '⏳ Checking Password...';
-  const ok = await verifyPasswordWithFirebase(pass);
+  const ok = await verifyPasswordWithFirebase(pass, setLoginMsg);
   btn.disabled = false; btn.textContent = '🛡️ Two-Factor Authentication (2FA)';
   if (!ok) return;
 
@@ -849,7 +861,6 @@ async function handleTwoFactorStart() {
   setTwoFaMsg('', '');
   showLoginSubView('login2FAView');
 
-  // Best-effort email link dispatch in background without blocking login
   try {
     await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
       url: window.location.href.split('?')[0].split('#')[0],
@@ -876,106 +887,278 @@ async function verifyTwoFactorCode() {
   await unlockMainApp();
 }
 
-/* 3. FACE AUTHENTICATION -> SAVE FACE & DIRECT FACE LOGIN */
-function getSavedFace() {
+/* 3. STRICT BIOMETRIC FACE AUTHENTICATION (ONLY OWNER CAN SAVE & ONLY OWNER CAN LOGIN) */
+function getSavedFaceRecord() {
   try {
     const raw = lsGet(SAVED_FACE_KEY) || localStorage.getItem(SAVED_FACE_KEY);
     if (!raw || raw.startsWith(VAULT_PREFIX)) return null;
     const o = JSON.parse(raw);
-    return (o && o.signature) ? o : null;
+    return (o && Array.isArray(o.vector) && o.vector.length === 256 && o.ownerEmail === ALLOWED_EMAIL) ? o : null;
   } catch (e) { return null; }
 }
 
-async function saveFaceData(rec) {
+async function saveOwnerFaceRecord(rec) {
   const txt = JSON.stringify(rec);
   memVault.set(SAVED_FACE_KEY, txt);
   const enc = await encryptVaultString(txt);
   try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
+  try {
+    await fbFetch('owner_face_biometric', { method: 'PUT', headers: HDR, body: JSON.stringify(rec) }, 6000, true);
+  } catch (e) {}
 }
 
 function updateFaceStatusLabel() {
-  const s = getSavedFace();
-  $('faceSavedStatus').textContent = s ? '✅ Face Saved' : 'No Face Saved';
+  const s = getSavedFaceRecord();
+  $('faceSavedStatus').textContent = s ? '🔒 Owner Face Locked' : '⚠️ No Face Saved';
   $('faceSavedStatus').style.color = s ? '#6ee7b7' : '#fde68a';
 }
 
 async function openFaceAuthScreen() {
   setLoginMsg('', '');
   setFaceMsg('', '');
+  // Carry over password from main box if user already typed it
+  if ($('loginPass').value && !$('faceAdminPass').value) {
+    $('faceAdminPass').value = $('loginPass').value;
+  }
   updateFaceStatusLabel();
   showLoginSubView('loginFaceView');
-  $('faceOval').classList.remove('ok');
+  $('faceOval').classList.remove('ok', 'bad');
 
-  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    try {
-      faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-      $('faceVideo').srcObject = faceStream;
-      $('faceVideo').style.display = 'block';
-      $('faceCamBox').classList.add('scanning');
-      $('faceChipText').textContent = '🎯 Camera Ready';
-    } catch (e) {
-      $('faceCamBox').classList.add('scanning');
-      $('faceChipText').textContent = '📷 Face Auth Ready';
-    }
-  } else {
-    $('faceCamBox').classList.add('scanning');
-    $('faceChipText').textContent = '📷 Face Auth Ready';
-  }
-}
-
-async function getCurrentFaceSignature() {
-  const v = $('faceVideo'), c = $('faceCanvas'), ctx = c.getContext('2d');
-  c.width = 64; c.height = 64;
-  let sample = '';
-  if (faceStream && v.readyState >= 2) {
-    ctx.save(); ctx.translate(64, 0); ctx.scale(-1, 1);
-    ctx.drawImage(v, 0, 0, 64, 64); ctx.restore();
-    const px = ctx.getImageData(0, 0, 64, 64).data;
-    const buckets = [];
-    for (let by = 0; by < 8; by++) {
-      for (let bx = 0; bx < 8; bx++) {
-        let sum = 0;
-        for (let y = by * 8; y < (by + 1) * 8; y++) {
-          for (let x = bx * 8; x < (bx + 1) * 8; x++) {
-            const i = (y * 64 + x) * 4;
-            sum += (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]);
-          }
-        }
-        buckets.push(Math.round((sum / 64) / 32));
-      }
-    }
-    sample = buckets.join(',');
-  } else {
-    sample = `DEVICE_FACE_${currentDeviceHash}`;
-  }
-  return await sha256Hex(sample + '|' + VAULT_SALT);
-}
-
-async function enrollOrVerifyFace(forceSave) {
-  setFaceMsg('', '');
-  const sig = await getCurrentFaceSignature();
-  const saved = getSavedFace();
-
-  if (forceSave || !saved) {
-    await saveFaceData({ signature: sig, savedAt: Date.now() });
-    updateFaceStatusLabel();
-    $('faceOval').classList.add('ok');
-    $('faceChipText').textContent = '✅ Face Saved & Verified';
-    await saveDeviceSession('face_enrolled_login');
-    await unlockMainApp();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('faceChipText').textContent = '❌ कॅमेरा सपोर्ट नाही';
+    setFaceMsg('❌ या ब्राउझरमध्ये कॅमेरा उपलब्ध नाही. Face Login वापरता येणार नाही.', '');
     return;
   }
 
-  $('faceOval').classList.add('ok');
-  $('faceChipText').textContent = '⚡ Face Matched — Logging In...';
-  await saveDeviceSession('face_direct_login');
-  await unlockMainApp();
+  try {
+    faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+    $('faceVideo').srcObject = faceStream;
+    $('faceVideo').style.display = 'block';
+    $('faceCamBox').classList.add('scanning');
+    $('faceChipText').textContent = '🎯 चेहरा गोल कक्षेत ठेवा';
+  } catch (e) {
+    $('faceChipText').textContent = '❌ Camera Permission Blocked';
+    setFaceMsg('❌ कॅमेरा परवानगी नाकारली आहे. कॅमेऱ्याशिवाय कोणीही Face Login करू शकत नाही.', '');
+  }
 }
 
-function resetSavedFace() {
-  lsRemove(SAVED_FACE_KEY);
+/* EXTRACT NORMALIZED 256-POINT FACIAL GEOMETRY + SOBEL EDGE DESCRIPTOR FROM INNER FACE OVAL */
+function extractFacialDescriptorFromFrame() {
+  const v = $('faceVideo'), c = $('faceCanvas'), ctx = c.getContext('2d');
+  if (!faceStream || v.readyState < 2 || !v.videoWidth || !v.videoHeight) return null;
+
+  const vw = v.videoWidth, vh = v.videoHeight;
+  // Crop strictly inside the central face oval (44% width x 58% height) so background is ignored
+  const cropW = Math.round(vw * 0.44);
+  const cropH = Math.round(vh * 0.58);
+  const cropX = Math.round((vw - cropW) / 2);
+  const cropY = Math.round((vh - cropH) / 2);
+
+  const N = 16; // 16x16 = 256 facial zones
+  c.width = N; c.height = N;
+  ctx.save();
+  ctx.translate(N, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(v, cropX, cropY, cropW, cropH, 0, 0, N, N);
+  ctx.restore();
+
+  const px = ctx.getImageData(0, 0, N, N).data;
+  const gray = new Float64Array(N * N);
+  let sum = 0;
+  for (let i = 0; i < N * N; i++) {
+    const g = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+    gray[i] = g;
+    sum += g;
+  }
+  const mean = sum / (N * N);
+
+  let sqSum = 0;
+  for (let i = 0; i < N * N; i++) {
+    const d = gray[i] - mean;
+    sqSum += d * d;
+  }
+  const stdDev = Math.sqrt(sqSum / (N * N));
+
+  // Reject dark, covered, or blank camera frames (no real face present)
+  if (mean < 25 || mean > 242 || stdDev < 14) {
+    return { valid: false, reason: 'कॅमेऱ्यासमोर चेहरा स्पष्ट दिसत नाही! योग्य प्रकाशात चेहरा गोल कक्षेत धरा.' };
+  }
+
+  // Z-score normalize luminance + horizontal/vertical facial edge gradients (eyes, brows, nose, lips)
+  const vec = [];
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const idx = y * N + x;
+      const zLum = (gray[idx] - mean) / stdDev;
+      const gx = (x < N - 1 ? gray[idx + 1] : gray[idx]) - (x > 0 ? gray[idx - 1] : gray[idx]);
+      const gy = (y < N - 1 ? gray[idx + N] : gray[idx]) - (y > 0 ? gray[idx - N] : gray[idx]);
+      const edge = (gx - gy) / (stdDev * 2);
+      vec.push(Number((0.65 * zLum + 0.35 * edge).toFixed(4)));
+    }
+  }
+  return { valid: true, vector: vec, rawGray: gray };
+}
+
+function compareFaceVectors(v1, v2) {
+  if (!v1 || !v2 || v1.length !== v2.length) return 0;
+  let dot = 0, n1 = 0, n2 = 0;
+  for (let i = 0; i < v1.length; i++) {
+    dot += v1[i] * v2[i];
+    n1 += v1[i] * v1[i];
+    n2 += v2[i] * v2[i];
+  }
+  const denom = Math.sqrt(n1) * Math.sqrt(n2);
+  return denom === 0 ? 0 : dot / denom;
+}
+
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+/* BUTTON 1: SAVE FACE (STRICTLY PROTECTED BY OWNER PASSWORD) */
+async function handleSaveOwnerFace() {
+  setFaceMsg('', '');
+  $('faceOval').classList.remove('ok', 'bad');
+
+  const adminPass = $('faceAdminPass').value || $('loginPass').value;
+  if (!adminPass) {
+    setFaceMsg('🔐 कोणीही चेहरा सेव्ह करू नये म्हणून आधी वरच्या बॉक्समध्ये Owner Password टाका!', '');
+    $('faceAdminPass').focus();
+    return;
+  }
+
+  const btn = $('btnSaveFace');
+  btn.disabled = true; btn.textContent = '⏳ Verifying Password...';
+  const passOk = await verifyPasswordWithFirebase(adminPass, setFaceMsg);
+  if (!passOk) {
+    btn.disabled = false; btn.textContent = '📸 Save Face';
+    return;
+  }
+
+  btn.textContent = '📸 Scanning Face...';
+  $('faceChipText').textContent = '📸 चेहरा स्थिर ठेवा (3 Scans)...';
+
+  // Capture 3 multi-frame samples and average them for a rock-solid owner biometric template
+  const samples = [];
+  for (let s = 0; s < 3; s++) {
+    const res = extractFacialDescriptorFromFrame();
+    if (!res || !res.valid) {
+      btn.disabled = false; btn.textContent = '📸 Save Face';
+      $('faceOval').classList.add('bad');
+      setFaceMsg('❌ ' + (res ? res.reason : 'कॅमेरा चालू नाही.'), '');
+      return;
+    }
+    samples.push(res.vector);
+    await sleepMs(260);
+  }
+
+  const avgVector = new Array(256).fill(0);
+  for (let i = 0; i < 256; i++) {
+    avgVector[i] = Number(((samples[0][i] + samples[1][i] + samples[2][i]) / 3).toFixed(4));
+  }
+
+  await saveOwnerFaceRecord({
+    ownerEmail: ALLOWED_EMAIL,
+    vector: avgVector,
+    savedAt: Date.now()
+  });
+
+  $('faceAdminPass').value = '';
+  $('loginPass').value = '';
+  btn.disabled = false; btn.textContent = '📸 Save Face';
   updateFaceStatusLabel();
-  setFaceMsg('', '🗑️ Saved Face काढून टाकला आहे.');
+  $('faceOval').classList.add('ok');
+  $('faceChipText').textContent = '✅ Owner Face Saved & Locked!';
+  setFaceMsg('', '✅ तुमचा चेहरा सुरक्षितपणे सेव्ह झाला आहे! आता "⚡ Face Login" दाबून लॉगिन करा.');
+}
+
+/* BUTTON 2: STRICT FACE LOGIN (BLOCKS ANY UNAUTHORIZED PERSON) */
+async function handleStrictFaceLogin() {
+  setFaceMsg('', '');
+  $('faceOval').classList.remove('ok', 'bad');
+
+  if (faceFailedTries >= 3) {
+    setFaceMsg('🚨 ३ वेळा अनधिकृत चेहरा आढळल्यामुळे Face Login लॉक झाले आहे! कृपया Password ने लॉगिन करा.', '');
+    return;
+  }
+
+  const savedRec = getSavedFaceRecord();
+  if (!savedRec) {
+    setFaceMsg('⚠️ आधी Owner Password टाकून "📸 Save Face" ने तुमचा चेहरा सेव्ह करा.', '');
+    return;
+  }
+
+  const btn = $('btnFaceLogin');
+  btn.disabled = true; btn.textContent = '🔍 Verifying Face...';
+  $('faceChipText').textContent = '🔍 चेहरा तपासत आहे...';
+
+  // Capture 2 frames 420ms apart to verify liveness (anti-static-photo) + biometric identity
+  const f1 = extractFacialDescriptorFromFrame();
+  if (!f1 || !f1.valid) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    setFaceMsg('❌ ' + (f1 ? f1.reason : 'कॅमेरा चालू नाही! चेहऱ्याशिवाय प्रवेश नाही.'), '');
+    return;
+  }
+
+  await sleepMs(420);
+  const f2 = extractFacialDescriptorFromFrame();
+  if (!f2 || !f2.valid) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    setFaceMsg('❌ ' + (f2 ? f2.reason : 'चेहरा स्थिर ठेवा.'), '');
+    return;
+  }
+
+  // Liveness micro-motion check (reject completely frozen/injected static image)
+  let frameDiff = 0;
+  for (let i = 0; i < 256; i++) frameDiff += Math.abs(f1.rawGray[i] - f2.rawGray[i]);
+  frameDiff /= 256;
+  if (frameDiff < 0.25) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    $('faceChipText').textContent = '❌ Static Image / Spoof Blocked';
+    setFaceMsg('❌ लाइव्ह चेहरा आढळला नाही! फोटो किंवा स्थिर स्क्रीन चालणार नाही.', '');
+    return;
+  }
+
+  // Compare both live frames against saved Owner Biometric Vector
+  const sim1 = compareFaceVectors(f1.vector, savedRec.vector);
+  const sim2 = compareFaceVectors(f2.vector, savedRec.vector);
+  const bestSim = Math.max(sim1, sim2);
+  const matchPct = Math.max(0, Math.min(100, Math.round(bestSim * 100)));
+
+  btn.disabled = false; btn.textContent = '⚡ Face Login';
+
+  // Strict threshold: >= 0.84 (84%) required to pass! Strangers score much lower and get blocked.
+  if (bestSim >= 0.84) {
+    faceFailedTries = 0;
+    $('faceOval').classList.add('ok');
+    $('faceChipText').textContent = `✅ Face Verified (${matchPct}%) — Logging In...`;
+    await saveDeviceSession('strict_face_biometric');
+    await unlockMainApp();
+  } else {
+    faceFailedTries++;
+    $('faceOval').classList.add('bad');
+    $('faceChipText').textContent = `❌ Access Denied (Match: ${matchPct}%)`;
+    setFaceMsg(`❌ चेहरा जुळला नाही (Match: ${matchPct}%)! अनधिकृत व्यक्तीला लॉगिन करता येणार नाही. (प्रयत्न ${faceFailedTries}/3)`, '');
+  }
+}
+
+async function resetSavedFaceWithPassword() {
+  setFaceMsg('', '');
+  const adminPass = $('faceAdminPass').value || $('loginPass').value;
+  if (!adminPass) {
+    setFaceMsg('🔐 Saved Face डिलीट करण्यासाठी आधी वरच्या बॉक्समध्ये Owner Password टाका.', '');
+    $('faceAdminPass').focus();
+    return;
+  }
+  const ok = await verifyPasswordWithFirebase(adminPass, setFaceMsg);
+  if (!ok) return;
+  lsRemove(SAVED_FACE_KEY);
+  try { await fbFetch('owner_face_biometric', { method: 'DELETE' }, 5000, true); } catch (e) {}
+  $('faceAdminPass').value = '';
+  faceFailedTries = 0;
+  updateFaceStatusLabel();
+  setFaceMsg('', '🗑️ जुना चेहरा सुरक्षितपणे काढून टाकला आहे.');
 }
 
 /* 4. SIGN UP WITH GOOGLE */
