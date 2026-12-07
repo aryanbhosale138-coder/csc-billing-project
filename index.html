@@ -12,25 +12,35 @@
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
 <style>
 :root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-width:980px}
 
-/* LOGIN SCREEN */
-.login-wrap{width:100%;max-width:460px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:48px;border:1px solid var(--bd);display:none}
-.login-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:30px 26px;text-align:center}
-.login-h .lock-ico{font-size:38px;margin-bottom:8px;display:block}
-.login-h h1{font-size:23px;color:var(--gold);margin-bottom:5px}
+/* LOGIN & 2FA SCREEN */
+.login-wrap{width:100%;max-width:480px;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(15,41,74,.16);overflow:hidden;margin-top:34px;border:1px solid var(--bd);display:none}
+.login-h{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 26px;text-align:center}
+.login-h .lock-ico{font-size:38px;margin-bottom:6px;display:block}
+.login-h h1{font-size:23px;color:var(--gold);margin-bottom:4px}
 .login-h p{font-size:13.5px;color:#e2e8f0}
-.login-body{padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.login-body{padding:26px;display:flex;flex-direction:column;gap:15px}
 .lfield label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
 .lfield-box{position:relative;display:flex;align-items:center}
-.lfield input{width:100%;padding:13px 44px 13px 14px;border:1.5px solid var(--bd);border-radius:9px;font-size:16px;outline:none;transition:border-color .2s}
+.lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:9px;font-size:16px;outline:none;transition:border-color .2s}
 .lfield input:focus{border-color:var(--blue)}
+.otp-input{text-align:center;letter-spacing:8px;font-size:24px!important;font-weight:800;color:var(--navy);padding:12px!important}
 .eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
-.login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center}
+.l-links{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px}
+.login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.45}
+.login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.45}
+.divider{display:flex;align-items:center;text-align:center;color:var(--mut);font-size:12.5px;font-weight:700;margin:2px 0}
+.divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--bd)}
+.divider:not(:empty)::before{margin-right:10px}.divider:not(:empty)::after{margin-left:10px}
+.b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:13px 16px;min-height:52px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.b-google:hover{background:#f8fafc;border-color:#94a3b8}
 .login-note{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
 
 .home{width:100%;max-width:580px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(15,41,74,.12);overflow:hidden;margin-top:24px;border:1px solid var(--bd);text-align:center;display:none}
@@ -41,7 +51,7 @@ body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-directi
 .sync{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);color:#a7f3d0}
 #homeStats{margin-top:14px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}
 .hbtns{padding:28px 24px;display:flex;flex-direction:column;gap:16px}
-.big{padding:18px;min-height:58px;border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.big{padding:16px;min-height:54px;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .b-new{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}.b-old{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:none}
 .top{background:var(--navy);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -136,30 +146,66 @@ tbody td .iwm input{padding-right:36px}
 </head>
 <body>
 
-<!-- ================= LOGIN SCREEN ================= -->
+<!-- ================= LOGIN & 2FA SCREEN ================= -->
 <div class="login-wrap" id="loginSection">
   <div class="login-h">
     <span class="lock-ico">🔐</span>
     <h1>Digital Seva Kendra</h1>
-    <p>Customer Bill / Statement • Admin Login</p>
+    <p>Admin Security Login • Two-Factor Authentication</p>
   </div>
-  <form class="login-body" onsubmit="handleLoginSubmit(event)">
+
+  <!-- STEP 1: EMAIL + PASSWORD OR GOOGLE SIGN-IN -->
+  <form class="login-body" id="loginStep1" onsubmit="handleEmailPasswordStep(event)">
     <div class="lfield">
-      <label for="loginUser">Login ID</label>
+      <label for="loginEmail">Email ID</label>
       <div class="lfield-box">
-        <input type="text" id="loginUser" placeholder="Enter Login ID" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
+        <input type="email" id="loginEmail" value="aryanbhosale138@gmail.com" placeholder="Enter your Email ID" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" required>
       </div>
     </div>
     <div class="lfield">
       <label for="loginPass">Password</label>
       <div class="lfield-box">
-        <input type="password" id="loginPass" placeholder="Enter Password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" required>
+        <input type="password" id="loginPass" placeholder="Enter Password" autocomplete="current-password" required>
         <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="Show / Hide Password">👁️</button>
       </div>
     </div>
-    <div class="login-err" id="loginErrorMsg">❌ चुकीचा Login ID किंवा Password! पुन्हा तपासा.</div>
-    <button type="submit" class="big b-new" style="width:100%">🔓 Login करा</button>
-    <p class="login-note">या मोबाईल/ब्राउझरमध्ये एकदा लॉगिन केल्यावर ते कायम Save राहील.</p>
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="sendForgotPasswordEmail()">🔑 Forgot Password? (ईमेलवर पासवर्ड रिसेट करा)</button>
+    </div>
+
+    <div class="login-err" id="loginErrorMsg"></div>
+    <div class="login-ok" id="loginInfoMsg"></div>
+
+    <button type="submit" class="big b-new" id="btnSendOtp" style="width:100%">📩 पुढे जा (Email वर OTP पाठवा)</button>
+
+    <div class="divider">किंवा (OR)</div>
+
+    <button type="button" class="b-google" onclick="handleGoogleSignIn()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>Sign in with Google</span>
+    </button>
+
+    <p class="login-note">फक्त <strong>aryanbhosale138@gmail.com</strong> लाच प्रवेश आहे. या मोबाईलमध्ये एकदा लॉगिन केल्यावर ते कायम Save राहील.</p>
+  </form>
+
+  <!-- STEP 2: 6-DIGIT EMAIL OTP VERIFICATION -->
+  <form class="login-body" id="loginStep2" style="display:none" onsubmit="handleVerifyOtpStep(event)">
+    <div style="text-align:center;font-size:14px;color:var(--tx);line-height:1.5">
+      तुमच्या <strong id="otpTargetEmail">aryanbhosale138@gmail.com</strong> या ईमेलवर <strong>६-अंकी ऑथेंटिकेशन कोड (OTP)</strong> पाठवला आहे.
+    </div>
+    <div class="lfield">
+      <label for="loginOtpInput" style="text-align:center">6-Digit Authentication Code टाका</label>
+      <div class="lfield-box">
+        <input type="text" id="loginOtpInput" class="otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+      </div>
+    </div>
+    <div class="login-err" id="otpErrorMsg"></div>
+    <div class="login-ok" id="otpInfoMsg"></div>
+    <button type="submit" class="big b-save" style="width:100%">✅ Verify &amp; Login करा</button>
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="backToStep1()">⬅️ मागे जा</button>
+      <button type="button" class="link-btn" onclick="resendEmailOtp()">🔄 पुन्हा OTP पाठवा</button>
+    </div>
   </form>
 </div>
 
@@ -274,57 +320,7 @@ tbody td .iwm input{padding-right:36px}
 </div>
 
 <script>
-/* ================= AUTHENTICATION (Device-Specific Persistent Login) ================= */
-const AUTH_LOCAL_KEY = 'csc_device_auth_session_v1';
-const VALID_LOGIN_ID = 'aryan';
-const VALID_LOGIN_PASS = 'aryan@123';
-
-function isDeviceLoggedIn() {
-  try {
-    const raw = localStorage.getItem(AUTH_LOCAL_KEY);
-    if (!raw) return false;
-    const data = JSON.parse(raw);
-    return data && data.loggedIn === true && data.user === VALID_LOGIN_ID;
-  } catch (e) { return false; }
-}
-
-function togglePassVisibility() {
-  const inp = document.getElementById('loginPass');
-  inp.type = inp.type === 'password' ? 'text' : 'password';
-}
-
-async function handleLoginSubmit(ev) {
-  ev.preventDefault();
-  const uid = document.getElementById('loginUser').value.trim();
-  const pwd = document.getElementById('loginPass').value.trim();
-  const err = document.getElementById('loginErrorMsg');
-
-  if (uid === VALID_LOGIN_ID && pwd === VALID_LOGIN_PASS) {
-    err.style.display = 'none';
-    try {
-      localStorage.setItem(AUTH_LOCAL_KEY, JSON.stringify({ loggedIn: true, user: VALID_LOGIN_ID, loginAt: Date.now() }));
-    } catch (e) {}
-    document.getElementById('loginUser').value = '';
-    document.getElementById('loginPass').value = '';
-    document.getElementById('loginSection').style.display = 'none';
-    document.getElementById('homeSection').style.display = 'block';
-    await startAppAfterAuth();
-  } else {
-    err.style.display = 'block';
-  }
-}
-
-function logoutDevice() {
-  if (!confirm('या मोबाईलमधून Logout करायचे का? (पुन्हा उघडताना पासवर्ड लागेल)')) return;
-  stopAnyVoice();
-  try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
-  document.getElementById('homeSection').style.display = 'none';
-  document.getElementById('historySection').style.display = 'none';
-  document.getElementById('billingSection').style.display = 'none';
-  document.getElementById('loginSection').style.display = 'block';
-}
-
-/* ================= FIREBASE (unchanged: same project, same REST paths, same data shape) ================= */
+/* ================= FIREBASE INIT ================= */
 const firebaseConfig = {
   apiKey: "AIzaSyCeeSPkvK9QAzoMQZkKXG4S6hgn1EsxXJU",
   authDomain: "csc-bill-753d6.firebaseapp.com",
@@ -335,7 +331,16 @@ const firebaseConfig = {
   appId: "1:950747829933:web:2e943ee26ab10b913e1824",
   measurementId: "G-8M6LGQJJHE"
 };
-try { if (typeof firebase !== 'undefined') { firebase.initializeApp(firebaseConfig); if (typeof firebase.analytics === 'function') firebase.analytics(); } } catch (e) {}
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    if (typeof firebase.auth === 'function') {
+      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    }
+    if (typeof firebase.analytics === 'function') firebase.analytics();
+  }
+} catch (e) {}
+
 const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
 const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4', DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4', PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4', GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
 const DEFAULT_EN_TITLE = 'Customer Bill / Statement', DEFAULT_EN_SUBTITLE = 'Service & Documentation Expense Details • Digital Seva Kendra';
@@ -350,6 +355,231 @@ function fbFetch(path, opt = {}, ms = 8000) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   return fetch(`${FIREBASE_DB_URL}/${path}.json`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
 }
+
+/* ================= BUILT-IN 2FA EMAIL OTP + GOOGLE SIGN-IN ================= */
+const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v2';
+const EMAIL_OTP_ENDPOINT = 'https://formsubmit.co/ajax/' + ALLOWED_EMAIL;
+
+let pendingOtpCode = null;
+let pendingOtpExpiry = 0;
+
+function isDeviceLoggedIn() {
+  try {
+    const raw = localStorage.getItem(AUTH_LOCAL_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    return data && data.loggedIn === true && String(data.email || '').toLowerCase() === ALLOWED_EMAIL;
+  } catch (e) { return false; }
+}
+
+function saveDeviceSession(method) {
+  try {
+    localStorage.setItem(AUTH_LOCAL_KEY, JSON.stringify({
+      loggedIn: true,
+      email: ALLOWED_EMAIL,
+      method,
+      loginAt: Date.now()
+    }));
+  } catch (e) {}
+}
+
+function showLoginAlerts(errTxt, okTxt) {
+  const e1 = $('loginErrorMsg'), o1 = $('loginInfoMsg');
+  e1.style.display = errTxt ? 'block' : 'none';
+  e1.textContent = errTxt || '';
+  o1.style.display = okTxt ? 'block' : 'none';
+  o1.textContent = okTxt || '';
+}
+
+function showOtpAlerts(errTxt, okTxt) {
+  const e2 = $('otpErrorMsg'), o2 = $('otpInfoMsg');
+  e2.style.display = errTxt ? 'block' : 'none';
+  e2.textContent = errTxt || '';
+  o2.style.display = okTxt ? 'block' : 'none';
+  o2.textContent = okTxt || '';
+}
+
+function togglePassVisibility() {
+  const inp = $('loginPass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+async function dispatchOtpToGmail(otp) {
+  const res = await fetch(EMAIL_OTP_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      _subject: `Login OTP: ${otp} - Digital Seva Kendra`,
+      _template: 'table',
+      _captcha: 'false',
+      Service: 'Digital Seva Kendra Billing',
+      Authentication_Code_OTP: otp,
+      Valid_For: '5 Minutes',
+      Message: `तुमचा 2FA लॉगिन ऑथेंटिकेशन कोड (OTP): ${otp} आहे. हा कोड ५ मिनिटांसाठी वैध आहे.`
+    })
+  });
+  if (!res.ok) throw new Error('Email service error');
+  return true;
+}
+
+async function handleEmailPasswordStep(ev) {
+  ev.preventDefault();
+  showLoginAlerts('', '');
+  const email = $('loginEmail').value.trim().toLowerCase();
+  const pass = $('loginPass').value;
+
+  if (email !== ALLOWED_EMAIL) {
+    showLoginAlerts('❌ अनधिकृत ईमेल! फक्त aryanbhosale138@gmail.com लाच प्रवेश आहे.', '');
+    return;
+  }
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा आणि पेज पुन्हा रिफ्रेश करा.', '');
+    return;
+  }
+
+  const btn = $('btnSendOtp');
+  btn.disabled = true;
+  btn.textContent = '⏳ पासवर्ड तपासत आहे व OTP पाठवत आहे...';
+
+  try {
+    await firebase.auth().signInWithEmailAndPassword(email, pass);
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    pendingOtpCode = otp;
+    pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
+
+    await dispatchOtpToGmail(otp);
+
+    $('otpTargetEmail').textContent = email;
+    $('loginStep1').style.display = 'none';
+    $('loginStep2').style.display = 'flex';
+    $('loginOtpInput').value = '';
+    showOtpAlerts('', '✅ aryanbhosale138@gmail.com वर ६-अंकी OTP पाठवला आहे! (पहिल्यांदा वापरत असल्यास Gmail मध्ये "Activate" लिंक दिसेल ती दाबा, किंवा खाली Sign in with Google वापरा).');
+    $('loginOtpInput').focus();
+  } catch (err) {
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
+      showLoginAlerts('❌ पासवर्ड चुकीचा आहे किंवा सेट केलेला नाही! खालील "Forgot Password?" वर क्लिक करून ईमेलवरून नवीन पासवर्ड सेट करा.', '');
+    } else if (code === 'auth/too-many-requests') {
+      showLoginAlerts('⚠️ खूप वेळा चुकीचा प्रयत्न झाला आहे. काही मिनिटांनी पुन्हा प्रयत्न करा किंवा Google ने लॉगिन करा.', '');
+    } else {
+      showLoginAlerts('❌ लॉगिन त्रुटी: ' + (err.message || 'इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'), '');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📩 पुढे जा (Email वर OTP पाठवा)';
+  }
+}
+
+async function resendEmailOtp() {
+  showOtpAlerts('', '⏳ नवीन OTP पाठवत आहे...');
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  pendingOtpCode = otp;
+  pendingOtpExpiry = Date.now() + 5 * 60 * 1000;
+  try {
+    await dispatchOtpToGmail(otp);
+    showOtpAlerts('', '✅ नवीन ६-अंकी OTP तुमच्या ईमेलवर पाठवला आहे.');
+  } catch (e) {
+    showOtpAlerts('❌ OTP पाठवताना अडचण आली. इंटरनेट तपासा.', '');
+  }
+}
+
+function backToStep1() {
+  pendingOtpCode = null;
+  $('loginStep2').style.display = 'none';
+  $('loginStep1').style.display = 'flex';
+  showLoginAlerts('', '');
+}
+
+async function handleVerifyOtpStep(ev) {
+  ev.preventDefault();
+  const entered = $('loginOtpInput').value.trim();
+  if (!pendingOtpCode || Date.now() > pendingOtpExpiry) {
+    showOtpAlerts('❌ OTP ची वेळ संपली आहे. "पुन्हा OTP पाठवा" वर क्लिक करा.', '');
+    return;
+  }
+  if (entered !== pendingOtpCode) {
+    showOtpAlerts('❌ चुकीचा OTP कोड! ईमेलवरील ६-अंकी कोड पुन्हा तपासा.', '');
+    return;
+  }
+  pendingOtpCode = null;
+  saveDeviceSession('email_2fa');
+  $('loginPass').value = '';
+  $('loginOtpInput').value = '';
+  await unlockMainApp();
+}
+
+async function sendForgotPasswordEmail() {
+  showLoginAlerts('', '');
+  $('loginEmail').value = ALLOWED_EMAIL;
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा.', '');
+    return;
+  }
+  try {
+    await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
+    showLoginAlerts('', '✅ पासवर्ड रिसेट करण्याची लिंक aryanbhosale138@gmail.com वर पाठवली आहे! तुमचा Gmail Inbox (किंवा Spam) तपासा.');
+  } catch (err) {
+    showLoginAlerts('❌ रिसेट ईमेल पाठवता आला नाही: ' + (err.message || 'Firebase Console मध्ये Email/Password चालू आहे का ते तपासा.'), '');
+  }
+}
+
+async function handleGoogleSignIn() {
+  showLoginAlerts('', '');
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    showLoginAlerts('⚠️ इंटरनेट कनेक्शन तपासा.', '');
+    return;
+  }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ login_hint: ALLOWED_EMAIL, prompt: 'select_account' });
+  try {
+    const res = await firebase.auth().signInWithPopup(provider);
+    await verifyGoogleUser(res.user);
+  } catch (err) {
+    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+      firebase.auth().signInWithRedirect(provider);
+    } else if (err && err.code !== 'auth/popup-closed-by-user') {
+      showLoginAlerts('❌ Google लॉगिन अयशस्वी: ' + (err.message || 'पुन्हा प्रयत्न करा.'), '');
+    }
+  }
+}
+
+async function verifyGoogleUser(user) {
+  if (!user) return;
+  const email = String(user.email || '').toLowerCase();
+  if (email !== ALLOWED_EMAIL) {
+    await firebase.auth().signOut();
+    showLoginAlerts(`❌ हा ईमेल (${email}) अधिकृत नाही! फक्त aryanbhosale138@gmail.com निवडा.`, '');
+    return;
+  }
+  saveDeviceSession('google');
+  await unlockMainApp();
+}
+
+async function unlockMainApp() {
+  $('loginSection').style.display = 'none';
+  $('homeSection').style.display = 'block';
+  await startAppAfterAuth();
+}
+
+async function logoutDevice() {
+  if (!confirm('या मोबाईलमधून Logout करायचे का? (पुन्हा उघडताना लॉगिन व OTP लागेल)')) return;
+  stopAnyVoice();
+  try { localStorage.removeItem(AUTH_LOCAL_KEY); } catch (e) {}
+  try { if (typeof firebase !== 'undefined' && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
+  $('homeSection').style.display = 'none';
+  $('historySection').style.display = 'none';
+  $('billingSection').style.display = 'none';
+  $('loginStep2').style.display = 'none';
+  $('loginStep1').style.display = 'flex';
+  $('loginSection').style.display = 'block';
+  showLoginAlerts('', '');
+}
+
+/* ================= PENDING SYNC & HELPERS ================= */
 const getPending = () => { try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || {}; } catch (e) { return {}; } };
 const markPending = (id, op) => { const p = getPending(); p[id] = op; lsSet(PENDING_KEY, JSON.stringify(p)); };
 const clearPending = id => { const p = getPending(); delete p[id]; lsSet(PENDING_KEY, JSON.stringify(p)); };
@@ -391,6 +621,16 @@ function telLink(p) {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (typeof firebase !== 'undefined' && firebase.auth) {
+      const redir = await firebase.auth().getRedirectResult();
+      if (redir && redir.user) {
+        await verifyGoogleUser(redir.user);
+        return;
+      }
+    }
+  } catch (e) {}
+
   if (!isDeviceLoggedIn()) {
     $('loginSection').style.display = 'block';
     $('homeSection').style.display = 'none';
@@ -398,9 +638,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     $('billingSection').style.display = 'none';
     return;
   }
-  $('loginSection').style.display = 'none';
-  $('homeSection').style.display = 'block';
-  await startAppAfterAuth();
+  await unlockMainApp();
 });
 
 async function startAppAfterAuth() {
@@ -449,7 +687,7 @@ function restoreDraftOnRefresh() {
   } catch (e) { $('tableBody').innerHTML = ''; addRow('', '', false); calculateTotals(); }
 }
 
-/* ---------- navigation (asks before leaving an unsaved bill) ---------- */
+/* ---------- navigation ---------- */
 async function leaveEditor() {
   if (!dirty || !inEditor()) return;
   const c = collectEditor();
