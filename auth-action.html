@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authenticate - Digital Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+<main class="card">
+  <div class="head"><h1 id="title">🔐 Authenticate</h1><p id="subtitle">Digital Seva Kendra</p></div>
+  <div class="body">
+    <div class="msg err" id="err" role="alert"></div>
+    <div class="msg ok" id="ok" role="status"></div>
+    <form id="readyBox" hidden>
+      <p class="hint" id="countdown" style="text-align:center"></p>
+      <div id="newPassWrap" hidden><label for="newPass">नवीन Password</label><input type="password" id="newPass" minlength="6" autocomplete="new-password"></div>
+      <button class="btn green" id="goBtn">✅ Authenticate</button>
+      <button type="button" class="btn light" id="cancelBtn">Cancel</button>
+    </form>
+    <button type="button" class="btn light" id="againBtn" hidden>↩️ पुन्हा Authenticate</button>
+    <button type="button" class="btn blue" id="resendBtn" hidden>🔁 Reset Link (नवीन लिंक पाठवा)</button>
+    <a class="link" href="index.html" style="text-align:center">⬅️ Login पेज</a>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+(function () {
+  if (!FIREBASE_OK) { showSdkError(); return; }
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || (firebase.auth().isSignInWithEmailLink(location.href) ? 'signIn' : '');
+  const code = q.get('oobCode');
+  let ts = +q.get('ts') || 0;
+  try { if (!ts) ts = +new URL(q.get('continueUrl')).searchParams.get('ts') || 0; } catch (e) {}
+  const kind = mode === 'resetPassword' ? 'reset' : 'signin';
+  const say = (e = '', o = '') => { $('err').textContent = e; $('ok').textContent = o; };
+  // फक्त लिंकलाच 15 मिनिटे. ts नसेल किंवा भविष्यातील (>5 मिनिटे) असेल तर लिंक अवैध; थोडा clock फरक चालतो.
+  const left = () => {
+    if (!ts) return 0;
+    const age = Date.now() - ts;
+    return age < -300000 ? 0 : LINK_TTL_MS - Math.max(0, age);
+  };
+  let timer = null;
+
+  function view(state) {
+    clearInterval(timer);
+    $('readyBox').hidden = state !== 'ready';
+    $('againBtn').hidden = state !== 'cancelled';
+    $('resendBtn').hidden = state === 'ready' || state === 'done';
+  }
+  function expired() { view('expired'); say('⌛ लिंकची 15 मिनिटांची मुदत संपली आहे. नवीन लिंक मागा.'); }
+  function ready() {
+    if (left() <= 0) { expired(); return; }
+    say(); view('ready');
+    const tick = () => {
+      const ms = left();
+      if (ms <= 0) { expired(); return; }
+      $('countdown').textContent = `लिंक वैध: ${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+    };
+    tick(); timer = setInterval(tick, 1000);
+  }
+
+  $('cancelBtn').onclick = () => { view('cancelled'); say('Cancel केले. पुन्हा Authenticate करा किंवा नवीन लिंक मागा.'); };
+  $('againBtn').onclick = ready;
+  $('resendBtn').onclick = async () => {
+    $('resendBtn').disabled = true;
+    try { await sendAuthLink(kind); say('', '✅ नवीन लिंक Gmail वर पाठवली. ती उघडून Authenticate दाबा.'); }
+    catch (e) { say('❌ ' + authErrorText(e)); }
+    setTimeout(() => { $('resendBtn').disabled = false; }, 30000);
+  };
+  $('readyBox').onsubmit = async e => {
+    e.preventDefault();
+    if (left() <= 0) { expired(); return; }
+    $('goBtn').disabled = true; say();
+    try {
+      await persistenceReady;
+      if (kind === 'reset') {
+        const pass = $('newPass').value;
+        if (pass.length < 6) { say('Password किमान 6 अक्षरांचा ठेवा.'); $('goBtn').disabled = false; return; }
+        await firebase.auth().confirmPasswordReset(code, pass);
+        localStorage.removeItem('csc_failed_login_count_v2');
+        await faceRepass(pass).catch(() => {});   // Face पुन्हा सेव्ह न करता नवीन password लगेच अपडेट
+        try { await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, pass); }
+        catch (e2) { view('done'); say('', '✅ नवीन Password सेव्ह झाला. Login पेजवरून नवीन Password ने login करा.'); return; }
+      } else {
+        await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, location.href);
+      }
+      view('done'); say('', '✅ यशस्वी. Dashboard उघडत आहे...');
+      location.replace('dashboard.html');
+    } catch (err) {
+      $('goBtn').disabled = false;
+      if (err.code === 'auth/network-request-failed' || err.code === 'auth/weak-password') { say('❌ ' + authErrorText(err)); return; }
+      view('error'); say('❌ ' + authErrorText(err));
+    }
+  };
+
+  if (code && (mode === 'verifyEmail' || mode === 'recoverEmail' || mode === 'verifyAndChangeEmail')) {
+    $('title').textContent = '📧 Email Verification'; view('done');
+    firebase.auth().applyActionCode(code).then(() => say('', '✅ पूर्ण झाले. आता Login करा.')).catch(e => say('❌ ' + authErrorText(e)));
+  } else if (code && (mode === 'signIn' || mode === 'resetPassword')) {
+    if (kind === 'reset') { $('title').textContent = '🔑 Reset Password'; $('newPassWrap').hidden = false; $('goBtn').textContent = '✅ Save Password & Authenticate'; }
+    ready();
+  } else {
+    view('invalid'); say('ही लिंक अपूर्ण किंवा अवैध आहे.');
+  }
+})();
+</script>
+</body>
+</html>

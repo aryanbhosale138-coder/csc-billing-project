@@ -1,0 +1,160 @@
+/* Login पेज: Password, 2FA, Face, Google. प्रत्येक पद्धत स्वतंत्र. */
+'use strict';
+let totp = null;
+
+function msg(prefix, err = '', ok = '') { $(prefix + 'Err').textContent = err; $(prefix + 'Ok').textContent = ok; }
+function show(view) {
+  faceStop(); totp = null;
+  ['mainView', 'tfaView', 'faceView'].forEach(v => { $(v).hidden = v !== view; });
+  $('totpCodeForm').hidden = true; $('totpPassForm').hidden = false;
+  ['pass', 'totpPass', 'totpCode'].forEach(i => { $(i).value = ''; });
+  $('rescan').hidden = true;
+  msg('main'); msg('tfa'); msg('face');
+}
+let going = false;   // दोनदा navigation टाळतो (auth listener + Face login)
+const goDashboard = () => { if (going) return; going = true; location.replace('dashboard.html'); };
+
+/* ---- Password (वेगळी लॉक/एक्सपायरी नाही; ब्रूट-फोर्स रोखणे Firebase च्या too-many-requests वर) ---- */
+async function withPassword(password, action) {
+  if (!password) throw new Error('⚠️ Password टाका.');
+  try {
+    const out = await action();
+    localStorage.removeItem('csc_failed_login_count_v2');
+    return out;
+  } catch (e) {
+    if (!['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(e.code)) throw new Error('❌ ' + authErrorText(e));
+    const n = (+localStorage.getItem('csc_failed_login_count_v2') || 0) + 1;
+    localStorage.setItem('csc_failed_login_count_v2', n);
+    throw new Error('❌ चुकीचा Password.' + (n >= 3 ? ' Password विसरला असाल तर "Forgot Password", Email Link किंवा Google वापरा.' : ''));
+  }
+}
+$('passForm').onsubmit = e => {
+  e.preventDefault(); msg('main');
+  busy($('passBtn'), async () => {
+    try { await withPassword($('pass').value, async () => { await persistenceReady; await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, $('pass').value); }); }
+    catch (err) { msg('main', err.message); }
+  });
+};
+$('eye').onclick = () => { $('pass').type = $('pass').type === 'password' ? 'text' : 'password'; };
+$('forgotBtn').onclick = async () => {
+  const btn = $('forgotBtn'); msg('main'); btn.disabled = true;
+  try {
+    await sendAuthLink('reset');
+    msg('main', '', '✅ Reset लिंक Gmail वर पाठवली (15 मिनिटे वैध). Spam फोल्डरही तपासा.');
+    setTimeout(() => { btn.disabled = false; }, 30000);   // वारंवार ईमेल मर्यादा टाळण्यासाठी 30s थांबा
+  } catch (e) { btn.disabled = false; msg('main', '❌ ' + authErrorText(e)); }
+};
+
+/* ---- Google ---- */
+$('googleBtn').onclick = () => {
+  msg('main');
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ login_hint: ALLOWED_EMAIL, prompt: 'select_account' });
+  // popup थेट click मध्येच उघडावा लागतो, म्हणून आधी await नाही
+  firebase.auth().signInWithPopup(provider).then(async res => {
+    if (!isOwner(res.user)) { await firebase.auth().signOut(); msg('main', `❌ फक्त ${ALLOWED_EMAIL} ला प्रवेश आहे.`); }
+  }).catch(e => { if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e.code)) msg('main', '❌ ' + authErrorText(e)); });
+};
+
+/* ---- 2FA: Email link ---- */
+$('open2fa').onclick = () => show('tfaView');
+$('linkBtn').onclick = async () => {
+  const btn = $('linkBtn'); btn.disabled = true; msg('tfa');
+  try {
+    await sendAuthLink('signin');
+    msg('tfa', '', '✅ लिंक पाठवली. 15 मिनिटांत उघडून Authenticate दाबा.');
+    let left = 60;
+    const timer = setInterval(() => { btn.textContent = `Reset Link (${--left}s)`; if (left <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = '🔁 Reset Link (नवीन पाठवा)'; } }, 1000);
+  } catch (e) { btn.disabled = false; msg('tfa', '❌ ' + authErrorText(e)); }
+};
+
+/* ---- 2FA: Password + TOTP ---- */
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function base32ToBytes(s) {
+  let bits = 0, val = 0; const out = [];
+  for (const ch of s.toUpperCase().replace(/[^A-Z2-7]/g, '')) { val = ((val << 5) | B32.indexOf(ch)) & 0xffff; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } }
+  return new Uint8Array(out);
+}
+async function totpAt(secret, step) {
+  const buf = new DataView(new ArrayBuffer(8)); buf.setUint32(4, step);
+  const key = await crypto.subtle.importKey('raw', base32ToBytes(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const h = new Uint8Array(await crypto.subtle.sign('HMAC', key, buf.buffer)), o = h[19] & 15;
+  return String((((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3]) % 1e6).padStart(6, '0');
+}
+async function secretRequest(user, method, body) {
+  const url = `${firebaseConfig.databaseURL}/owner_security/totp_secret.json?auth=${encodeURIComponent(await user.getIdToken())}`;
+  return (await fbOk(await fetch(url, { method, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8000) }))).json();
+}
+async function startTotp(reset) {
+  msg('tfa');
+  const password = $('totpPass').value;
+  try {
+    const session = await withPassword(password, () => verifierSignIn(password));
+    let secret = reset ? null : await secretRequest(session.user, 'GET');
+    const isNew = !secret;
+    if (isNew) secret = [...crypto.getRandomValues(new Uint8Array(32))].map(b => B32[b % 32]).join('');
+    totp = { secret, isNew, password, session };
+    $('totpPassForm').hidden = true; $('totpCodeForm').hidden = false;
+    $('totpSetup').hidden = !isNew; $('totpKey').textContent = isNew ? secret : '';
+    $('totpCode').value = ''; $('totpCode').focus();
+  } catch (e) { msg('tfa', e.http ? `❌ Database ${e.message}. database.rules.json लावा.` : (e.message || authErrorText(e))); }
+}
+$('totpPassForm').onsubmit = e => { e.preventDefault(); busy(e.submitter, () => startTotp(false)); };
+$('totpReset').onclick = () => { if (confirm('जुनी Authenticator की काढून नवीन तयार करायची?')) busy($('totpReset'), () => startTotp(true)); };
+$('totpCodeForm').onsubmit = e => {
+  e.preventDefault();
+  busy(e.submitter, async () => {
+    if (!totp) return;
+    const code = $('totpCode').value.replace(/\D/g, ''), now = Math.floor(Date.now() / 30000);
+    const valid = await Promise.all([-1, 0, 1].map(d => totpAt(totp.secret, now + d)));
+    if (!valid.includes(code)) { msg('tfa', '❌ चुकीचा कोड. ताजा कोड टाका आणि फोनची वेळ Auto ठेवा.'); return; }
+    try {
+      if (totp.isNew) await secretRequest(totp.session.user, 'PUT', totp.secret); // कोड जुळल्यावरच की सेव्ह
+      await totp.session.signOut();
+      await persistenceReady;
+      await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, totp.password);
+    } catch (err) { msg('tfa', '❌ ' + (err.http ? err.message : authErrorText(err))); }
+  });
+};
+
+/* ---- Face Authentication: आपोआप scan, match >= 70% → Firebase sign-in यशस्वी झाल्यावरच प्रवेश ---- */
+const chip = t => { $('chip').textContent = t; };
+const isAuthErr = e => e && typeof e.code === 'string' && e.code.startsWith('auth/');
+faceCam.onLost = () => { chip(FM.stopped); $('rescan').hidden = false; msg('face', '❌ ' + FM.lost); };
+async function scanAndLogin() {
+  msg('face'); $('rescan').hidden = true;
+  try {
+    const saved = await faceLoad();
+    if (!saved || !saved.descriptors || !saved.password) { chip(saved ? FM.unreadable : FM.noSaved); return; }
+    const run = await faceStart($('video'), chip);
+    if (run === null) return;
+    const result = await faceVerify(run, saved, chip);
+    if (result === null) return;
+    faceStop();
+    if (result !== 'match') { chip(FM.stopped); $('rescan').hidden = false; msg('face', FM.noMatch); return; }
+    chip(FM.verified(faceVerify.lastPercent));
+    await persistenceReady;
+    if (!isOwner(firebase.auth().currentUser)) await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, saved.password);
+    goDashboard();
+  } catch (e) {
+    faceStop(); $('rescan').hidden = false; chip(FM.stopped);
+    msg('face', '❌ ' + (isAuthErr(e) ? authErrorText(e) + (['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(e.code) ? FM.reenroll : '') : e.message));
+  }
+}
+$('openFace').onclick = () => { show('faceView'); scanAndLogin(); };
+$('rescan').onclick = scanAndLogin;
+document.querySelectorAll('.back').forEach(b => { b.onclick = () => show('mainView'); });
+
+(function start() {
+  if (!FIREBASE_OK) { showSdkError(); return; }
+  // जुनी email link index.html वर आली तर योग्य पेजवर पाठवा
+  if (new URLSearchParams(location.search).has('oobCode')) { location.replace('auth-action.html' + location.search); return; }
+  $('email').value = ALLOWED_EMAIL;
+  let first = true;
+  firebase.auth().onAuthStateChanged(async user => {
+    if (user && !isOwner(user)) { await firebase.auth().signOut(); return; }
+    if (user) { goDashboard(); return; }
+    if (!first) return;
+    first = false; $('loginCard').hidden = false;
+  });
+})();

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Bills - Digital Seva Kendra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+:root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+
+body.privacy-blur{filter:blur(20px)}
+
+/* SAVED BILLS SCREEN */
+.hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:none}
+.top{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.sbar{padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
+.sbar input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;font-size:16px}
+.sbar select{padding:10px;border-radius:8px;border:1px solid var(--bd);font-size:15px}
+.slist{padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:74vh;overflow-y:auto;scrollbar-gutter:stable}
+.scard{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 165px 90px 84px 106px 48px;align-items:center;column-gap:8px;row-gap:10px}
+.scard .sinfo{min-width:0;padding-right:6px}
+.scard h3{font-size:16px;color:var(--navy);margin-bottom:4px;overflow-wrap:anywhere}.scard h3 small{font-size:12px;white-space:nowrap}
+.scard p{font-size:13px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+.scard .samt{font-size:15px;font-weight:800;text-align:right;white-space:nowrap;padding-right:6px}
+.btn{padding:11px 14px;min-height:46px;border:none;border-radius:9px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.scard .btn{width:100%;padding:10px 6px;min-height:42px;font-size:13.5px;white-space:nowrap}
+.scard .slot{display:block;min-height:1px}
+.b-back{background:#e2e8f0;color:var(--tx)}.b-save{background:var(--grn);color:#fff}.b-dng{background:#fee2e2;color:var(--red)}.b-pri{background:var(--navy);color:#fff}.b-wa{background:var(--wa);color:#fff}.b-call{background:#0284c7;color:#fff;text-decoration:none}
+
+@media (max-width: 720px) {
+  body{padding:10px}
+  .scard{grid-template-columns:1fr 1fr;gap:8px}
+  .scard .sinfo,.scard .samt{grid-column:1 / -1;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SAVED BILLS SCREEN ================= -->
+<div class="hist" id="historySection">
+  <div class="top">
+    <h2>📂 Saved Bills (<span id="savedTotalCount">0</span>)</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn b-save" onclick="window.location.href='create-bill.html?new=1'">➕ New Bill</button>
+      <button class="btn b-back" onclick="window.location.href='dashboard.html'">🏠 Home</button>
+    </div>
+  </div>
+  <div class="sbar">
+    <input type="text" id="searchSavedInput" placeholder="🔍 Search customer name, mobile number, or date..." oninput="renderSavedBillsList()">
+    <select id="statusFilter" onchange="renderSavedBillsList()">
+      <option value="all">All Bills</option>
+      <option value="pending">🔴 Pending (बाकी)</option>
+      <option value="paid">🟢 Fully Paid</option>
+    </select>
+  </div>
+  <p id="syncNote" style="padding:8px 20px;font-size:12.5px;color:var(--mut)"></p>
+  <div class="slist" id="savedBillsList"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let allSavedBills = [], fetching = false;
+
+function telLink(p) {
+  const d = String(p || '').replace(/\D/g, ''), n = d.length >= 10 ? '+91' + d.slice(-10) : (d.length >= 6 ? d : '');
+  return n ? `<a class="btn b-call" href="tel:${n}">📞 Call</a>` : '';
+}
+function renderSavedBillsList() {
+  $('savedTotalCount').textContent = allSavedBills.length;
+  const q = $('searchSavedInput').value.toLowerCase().trim(), f = $('statusFilter').value;
+  const list = allSavedBills.filter(b => {
+    const bl = billBal(b);
+    if (f === 'pending' && bl <= 0) return false;
+    if (f === 'paid' && bl > 0) return false;
+    return !q || String(b.custName || '').toLowerCase().includes(q) || String(b.custPhone || '').includes(q) || String(b.billDate || '').includes(q);
+  });
+  const box = $('savedBillsList'), keepTop = box.scrollTop;
+  if (!list.length) { box.innerHTML = '<p style="text-align:center;color:var(--mut);padding:28px">No saved bills found.</p>'; return; }
+  box.innerHTML = list.map(b => {
+    const bl = billBal(b), id = escapeHtml(b.id), paid = +b.paidAmount || 0, st = bl > 0 ? (paid > 0 ? '🟠 Partial' : '🔴 Unpaid') : '🟢 Paid';
+    const call = telLink(b.custPhone) || '<span class="slot"></span>';
+    const remind = (bl > 0 && b.custPhone) ? `<button class="btn b-wa" data-act="remind" data-id="${id}">💬 Remind</button>` : '<span class="slot"></span>';
+    return `<div class="scard">
+      <div class="sinfo"><h3>${escapeHtml(b.custName)} <small>${st}</small></h3>
+        <p>📅 ${escapeHtml(b.billDate)} | 📞 ${escapeHtml(b.custPhone) || 'No Number'}</p>
+        <p>Total: ${formatINR(+b.totalAmount || 0)} | Paid: ${formatINR(paid)}</p></div>
+      <span class="samt" style="color:${bl > 0 ? 'var(--red)' : 'var(--grn)'}">Balance: ${formatINR(bl)}</span>
+      <button class="btn b-pri" data-act="open" data-id="${id}">👁️ Open</button>
+      ${call} ${remind}
+      <button class="btn b-dng" data-act="del" data-id="${id}" aria-label="Delete">🗑️</button></div>`;
+  }).join('');
+  box.scrollTop = keepTop;
+}
+async function refresh() {
+  if (fetching) return;
+  fetching = true;
+  const { bills, online, error } = await syncBills();
+  allSavedBills = bills; renderSavedBillsList();
+  $('syncNote').textContent = online ? (error || '☁️ Synced') : `📱 ${error} — या डिव्हाइसवरील प्रत दाखवत आहे`;
+  fetching = false;
+}
+$('savedBillsList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const id = btn.dataset.id, b = allSavedBills.find(x => x.id === id);
+  if (!b) return;
+  if (btn.dataset.act === 'open') window.location.href = `create-bill.html?id=${encodeURIComponent(id)}`;
+  else if (btn.dataset.act === 'remind') {
+    const msg = statementMsg(b.custName || 'Customer', +b.totalAmount || 0, +b.paidAmount || 0, billBal(b));
+    window.open(`https://wa.me/91${String(b.custPhone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(msg)}`, '_blank');
+  } else if (confirm('Delete this bill permanently?')) {
+    const { bills, cloud } = deleteBillRecord(id);
+    allSavedBills = bills; renderSavedBillsList();
+    cloud.catch(() => { $('syncNote').textContent = 'Delete नंतर sync होईल'; });
+  }
+});
+(async () => {
+  await requireOwner();
+  await hydrateVault();
+  $('historySection').style.display = 'block';
+  allSavedBills = loadLocalBills(); renderSavedBillsList();
+  window.addEventListener('online', refresh);
+  window.addEventListener('pageshow', e => { if (e.persisted) readStored(BILLS_LOCAL_KEY).then(() => { allSavedBills = loadLocalBills(); renderSavedBillsList(); refresh(); }); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+})();
+</script>
+</body>
+</html>

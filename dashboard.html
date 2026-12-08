@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Digital Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+<main class="card wide" id="home" hidden>
+  <div class="head">
+    <h1 id="centerTitle">Customer Bill / Statement</h1>
+    <p id="centerSub">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
+    <button type="button" class="sync" id="syncBadge" title="Tap to sync again">Checking connection...</button>
+  </div>
+  <div class="body">
+    <div class="stats">
+      <div class="stat"><span>Total Bills</span><b id="sCount">0</b></div>
+      <div class="stat"><span>Pending Bills</span><b id="sPendingCount">0</b></div>
+      <div class="stat"><span>Pending Amount</span><b id="sPending">₹0.00</b></div>
+      <div class="stat"><span>Paid on Today's Bills</span><b id="sToday">₹0.00</b></div>
+    </div>
+    <a class="btn" href="create-bill.html?new=1">➕ Create New Bill</a>
+    <a class="btn light" href="saved-bills.html">📂 Saved Bills</a>
+    <button type="button" class="btn violet" id="faceSetupBtn">🧬 Face Login Setup</button>
+    <section class="box" id="facePanel" hidden>
+      <h3>🧬 Face Login</h3>
+      <p class="hint" id="faceStatus"></p>
+      <div class="cam" id="camBox" hidden><video id="video" autoplay playsinline muted></video><div class="chip" id="chip"></div></div>
+      <div class="msg err" id="faceErr" role="alert"></div>
+      <div class="msg ok" id="faceOk" role="status"></div>
+      <p class="hint">Enter your password to save or replace your face. Face data and the password are stored <b>only on this device</b>, encrypted (AES-256). After saving, the login page can sign you in automatically at 70% match or higher.</p>
+      <input type="password" id="facePass" placeholder="Password" autocomplete="current-password">
+      <button type="button" class="btn violet" id="enrollBtn">📸 Save / Replace Face</button>
+      <button type="button" class="link" id="removeFace" hidden>🗑️ Remove saved face</button>
+    </section>
+    <button type="button" class="btn light" id="logoutBtn">🔒 Logout</button>
+  </div>
+</main>
+<script src="app.js"></script>
+<script src="face.js"></script>
+<script>
+function render(bills) {
+  const pending = bills.filter(b => billBal(b) > 0);
+  $('sCount').textContent = bills.length;
+  $('sPendingCount').textContent = pending.length;
+  $('sPending').textContent = formatINR(pending.reduce((s, b) => s + billBal(b), 0));
+  $('sToday').textContent = formatINR(bills.filter(b => b.billDate === todayStr()).reduce((s, b) => s + (+b.paidAmount || 0), 0));
+}
+function renderTitle(p) {
+  $('centerTitle').textContent = String((p && p.centerName) || DEFAULT_EN_TITLE);
+  $('centerSub').textContent = String((p && p.centerDetails) || DEFAULT_EN_SUBTITLE);
+}
+/* ---------- Face Login Setup (dashboard मध्येच) ---------- */
+const faceMsg = (e = '', o = '') => { $('faceErr').textContent = e; $('faceOk').textContent = o; };
+const faceChip = t => { $('chip').textContent = t; };
+async function refreshFaceStatus() {
+  const saved = await faceLoad();
+  $('faceStatus').textContent = !saved ? 'No face saved on this device.'
+    : saved.unreadable ? '⚠️ A saved face exists but cannot be read. Please save it again.'
+    : `✅ Face saved on this device (${new Date(saved.savedAt).toLocaleString()}).`;
+  $('removeFace').hidden = !saved;
+}
+function closeCamera() { faceStop(); $('camBox').hidden = true; }
+faceCam.onLost = () => { $('camBox').hidden = true; faceMsg('❌ ' + FM.lost); $('enrollBtn').disabled = false; };
+$('faceSetupBtn').onclick = () => {
+  const open = $('facePanel').hidden;
+  $('facePanel').hidden = !open; faceMsg(); closeCamera();
+  if (open) { refreshFaceStatus(); $('facePass').focus(); }
+};
+$('enrollBtn').onclick = () => busy($('enrollBtn'), async () => {
+  faceMsg();
+  try {
+    await verifyPassword($('facePass').value);          // password पडताळणी (session न बदलता)
+    $('camBox').hidden = false;
+    const run = await faceStart($('video'), faceChip);
+    if (run === null) return;
+    faceChip('📸 Look straight, then turn slightly left/right...');
+    const samples = await faceCollect(run, SAMPLE_COUNT, faceChip, (n, t) => `📸 Capturing ${n}/${t}`);
+    if (samples === null) return;
+    closeCamera();
+    if (samples.length < SAMPLE_COUNT) throw new Error('Your face was not clear enough. Use better light and try again.');
+    await faceSave(samples, $('facePass').value);
+    $('facePass').value = '';
+    faceMsg('', '✅ Face saved. Next time use "Face Authentication" on the login page.');
+    refreshFaceStatus();
+  } catch (e) { closeCamera(); faceMsg(e.message); }
+});
+$('removeFace').onclick = async () => {
+  if (!confirm('Remove the saved face from this device?')) return;
+  closeCamera(); await faceRemove(); faceMsg('', '🗑️ Saved face removed.'); refreshFaceStatus();
+};
+
+let syncing = false;
+async function refresh() {
+  if (syncing) return;
+  syncing = true;
+  $('syncBadge').textContent = '⏳ Syncing...';
+  const { bills, online, error } = await syncBills();
+  render(bills);
+  const n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0);
+  $('syncBadge').textContent = (online ? (error || '☁️ Connected') : `📱 ${error} (showing saved copy)`) + (n ? ` • ${n} waiting to sync` : '');
+  if (online) {
+    try { const p = await (await fbOk(await fbFetch('profile'))).json(); if (p) renderTitle({ ...p, ...getPendingProfile() }); } catch (e) {}
+  }
+  syncing = false;
+}
+(async () => {
+  await requireOwner();
+  await hydrateVault();
+  $('home').hidden = false;
+  render(loadLocalBills());
+  renderTitle(readJson(PROFILE_LOCAL_KEY, null));
+  $('logoutBtn').onclick = logoutUser;
+  $('syncBadge').onclick = refresh;
+  window.addEventListener('online', refresh);
+  window.addEventListener('pageshow', e => { if (e.persisted) { readStored(BILLS_LOCAL_KEY).then(() => render(loadLocalBills())); refresh(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+})();
+</script>
+</body>
+</html>
