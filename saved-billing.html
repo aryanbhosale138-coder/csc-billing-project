@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Bills - Digital Seva Kendra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+:root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366;--cyan:#06b6d4;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+/* PRIVACY SHIELD BLUR */
+body.privacy-blur #appMountRoot{filter:blur(20px);pointer-events:none;user-select:none;transition:filter .15s ease}
+#privacyShieldOverlay{position:fixed;inset:0;background:rgba(9,25,47,.9);backdrop-filter:blur(14px);color:#fff;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#privacyShieldOverlay .sh-ico{font-size:48px;margin-bottom:10px}
+#privacyShieldOverlay h2{font-size:21px;color:var(--gold);margin-bottom:6px}
+#privacyShieldOverlay p{font-size:14px;color:#e2e8f0;max-width:420px;line-height:1.5;margin-bottom:16px}
+/* PROTECTED APP MOUNT ROOT */
+#appMountRoot{width:100%;display:flex;flex-direction:column;align-items:center}
+.big{padding:15px;min-height:52px;border:none;border-radius:10px;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.sync{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);color:#a7f3d0}
+#bootMsg{margin-top:38vh;color:var(--mut);font-weight:700;font-size:15px;text-align:center}
+/* SAVED BILLS SCREEN */
+.hist{width:100%;max-width:960px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.08);border:1px solid var(--bd);overflow:hidden;display:block}
+.top{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.sbar{padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
+.sbar input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;font-size:16px}
+.sbar select{padding:10px;border-radius:8px;border:1px solid var(--bd);font-size:15px}
+.slist{padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto;scrollbar-gutter:stable}
+.scard{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 165px 90px 84px 106px 48px;align-items:center;column-gap:8px;row-gap:10px}
+.scard .sinfo{min-width:0;padding-right:6px}
+.scard h3{font-size:16px;color:var(--navy);margin-bottom:4px;overflow-wrap:anywhere}.scard h3 small{font-size:12px;white-space:nowrap}
+.scard p{font-size:13px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+.scard .samt{font-size:15px;font-weight:800;text-align:right;white-space:nowrap;padding-right:6px}
+.scard .btn{width:100%;padding:10px 6px;min-height:42px;font-size:13.5px;white-space:nowrap}
+.scard .slot{display:block;min-height:1px}
+.btn{padding:11px 14px;min-height:46px;border:none;border-radius:9px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b-back{background:#e2e8f0;color:var(--tx)}.b-save{background:var(--grn);color:#fff}.b-del{background:var(--red);color:#fff}.b-dng{background:#fee2e2;color:var(--red)}.b-pri{background:var(--navy);color:#fff}.b-wa{background:var(--wa);color:#fff}.b-out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.b-call{background:#0284c7;color:#fff;text-decoration:none}
+/* SAVED PAGE EXTRAS */
+#homeStats{margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#e2e8f0}
+.top h2{font-size:20px}
+.top .btn{min-height:40px;padding:8px 12px;font-size:13.5px}
+.top .sync{margin-top:0;cursor:pointer}
+.top-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* MOBILE RESPONSIVE ADJUSTMENTS */
+@media (max-width: 720px) {
+  body{padding:10px}
+  .acts{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:1fr;padding:14px 16px 4px;gap:10px}
+  .cust{grid-template-columns:1fr;padding:14px 16px}
+  .banner,.strip,.th,.chips,.tw,.addrow,.bottom,.foot{padding-left:16px;padding-right:16px}
+  .bottom{grid-template-columns:1fr}
+  .sum{text-align:center}
+  th.amt{width:115px}
+  .scard{grid-template-columns:1fr 1fr;gap:8px}
+  .scard .sinfo,.scard .samt{grid-column:1 / -1;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- PRIVACY SHIELD OVERLAY -->
+<div id="privacyShieldOverlay" onclick="clearPrivacyShield()">
+  <span class="sh-ico">🛡️</span>
+  <h2>Privacy Shield Active</h2>
+  <p>डेटा सुरक्षित ठेवण्यासाठी स्क्रीन लपवली आहे. पुन्हा सुरू करण्यासाठी क्लिक करा.</p>
+  <button type="button" class="big b-save" style="padding:12px 24px;font-size:15px" onclick="event.stopPropagation();clearPrivacyShield()">👁️ Resume Screen</button>
+</div>
+<div id="bootMsg">🔐 सुरक्षा तपासणी सुरू आहे...</div>
+<div id="appMountRoot"></div>
+
+<!-- PROTECTED APP TEMPLATE (NOT IN LIVE DOM UNTIL AUTH SUCCEEDS) -->
+<template id="protectedAppTemplate">
+  <!-- SAVED BILLS SCREEN -->
+  <div class="hist" id="historySection">
+    <div class="top">
+      <div>
+        <h2>📂 Saved Bills (<span id="savedCountBadge">0</span>)</h2>
+        <div id="homeStats"></div>
+      </div>
+      <div class="top-right">
+        <div class="sync" id="cloudStatusBadge" onclick="fetchAllBills(true)" title="Tap to re-check connection">Checking Firebase...</div>
+        <button type="button" class="btn b-save" onclick="goToNewBill()">➕ New Bill</button>
+        <button type="button" class="btn b-dng" onclick="logoutDevice()">🔒 Logout</button>
+      </div>
+    </div>
+    <div class="sbar">
+      <input type="text" id="searchSavedInput" placeholder="🔍 Search customer name, mobile number, or date..." oninput="renderSavedBillsList()">
+      <select id="statusFilter" onchange="renderSavedBillsList()"><option value="all">All Bills</option><option value="pending">🔴 Pending (बाकी)</option><option value="paid">🟢 Fully Paid</option></select>
+    </div>
+    <div class="slist" id="savedBillsList"></div>
+  </div>
+</template>
+
+<script>
+/* ================= FIREBASE INIT ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCeeSPkvK9QAzoMQZkKXG4S6hgn1EsxXJU",
+  authDomain: "csc-bill-753d6.firebaseapp.com",
+  databaseURL: "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "csc-bill-753d6",
+  storageBucket: "csc-bill-753d6.firebasestorage.app",
+  messagingSenderId: "950747829933",
+  appId: "1:950747829933:web:2e943ee26ab10b913e1824",
+  measurementId: "G-8M6LGQJJHE"
+};
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    if (typeof firebase.auth === 'function') {
+      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    }
+    if (typeof firebase.analytics === 'function') firebase.analytics();
+  }
+} catch (e) {}
+
+const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v6';
+const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v2';
+const LOCK_UNTIL_KEY = 'csc_lock_until_ts_v1';
+const SAVED_FACE_KEY = 'csc_owner_biometric_face_v4';
+const TOTP_SECRET_KEY = 'csc_owner_totp_secret_v1';
+const EMAIL_LINK_PENDING_KEY = 'csc_email_link_pending_v1';
+const IDLE_LOCK_MS = 30 * 60 * 1000;
+
+/* ================= PAGE LINKS ================= */
+const LOGIN_URL = 'index.html';
+const BILLING_URL = 'customer-billing.html';
+const SAVED_URL = 'saved-billing.html';
+const LOCK_MSG_KEY = 'csc_lock_msg_v1';
+let lastUserActivityAt = Date.now();
+const BILLS_LOCAL_KEY = 'csc_all_saved_bills_marathi_v4', DRAFT_LOCAL_KEY = 'csc_current_draft_marathi_v4', PROFILE_LOCAL_KEY = 'csc_center_profile_marathi_v4', GLOBAL_QR_KEY = 'csc_global_qr_code_marathi_v4';
+const DEFAULT_EN_TITLE = 'Customer Bill / Statement', DEFAULT_EN_SUBTITLE = 'Service & Documentation Expense Details • Digital Seva Kendra';
+const QUICK = ['Pan Card', 'Aadhaar Update', 'Xerox', 'Print', 'Income Certificate', '7/12 (सातबारा)', '8A (आठ अ)', 'पीक विमा', 'Online Form', 'Photo'];
+
+let allSavedBills = [], currentEditingBillId = null, calendarInstance = null, dirty = false, appMounted = false;
+const $ = id => document.getElementById(id);
+const r2 = n => Math.round(n * 100) / 100;
+const PENDING_KEY = 'csc_pending_sync_v1';
+const HDR = { 'Content-Type': 'application/json' };
+/* ================= AES-GCM 256-BIT + SHA-256 VAULT ================= */
+const VAULT_PREFIX = 'ENC_V1:';
+const VAULT_SALT = 'CSC_VAULT_753D6_ARYAN_SECURE_SALT_2026';
+const DEVICE_SEED_KEY = 'csc_stable_device_seed_v1';
+let cryptoAesKey = null;
+let currentDeviceHash = '';
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getOrCreateStableDeviceSeed() {
+  try {
+    let seed = localStorage.getItem(DEVICE_SEED_KEY);
+    if (!seed || seed.length < 16) {
+      const rnd = crypto.getRandomValues(new Uint8Array(16));
+      seed = [...rnd].map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEVICE_SEED_KEY, seed);
+    }
+    return seed;
+  } catch (e) { return 'fallback_device_seed_753d6'; }
+}
+
+async function computeDeviceFingerprintHash() {
+  const rawProps = [
+    getOrCreateStableDeviceSeed(),
+    navigator.userAgent || '',
+    navigator.language || '',
+    Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+  ].join('|');
+  return await sha256Hex(rawProps + '|' + VAULT_SALT);
+}
+
+async function initVaultCrypto() {
+  currentDeviceHash = await computeDeviceFingerprintHash();
+  const keyMat = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(ALLOWED_EMAIL + '|' + currentDeviceHash),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveKey']
+  );
+  cryptoAesKey = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 100000, hash: 'SHA-256' },
+    keyMat,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptVaultString(plainText) {
+  if (!cryptoAesKey) await initVaultCrypto();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoAesKey, new TextEncoder().encode(plainText));
+  const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(cipherBuf), iv.length);
+  let bin = '';
+  for (let i = 0; i < combined.length; i++) bin += String.fromCharCode(combined[i]);
+  return VAULT_PREFIX + btoa(bin);
+}
+
+async function decryptVaultString(storedText) {
+  if (!storedText) return null;
+  if (!storedText.startsWith(VAULT_PREFIX)) return storedText;
+  if (!cryptoAesKey) await initVaultCrypto();
+  const bin = atob(storedText.slice(VAULT_PREFIX.length));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, cryptoAesKey, bytes.slice(12));
+  return new TextDecoder().decode(plainBuf);
+}
+
+const memVault = new Map();
+const vaultWriteGen = new Map();
+
+const pendingVaultWrites = new Set();
+function lsSet(k, v) {
+  memVault.set(k, v);
+  const gen = (vaultWriteGen.get(k) || 0) + 1;
+  vaultWriteGen.set(k, gen);
+  const p = encryptVaultString(v).then(enc => {
+    if (vaultWriteGen.get(k) === gen) {
+      try { localStorage.setItem(k, enc); } catch (e) {}
+    }
+  }).catch(() => {}).finally(() => pendingVaultWrites.delete(p));
+  pendingVaultWrites.add(p);
+  return true;
+}
+/* पेज बदलण्याआधी सगळे encrypted write पूर्ण होण्याची वाट पाहतो */
+function flushVault() { return Promise.all([...pendingVaultWrites]); }
+function lsRemove(k) {
+  memVault.delete(k);
+  vaultWriteGen.set(k, (vaultWriteGen.get(k) || 0) + 1);
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+function lsGet(k) { return memVault.has(k) ? memVault.get(k) : null; }
+
+async function hydrateEncryptedVaultKeys(keys) {
+  await initVaultCrypto();
+  for (const k of keys) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const plain = await decryptVaultString(raw);
+        if (plain !== null) {
+          memVault.set(k, plain);
+          if (!raw.startsWith(VAULT_PREFIX)) lsSet(k, plain);
+        }
+      }
+    } catch (e) {
+      try { localStorage.removeItem(k); } catch (_) {}
+    }
+  }
+}
+
+/* ================= ZERO-DOM MOUNT / UNMOUNT GUARD ================= */
+function mountProtectedAppDOM() {
+  if (appMounted) return;
+  const tpl = $('protectedAppTemplate');
+  const root = $('appMountRoot');
+  if (!tpl || !root) return;
+  root.innerHTML = '';
+  root.appendChild(tpl.content.cloneNode(true));
+  appMounted = true;
+}
+
+function unmountProtectedAppDOM() {
+  const root = $('appMountRoot');
+  if (root) root.innerHTML = '';
+  appMounted = false;
+  calendarInstance = null;
+}
+
+function isDeviceLoggedIn() {
+  try {
+    const raw = lsGet(AUTH_LOCAL_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || data.loggedIn !== true) return false;
+    if (String(data.email || '').toLowerCase() !== ALLOWED_EMAIL) return false;
+    if (currentDeviceHash && data.deviceHash && data.deviceHash !== currentDeviceHash) return false;
+    if (!data.sessionSig || data.sessionSig.length !== 64) return false;
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ================= ANTI-INSPECT & PRIVACY SHIELD ================= */
+let securityLockTriggered = false;
+const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
+function activatePrivacyShield(showOverlay) {
+  if (!isDeviceLoggedIn()) return;
+  document.body.classList.add('privacy-blur');
+  const ov = $('privacyShieldOverlay');
+  if (ov) ov.style.display = showOverlay ? 'flex' : 'none';
+}
+function clearPrivacyShield() {
+  document.body.classList.remove('privacy-blur');
+  const ov = $('privacyShieldOverlay');
+  if (ov) ov.style.display = 'none';
+}
+function triggerAntiInspectLock(reason) {
+  if (securityLockTriggered) return;
+  securityLockTriggered = true;
+  document.body.classList.add('privacy-blur');
+  forceLockSession(reason || '🚨 SECURITY LOCK: Inspect / DevTools उघडल्यामुळे अ‍ॅप लॉक झाले आहे!').finally(() => {
+    clearPrivacyShield();
+    setTimeout(() => { securityLockTriggered = false; }, 1500);
+  });
+}
+document.addEventListener('keydown', (e) => {
+  const k = (e.key || '').toUpperCase();
+  const isInspect = k === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) || ((e.ctrlKey || e.metaKey) && k === 'U');
+  if (isInspect) {
+    e.preventDefault(); e.stopPropagation();
+    if (isDeviceLoggedIn()) triggerAntiInspectLock('🚨 SECURITY LOCK: Inspect शॉर्टकट दाबल्यामुळे अ‍ॅप लॉक झाले आहे!');
+  }
+}, true);
+document.addEventListener('contextmenu', (e) => { if (isDeviceLoggedIn()) e.preventDefault(); }, true);
+
+const initDpr = window.devicePixelRatio || 1;
+const baseDiffW = window.outerWidth - window.innerWidth;
+const baseDiffH = window.outerHeight - window.innerHeight;
+setInterval(() => {
+  if (isMobile() || !isDeviceLoggedIn() || document.hidden || window.outerWidth === 0) return;
+  if ((window.devicePixelRatio || 1) !== initDpr) return;
+  if (((window.outerWidth - window.innerWidth) - baseDiffW > 220) || ((window.outerHeight - window.innerHeight) - baseDiffH > 220)) {
+    triggerAntiInspectLock('🚨 SECURITY LOCK: DevTools आढळल्यामुळे अ‍ॅप लॉक झाले आहे!');
+  }
+}, 1500);
+
+document.addEventListener('visibilitychange', () => {
+  if (!isDeviceLoggedIn()) return;
+  if (document.hidden) activatePrivacyShield(true); else clearPrivacyShield();
+});
+
+window.addEventListener('beforeunload', (e) => {
+  if (dirty && isDeviceLoggedIn()) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ================= FIREBASE FETCH ================= */
+/* पेज रीलोड झाल्यावर Firebase चा logged-in user तयार होईपर्यंत थांबतो */
+const authReady = new Promise(resolve => {
+  try {
+    if (typeof firebase !== 'undefined' && firebase.auth) {
+      let un = null;
+      const done = () => { try { if (un) un(); } catch (e) {} resolve(); };
+      un = firebase.auth().onAuthStateChanged(done, done);
+      setTimeout(resolve, 5000);
+    } else resolve();
+  } catch (e) { resolve(); }
+});
+async function getFirebaseIdToken(forceRefresh = false) {
+  try {
+    await authReady;
+    if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+      return await firebase.auth().currentUser.getIdToken(forceRefresh);
+    }
+  } catch (e) {}
+  return null;
+}
+async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
+  const run = async (forceRefresh) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    let q = '';
+    if (useAuthToken) {
+      const tok = await getFirebaseIdToken(forceRefresh);
+      if (tok) q = `?auth=${encodeURIComponent(tok)}`;
+    }
+    return fetch(`${FIREBASE_DB_URL}/${path}.json${q}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
+  };
+  let res = await run(false);
+  if (res.status === 401 && useAuthToken) res = await run(true);
+  return res;
+}
+
+/* ================= LOCK / LOGOUT ================= */
+async function forceLockSession(msg) {
+  if (typeof stopAnyVoice === 'function') stopAnyVoice();
+  clearPrivacyShield();
+  try { await flushVault(); } catch (e) {}
+  lsRemove(AUTH_LOCAL_KEY);
+  try { if (firebase && firebase.auth) await firebase.auth().signOut(); } catch (e) {}
+  try { if (msg) sessionStorage.setItem(LOCK_MSG_KEY, msg); } catch (e) {}
+  unmountProtectedAppDOM();
+  window.location.replace(LOGIN_URL);
+}
+async function logoutDevice() {
+  if (!confirm('Logout करायचे का?')) return;
+  await forceLockSession('');
+}
+
+/* ================= PAGE GUARDS (idle lock / online sync) ================= */
+function bindPageGuards(refreshFn) {
+  window.addEventListener('online', () => { if (isDeviceLoggedIn() && appMounted) fetchAllBills(true); });
+  ['click', 'keydown', 'touchstart', 'input'].forEach(evt => {
+    document.addEventListener(evt, () => { lastUserActivityAt = Date.now(); }, { passive: true });
+  });
+  setInterval(() => {
+    if (!isDeviceLoggedIn() || !appMounted) return;
+    if (Date.now() - lastUserActivityAt > IDLE_LOCK_MS) {
+      forceLockSession('🔒 ३० मिनिटे कोणताही वापर न झाल्यामुळे अ‍ॅप लॉक केले आहे.');
+      return;
+    }
+    if (refreshFn && !document.hidden) refreshFn();
+  }, 30000);
+}
+
+/* ================= BILLING APP & SYNC ================= */
+const getPending = () => { try { return JSON.parse(lsGet(PENDING_KEY)) || {}; } catch (e) { return {}; } };
+const markPending = (id, op) => { const p = getPending(); p[id] = op; lsSet(PENDING_KEY, JSON.stringify(p)); };
+const clearPending = id => { const p = getPending(); delete p[id]; lsSet(PENDING_KEY, JSON.stringify(p)); };
+async function syncPending() {
+  const pp = getPendingProfile();
+  if (Object.keys(pp).length) {
+    try { await fbOk(await fbFetch('profile', { method: 'PATCH', headers: HDR, body: JSON.stringify(pp) })); lsRemove(PROFILE_PENDING_KEY); } catch (e) { return false; }
+  }
+  const p = getPending();
+  for (const id of Object.keys(p)) {
+    try {
+      if (p[id] === 'del') { const r = await fbFetch(`bills/${id}`, { method: 'DELETE' }); if (!r.ok) throw 0; }
+      else { const b = allSavedBills.find(x => x.id === id); if (b) { const r = await fbFetch(`bills/${id}`, { method: 'PUT', headers: HDR, body: JSON.stringify(b) }); if (!r.ok) throw 0; } }
+      clearPending(id);
+    } catch (e) { return false; }
+  }
+  return true;
+}
+const FB = { read: null, write: null, why: '' };
+let lastTouch = 0, imgCache = null, imgBusy = false, baseUpdated = 0, fetchLock = null, listSig = '', listenersBound = false;
+const delIds = new Set();
+const PROFILE_PENDING_KEY = 'csc_pending_profile_v1';
+let qrMem = '';
+const getPendingProfile = () => { try { return JSON.parse(lsGet(PROFILE_PENDING_KEY)) || {}; } catch (e) { return {}; } };
+async function fbOk(res) { if (!res.ok) { const e = new Error(res.status === 401 || res.status === 403 ? `Permission denied (${res.status})` : `HTTP ${res.status}`); e.http = res.status; throw e; } return res; }
+function paintBadge() {
+  const b = $('cloudStatusBadge');
+  if (!b) return;
+  const n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0), tail = n ? ` • ${n} pending sync` : '';
+  if (FB.read === false) { b.textContent = '📱 Local Vault (AES-256) • ' + (FB.why || 'Offline Mode') + tail; b.style.color = '#fde68a'; }
+  else if (FB.write === false) { b.textContent = '⚠️ Connected, SAVE blocked • ' + FB.why + tail; b.style.color = '#fca5a5'; }
+  else if (FB.write === true) { b.textContent = '☁️ Firebase Connected ✓' + tail; b.style.color = '#6ee7b7'; }
+  else { b.textContent = '☁️ Firebase Connected' + tail; b.style.color = '#6ee7b7'; }
+}
+async function testWrite() {
+  try {
+    await fbOk(await fbFetch('bills/_ping', { method: 'PUT', headers: HDR, body: JSON.stringify({ t: Date.now() }) }));
+    try { await fbFetch('bills/_ping', { method: 'DELETE' }); } catch (e) {}
+    FB.write = true; FB.why = '';
+  } catch (e) { if (e.http) { FB.write = false; FB.why = e.message; } }
+}
+function telLink(p) {
+  const d = String(p || '').replace(/\D/g, ''), n = d.length >= 10 ? '+91' + d.slice(-10) : (d.length >= 6 ? d : '');
+  return n ? `<a class="btn b-call" href="tel:${n}">📞 Call</a>` : '';
+}
+
+/* ================= HELPERS ================= */
+function todayStr() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`; }
+function formatINR(n) { const v = isNaN(n) ? 0 : n; return '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function escapeHtml(t) { return (t === null || t === undefined) ? '' : String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+function stopAnyVoice() {}  /* या पेजवर Voice नाही; Lock/Logout साठी रिकामे फंक्शन */
+
+/* ================= NAVIGATION ================= */
+async function navigateTo(url) {
+  try { await flushVault(); } catch (e) {}
+  window.location.href = url;
+}
+function goToNewBill() { return navigateTo(BILLING_URL + '?new=1'); }
+function openBillInEditor(id) { return navigateTo(BILLING_URL + '?bill=' + encodeURIComponent(id)); }
+
+function fetchAllBills(deep = false) { if (!fetchLock) fetchLock = _fetchAllBills(deep).finally(() => { fetchLock = null; }); return fetchLock; }
+async function _fetchAllBills(deep) {
+  if (!appMounted) return;
+  const t0 = Date.now();
+  if (deep && $('cloudStatusBadge')) $('cloudStatusBadge').textContent = '⏳ Checking Firebase...';
+  if (!allSavedBills.length) loadBillsFromLocal();
+  try {
+    await syncPending();
+    const res = await fbOk(await fbFetch('bills'));
+    const data = await res.json(), pend = getPending(), map = new Map();
+    (data ? Object.values(data) : []).forEach(b => { if (b && b.id && pend[b.id] !== 'del' && !delIds.has(b.id)) map.set(b.id, b); });
+    allSavedBills.forEach(b => { if (b && b.id && !delIds.has(b.id) && (pend[b.id] === 'put' || (b.updatedAt || 0) >= t0)) map.set(b.id, b); });
+    allSavedBills = [...map.values()].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    lsSet(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills));
+    FB.read = true; FB.why = '';
+    if (deep || FB.write === null) await testWrite();
+  } catch (err) { FB.read = false; FB.why = err.http ? err.message : 'Check Internet Connection'; }
+  paintBadge();
+  if ($('savedCountBadge')) $('savedCountBadge').textContent = allSavedBills.length;
+  renderHomeStats();
+  const sig = allSavedBills.map(b => b.id + ':' + (b.updatedAt || 0)).join('|');
+  if (sig !== listSig) { listSig = sig; if ($('historySection') && $('historySection').style.display === 'block') renderSavedBillsList(); }
+}
+function loadBillsFromLocal() {
+  try { allSavedBills = JSON.parse(lsGet(BILLS_LOCAL_KEY)) || []; } catch (e) { allSavedBills = []; }
+  allSavedBills.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+async function removeBill(id) {
+  allSavedBills = allSavedBills.filter(b => b.id !== id); delIds.add(id);
+  lsSet(BILLS_LOCAL_KEY, JSON.stringify(allSavedBills)); markPending(id, 'del');
+  if ($('savedCountBadge')) $('savedCountBadge').textContent = allSavedBills.length;
+  try { const r = await fbFetch(`bills/${id}`, { method: 'DELETE' }); if (r.ok) clearPending(id); } catch (e) {}
+  renderHomeStats();
+}
+async function deleteSavedBill(id) { if (!confirm('Delete this bill permanently?')) return; await removeBill(id); renderSavedBillsList(); }
+
+const billBal = b => r2((+b.totalAmount || 0) - (+b.paidAmount || 0));
+function renderHomeStats() {
+  if (!$('homeStats')) return;
+  const pend = allSavedBills.reduce((s, b) => s + Math.max(0, billBal(b)), 0), cnt = allSavedBills.filter(b => billBal(b) > 0).length;
+  const today = allSavedBills.filter(b => b.billDate === todayStr()).reduce((s, b) => s + (+b.paidAmount || 0), 0);
+  $('homeStats').innerHTML = `<span>🔴 Pending: <b>${formatINR(pend)}</b> (${cnt})</span><span>🟢 Today's Jama: <b>${formatINR(today)}</b></span>`;
+}
+function renderSavedBillsList() {
+  const q = $('searchSavedInput').value.toLowerCase().trim(), f = $('statusFilter').value;
+  const list = allSavedBills.filter(b => {
+    const bl = billBal(b);
+    if (f === 'pending' && bl <= 0) return false;
+    if (f === 'paid' && bl > 0) return false;
+    return !q || String(b.custName || '').toLowerCase().includes(q) || String(b.custPhone || '').includes(q) || String(b.billDate || '').includes(q);
+  });
+  if (!list.length) { $('savedBillsList').innerHTML = '<p style="text-align:center;color:var(--mut);padding:28px">No saved bills found.</p>'; return; }
+  const box = $('savedBillsList'), keepTop = box.scrollTop;
+  box.innerHTML = list.map(b => {
+    const bl = billBal(b), id = escapeHtml(b.id), paid = +b.paidAmount || 0, st = bl > 0 ? (paid > 0 ? '🟠 Partial' : '🔴 Unpaid') : '🟢 Paid';
+    const call = telLink(b.custPhone) || '<span class="slot"></span>';
+    const remind = (bl > 0 && b.custPhone) ? `<button class="btn b-wa" onclick="remindCustomer('${id}')">💬 Remind</button>` : '<span class="slot"></span>';
+    return `<div class="scard">
+      <div class="sinfo"><h3>${escapeHtml(b.custName)} <small>${st}</small></h3>
+        <p>📅 ${escapeHtml(b.billDate)} | 📞 ${escapeHtml(b.custPhone) || 'No Number'}</p>
+        <p>Total: ${formatINR(+b.totalAmount || 0)} | Paid: ${formatINR(paid)}</p></div>
+      <span class="samt" style="color:${bl > 0 ? 'var(--red)' : 'var(--grn)'}">Balance: ${formatINR(bl)}</span>
+      <button class="btn b-pri" onclick="openBillInEditor('${id}')">👁️ Open</button>
+      ${call} ${remind}
+      <button class="btn b-dng" onclick="deleteSavedBill('${id}')">🗑️</button></div>`;
+  }).join('');
+  box.scrollTop = keepTop;
+}
+function statementMsg(name, total, paid, bal) {
+  return `Customer Bill Statement - ${name}\nTotal Bill: ${formatINR(total)}\nPaid Amount (जमा): - ${formatINR(paid)}\nBalance Due (बाकी): ${formatINR(bal)}`;
+}
+function remindCustomer(id) {
+  const b = allSavedBills.find(x => x.id === id); if (!b) return;
+  const msg = statementMsg(b.custName || 'Customer', +b.totalAmount || 0, +b.paidAmount || 0, billBal(b));
+  const ph = String(b.custPhone).replace(/\D/g, '').slice(-10);
+  window.open(`https://wa.me/91${ph}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+/* ================= PAGE START ================= */
+window.addEventListener('DOMContentLoaded', async () => {
+  await hydrateEncryptedVaultKeys([
+    AUTH_LOCAL_KEY, BILLS_LOCAL_KEY, PROFILE_LOCAL_KEY, PENDING_KEY, PROFILE_PENDING_KEY
+  ]);
+  if (!isDeviceLoggedIn()) { window.location.replace(LOGIN_URL); return; }
+
+  mountProtectedAppDOM();
+  const boot = $('bootMsg'); if (boot) boot.remove();
+  lastUserActivityAt = Date.now();
+  bindPageGuards(() => fetchAllBills());
+  document.addEventListener('visibilitychange', () => {
+    if (isDeviceLoggedIn() && appMounted && !document.hidden) fetchAllBills();
+  });
+
+  loadBillsFromLocal();
+  if ($('savedCountBadge')) $('savedCountBadge').textContent = allSavedBills.length;
+  renderHomeStats();
+  renderSavedBillsList();
+  await fetchAllBills(true);
+});
+</script>
+</body>
+</html>

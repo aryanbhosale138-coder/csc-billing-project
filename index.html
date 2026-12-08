@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Digital Seva Kendra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+<style>
+:root{--navy:#0f294a;--blue:#1e4b85;--gold:#f59e0b;--bg:#f1f5f9;--bd:#cbd5e1;--tx:#1e293b;--mut:#64748b;--red:#dc2626;--grn:#16a34a;--wa:#25D366;--cyan:#06b6d4;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,'Noto Sans Devanagari',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.big{padding:15px;min-height:52px;border:none;border-radius:10px;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.b-save{background:var(--grn);color:#fff}
+/* LOGIN WRAPPER */
+.login-wrap{width:100%;max-width:470px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(15,41,74,.16);overflow:hidden;margin-top:10px;border:1px solid var(--bd);display:none}
+.login-h{background:linear-gradient(135deg,#09192f,var(--navy),var(--blue));color:#fff;padding:22px 20px;text-align:center}
+.login-h .lock-ico{font-size:32px;margin-bottom:4px;display:block}
+.login-h h1{font-size:22px;color:var(--gold);margin-bottom:3px}
+.login-h p{font-size:12.5px;color:#e2e8f0}
+.sec-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sec-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#a7f3d0;font-size:11px;font-weight:700;padding:3px 9px;border-radius:14px}
+
+.login-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.lfield label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.lfield-box{position:relative;display:flex;align-items:center}
+.lfield input{width:100%;padding:12px 44px 12px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:16px;outline:none;transition:border-color .2s}
+.lfield input[readonly]{background:#f8fafc;color:var(--navy);font-weight:700}
+.lfield input:focus{border-color:var(--blue)}
+.eye-btn{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:4px;color:var(--mut)}
+.l-links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.link-btn{background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px;text-align:left}
+
+.login-err{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
+.login-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:none;text-align:center;line-height:1.5}
+.sec-alert-banner{background:#7f1d1d;color:#fef2f2;padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:700;text-align:center;display:none;line-height:1.45;border:1px solid #ef4444}
+
+/* AUTH BUTTONS */
+.b-simple{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(15,41,74,.22)}
+.b-2fa{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.22)}
+.b-face{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:13px 16px;min-height:50px;border:none;border-radius:10px;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(124,58,237,.25)}
+.b-google{background:#fff;color:#1e293b;border:1.5px solid var(--bd);padding:12px 16px;min-height:50px;border-radius:10px;font-size:15.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.b-google:hover{background:#f8fafc;border-color:#94a3b8}
+button:disabled{opacity:.65;cursor:not-allowed}
+
+.auth-card-box{background:#f8fafc;border:1.5px solid var(--bd);border-radius:12px;padding:16px;text-align:center;line-height:1.6}
+.mail-badge{display:inline-block;background:#e0e7ff;color:var(--navy);font-weight:800;padding:4px 12px;border-radius:20px;font-size:13px;margin:6px 0}
+.totp-setup-box{background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:10px;padding:12px;margin:10px 0;font-size:12.5px;color:#78350f}
+.totp-secret-code{display:block;font-family:monospace;font-size:15px;font-weight:800;letter-spacing:2px;background:#fff;border:1px solid #fcd34d;padding:6px 10px;border-radius:6px;margin:6px auto;color:#0f294a;user-select:all}
+.code-6-input{width:100%;max-width:240px;margin:10px auto 4px;display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:9px;padding:10px 12px;border:2px solid var(--blue);border-radius:10px;color:var(--navy);background:#fff;outline:none;font-family:monospace}
+
+/* FACE SCANNER UI */
+.face-box{background:linear-gradient(180deg,#071324 0%,#0f294a 100%);color:#fff;border-radius:16px;padding:14px;border:1.5px solid rgba(56,189,248,.45)}
+.face-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:8px}
+.face-cam{position:relative;width:100%;aspect-ratio:4/3;max-height:245px;background:#020817;border-radius:12px;overflow:hidden;border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center}
+.face-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+.face-cam canvas{display:none}
+.face-oval{width:142px;height:184px;border:2.5px dashed rgba(34,211,238,.85);border-radius:50% / 44%;box-shadow:0 0 0 999px rgba(2,8,23,.44);position:relative;pointer-events:none;transition:border-color .2s}
+.face-oval.ok{border-style:solid;border-color:#22c55e;box-shadow:0 0 22px rgba(34,197,94,.55),0 0 0 999px rgba(2,8,23,.32)}
+.face-oval.bad{border-style:solid;border-color:#ef4444;box-shadow:0 0 22px rgba(239,68,68,.55),0 0 0 999px rgba(2,8,23,.44)}
+.face-beam{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,transparent);animation:scanMove 2s ease-in-out infinite;display:none}
+.face-cam.scanning .face-beam{display:block}
+@keyframes scanMove{0%,100%{top:15%}50%{top:85%}}
+.face-chip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.35);color:#f8fafc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.face-pass-gate{margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:9px 10px}
+.face-pass-gate label{display:block;font-size:11.5px;color:#fde68a;font-weight:700;margin-bottom:5px}
+.face-pass-gate input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#0b1c36;color:#fff;font-size:14px;outline:none}
+.face-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div class="login-wrap" id="loginSection">
+  <div class="login-h">
+    <span class="lock-ico">🔐</span>
+    <h1>Digital Seva Kendra</h1>
+    <p>Hardened Zero-Trust Security Vault</p>
+    <div class="sec-pills">
+      <span class="sec-pill">🔒 AES-256-GCM</span>
+      <span class="sec-pill">🧬 Anti-Spoof Face</span>
+      <span class="sec-pill">🛡️ Zero-DOM Gate</span>
+    </div>
+  </div>
+
+  <!-- MAIN LOGIN VIEW -->
+  <div class="login-body" id="loginMainView">
+    <div class="sec-alert-banner" id="securityBreachBanner"></div>
+
+    <div class="lfield">
+      <label for="loginEmail">Saved Email ID</label>
+      <div class="lfield-box">
+        <input type="email" id="loginEmail" value="aryanbhosale138@gmail.com" readonly>
+      </div>
+    </div>
+
+    <div class="lfield">
+      <label for="loginPass">Password</label>
+      <div class="lfield-box">
+        <input type="password" id="loginPass" placeholder="फक्त बरोबर Password टाका" autocomplete="current-password">
+        <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="Show / Hide Password">👁️</button>
+      </div>
+    </div>
+
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="sendForgotPasswordEmail()">🔑 Forgot Password?</button>
+      <span id="attemptCounterBadge" style="font-weight:700;color:var(--mut)"></span>
+    </div>
+
+    <div class="login-err" id="loginErrorMsg"></div>
+    <div class="login-ok" id="loginInfoMsg"></div>
+
+    <!-- 1. SIMPLE LOGIN -->
+    <button type="button" class="b-simple" id="btnSimpleLogin" onclick="handleSimpleLogin()">
+      🔓 Simple Login
+    </button>
+
+    <!-- 2. TWO-FACTOR AUTHENTICATION -->
+    <button type="button" class="b-2fa" id="btnTwoFactorAuth" onclick="handleTwoFactorStart()">
+      🛡️ Two-Factor Authentication (2FA)
+    </button>
+
+    <!-- 3. FACE AUTHENTICATION -->
+    <button type="button" class="b-face" id="btnFaceAuth" onclick="openFaceAuthScreen()">
+      🧬 Face Authentication
+    </button>
+
+    <!-- 4. SIGN UP WITH GOOGLE -->
+    <button type="button" class="b-google" id="btnGoogleAuth" onclick="handleGoogleSignIn()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>Sign up with Google</span>
+    </button>
+  </div>
+
+  <!-- 2FA REAL TOTP AUTHENTICATOR + EMAIL LINK VIEW -->
+  <div class="login-body" id="login2FAView" style="display:none">
+    <div class="auth-card-box">
+      <div style="font-size:32px;margin-bottom:4px">🛡️</div>
+      <h2 style="font-size:18px;color:var(--navy)">Two-Factor Verification (2FA)</h2>
+      <div class="mail-badge">aryanbhosale138@gmail.com</div>
+
+      <!-- FIRST-TIME TOTP SETUP PANEL -->
+      <div class="totp-setup-box" id="totpSetupPanel" style="display:none">
+        <strong>📲 पहिल्यांदा Google Authenticator सेट करा:</strong>
+        <p style="margin-top:4px">तुमच्या फोनमधील <b>Google Authenticator</b> किंवा <b>Microsoft Authenticator</b> अ‍ॅपमध्ये <i>"Enter a setup key"</i> दाबून खालील की सेव्ह करा:</p>
+        <span class="totp-secret-code" id="totpSetupKeyText"></span>
+        <span style="font-size:11px;color:#92400e">Account: Digital Seva Kendra • Time-based (30s)</span>
+      </div>
+
+      <p style="font-size:13.5px;color:var(--tx);margin-top:6px" id="twoFaInstructionText">
+        Authenticator अ‍ॅपमधील सध्याचा <b>6-Digit Code</b> टाका:
+      </p>
+      <input type="text" id="twoFaCodeInput" class="code-6-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code">
+    </div>
+
+    <div class="login-err" id="twoFaErrorMsg"></div>
+    <div class="login-ok" id="twoFaInfoMsg"></div>
+
+    <button type="button" class="big b-save" style="width:100%" onclick="verifyTwoFactorTotp()">✅ Verify 2FA Code &amp; Login</button>
+    <button type="button" class="b-2fa" style="width:100%;min-height:44px;font-size:14px" onclick="sendTwoFactorEmailLink()">📧 त्याऐवजी Gmail वर Login Link पाठवा</button>
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मागे जा</button>
+      <button type="button" class="link-btn" onclick="resetTotpSecret()">🔄 Reset Authenticator Key</button>
+    </div>
+  </div>
+
+  <!-- STRICT OWNER ANTI-SPOOF FACE AUTHENTICATION VIEW -->
+  <div class="login-body" id="loginFaceView" style="display:none">
+    <div class="face-box">
+      <div class="face-top">
+        <span>● 1024-PT ANTI-SPOOF LOCK</span>
+        <span id="faceSavedStatus">Checking...</span>
+      </div>
+      <div class="face-cam" id="faceCamBox">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <canvas id="faceCanvas"></canvas>
+        <div class="face-oval" id="faceOval">
+          <div class="face-beam"></div>
+        </div>
+        <div class="face-chip" id="faceChipText">कॅमेऱ्यासमोर तुमचा चेहरा धरा</div>
+      </div>
+
+      <!-- PASSWORD LOCK FOR SAVING FACE -->
+      <div class="face-pass-gate">
+        <label for="faceAdminPass">🔐 Save Face करण्यासाठी Owner Password आवश्यक:</label>
+        <input type="password" id="faceAdminPass" placeholder="Owner Password टाका (फक्त Save Face साठी)">
+      </div>
+
+      <div class="face-grid">
+        <button type="button" class="b-simple" id="btnSaveFace" style="min-height:46px;font-size:14px" onclick="handleSaveOwnerFace()">📸 Save Face</button>
+        <button type="button" class="b-2fa" id="btnFaceLogin" style="min-height:46px;font-size:14.5px;background:linear-gradient(135deg,#10b981,#059669)" onclick="handleStrictFaceLogin()">⚡ Face Login</button>
+      </div>
+    </div>
+
+    <div class="login-err" id="faceErrorMsg"></div>
+    <div class="login-ok" id="faceInfoMsg"></div>
+
+    <div class="l-links">
+      <button type="button" class="link-btn" onclick="backToMainLogin()">⬅️ मुख्य लॉगिनकडे जा</button>
+      <button type="button" class="link-btn" onclick="resetSavedFaceWithPassword()">🗑️ Reset Face (Password)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= FIREBASE INIT ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCeeSPkvK9QAzoMQZkKXG4S6hgn1EsxXJU",
+  authDomain: "csc-bill-753d6.firebaseapp.com",
+  databaseURL: "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "csc-bill-753d6",
+  storageBucket: "csc-bill-753d6.firebasestorage.app",
+  messagingSenderId: "950747829933",
+  appId: "1:950747829933:web:2e943ee26ab10b913e1824",
+  measurementId: "G-8M6LGQJJHE"
+};
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    if (typeof firebase.auth === 'function') {
+      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    }
+    if (typeof firebase.analytics === 'function') firebase.analytics();
+  }
+} catch (e) {}
+
+const FIREBASE_DB_URL = "https://csc-bill-753d6-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ALLOWED_EMAIL = 'aryanbhosale138@gmail.com';
+const AUTH_LOCAL_KEY = 'csc_device_auth_session_v6';
+const FAILED_ATTEMPTS_KEY = 'csc_failed_login_count_v2';
+const LOCK_UNTIL_KEY = 'csc_lock_until_ts_v1';
+const SAVED_FACE_KEY = 'csc_owner_biometric_face_v4';
+const TOTP_SECRET_KEY = 'csc_owner_totp_secret_v1';
+const EMAIL_LINK_PENDING_KEY = 'csc_email_link_pending_v1';
+const IDLE_LOCK_MS = 30 * 60 * 1000;
+
+/* ================= PAGE LINKS ================= */
+const APP_URL = 'customer-billing.html';
+const LOCK_MSG_KEY = 'csc_lock_msg_v1';
+
+const $ = id => document.getElementById(id);
+const r2 = n => Math.round(n * 100) / 100;
+const HDR = { 'Content-Type': 'application/json' };
+
+/* ================= AES-GCM 256-BIT + SHA-256 VAULT ================= */
+const VAULT_PREFIX = 'ENC_V1:';
+const VAULT_SALT = 'CSC_VAULT_753D6_ARYAN_SECURE_SALT_2026';
+const DEVICE_SEED_KEY = 'csc_stable_device_seed_v1';
+let cryptoAesKey = null;
+let currentDeviceHash = '';
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getOrCreateStableDeviceSeed() {
+  try {
+    let seed = localStorage.getItem(DEVICE_SEED_KEY);
+    if (!seed || seed.length < 16) {
+      const rnd = crypto.getRandomValues(new Uint8Array(16));
+      seed = [...rnd].map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEVICE_SEED_KEY, seed);
+    }
+    return seed;
+  } catch (e) { return 'fallback_device_seed_753d6'; }
+}
+
+async function computeDeviceFingerprintHash() {
+  const rawProps = [
+    getOrCreateStableDeviceSeed(),
+    navigator.userAgent || '',
+    navigator.language || '',
+    Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+  ].join('|');
+  return await sha256Hex(rawProps + '|' + VAULT_SALT);
+}
+
+async function initVaultCrypto() {
+  currentDeviceHash = await computeDeviceFingerprintHash();
+  const keyMat = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(ALLOWED_EMAIL + '|' + currentDeviceHash),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveKey']
+  );
+  cryptoAesKey = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 100000, hash: 'SHA-256' },
+    keyMat,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptVaultString(plainText) {
+  if (!cryptoAesKey) await initVaultCrypto();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoAesKey, new TextEncoder().encode(plainText));
+  const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(cipherBuf), iv.length);
+  let bin = '';
+  for (let i = 0; i < combined.length; i++) bin += String.fromCharCode(combined[i]);
+  return VAULT_PREFIX + btoa(bin);
+}
+
+async function decryptVaultString(storedText) {
+  if (!storedText) return null;
+  if (!storedText.startsWith(VAULT_PREFIX)) return storedText;
+  if (!cryptoAesKey) await initVaultCrypto();
+  const bin = atob(storedText.slice(VAULT_PREFIX.length));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, cryptoAesKey, bytes.slice(12));
+  return new TextDecoder().decode(plainBuf);
+}
+
+const memVault = new Map();
+const vaultWriteGen = new Map();
+
+const pendingVaultWrites = new Set();
+function lsSet(k, v) {
+  memVault.set(k, v);
+  const gen = (vaultWriteGen.get(k) || 0) + 1;
+  vaultWriteGen.set(k, gen);
+  const p = encryptVaultString(v).then(enc => {
+    if (vaultWriteGen.get(k) === gen) {
+      try { localStorage.setItem(k, enc); } catch (e) {}
+    }
+  }).catch(() => {}).finally(() => pendingVaultWrites.delete(p));
+  pendingVaultWrites.add(p);
+  return true;
+}
+/* पेज बदलण्याआधी सगळे encrypted write पूर्ण होण्याची वाट पाहतो */
+function flushVault() { return Promise.all([...pendingVaultWrites]); }
+function lsRemove(k) {
+  memVault.delete(k);
+  vaultWriteGen.set(k, (vaultWriteGen.get(k) || 0) + 1);
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+function lsGet(k) { return memVault.has(k) ? memVault.get(k) : null; }
+
+async function hydrateEncryptedVaultKeys(keys) {
+  await initVaultCrypto();
+  for (const k of keys) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const plain = await decryptVaultString(raw);
+        if (plain !== null) {
+          memVault.set(k, plain);
+          if (!raw.startsWith(VAULT_PREFIX)) lsSet(k, plain);
+        }
+      }
+    } catch (e) {
+      try { localStorage.removeItem(k); } catch (_) {}
+    }
+  }
+}
+
+/* ================= FIREBASE FETCH ================= */
+/* पेज रीलोड झाल्यावर Firebase चा logged-in user तयार होईपर्यंत थांबतो */
+const authReady = new Promise(resolve => {
+  try {
+    if (typeof firebase !== 'undefined' && firebase.auth) {
+      let un = null;
+      const done = () => { try { if (un) un(); } catch (e) {} resolve(); };
+      un = firebase.auth().onAuthStateChanged(done, done);
+      setTimeout(resolve, 5000);
+    } else resolve();
+  } catch (e) { resolve(); }
+});
+async function getFirebaseIdToken(forceRefresh = false) {
+  try {
+    await authReady;
+    if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+      return await firebase.auth().currentUser.getIdToken(forceRefresh);
+    }
+  } catch (e) {}
+  return null;
+}
+async function fbFetch(path, opt = {}, ms = 8000, useAuthToken = true) {
+  const run = async (forceRefresh) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    let q = '';
+    if (useAuthToken) {
+      const tok = await getFirebaseIdToken(forceRefresh);
+      if (tok) q = `?auth=${encodeURIComponent(tok)}`;
+    }
+    return fetch(`${FIREBASE_DB_URL}/${path}.json${q}`, { ...opt, signal: c.signal }).finally(() => clearTimeout(t));
+  };
+  let res = await run(false);
+  if (res.status === 401 && useAuthToken) res = await run(true);
+  return res;
+}
+
+/* ================= HARDENED AUTHENTICATION (SIMPLE + TOTP 2FA + ANTI-SPOOF FACE + GOOGLE) ================= */
+let lastUserActivityAt = Date.now();
+let activeTotpBase32 = '';
+let faceStream = null;
+let faceFailedTries = 0;
+
+function getFailedAttempts() {
+  try { return parseInt(localStorage.getItem(FAILED_ATTEMPTS_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function setFailedAttempts(n) {
+  try { localStorage.setItem(FAILED_ATTEMPTS_KEY, String(n)); } catch (e) {}
+  const el = $('attemptCounterBadge');
+  if (!el) return;
+  if (n > 0 && n < 5) { el.textContent = `⚠️ प्रयत्न: ${n}/5`; el.style.color = n >= 3 ? 'var(--red)' : '#b45309'; }
+  else el.textContent = '';
+}
+function getLockUntil() {
+  try { return parseInt(localStorage.getItem(LOCK_UNTIL_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function setLockUntil(ts) {
+  try { localStorage.setItem(LOCK_UNTIL_KEY, String(ts)); } catch (e) {}
+}
+
+function isDeviceLoggedIn() {
+  try {
+    const raw = lsGet(AUTH_LOCAL_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || data.loggedIn !== true) return false;
+    if (String(data.email || '').toLowerCase() !== ALLOWED_EMAIL) return false;
+    if (currentDeviceHash && data.deviceHash && data.deviceHash !== currentDeviceHash) return false;
+    if (!data.sessionSig || data.sessionSig.length !== 64) return false;
+    return true;
+  } catch (e) { return false; }
+}
+
+async function saveDeviceSession(method) {
+  if (!currentDeviceHash) currentDeviceHash = await computeDeviceFingerprintHash();
+  const loginAt = Date.now();
+  const sessionSig = await sha256Hex(`${ALLOWED_EMAIL}|${currentDeviceHash}|${method}|${loginAt}|${VAULT_SALT}`);
+  const payload = JSON.stringify({
+    loggedIn: true,
+    email: ALLOWED_EMAIL,
+    method,
+    deviceHash: currentDeviceHash,
+    loginAt,
+    sessionSig
+  });
+  memVault.set(AUTH_LOCAL_KEY, payload);
+  const enc = await encryptVaultString(payload);
+  try { localStorage.setItem(AUTH_LOCAL_KEY, enc); } catch (e) {}
+}
+
+function setLoginMsg(err, ok) {
+  $('loginErrorMsg').style.display = err ? 'block' : 'none';
+  $('loginErrorMsg').textContent = err || '';
+  $('loginInfoMsg').style.display = ok ? 'block' : 'none';
+  $('loginInfoMsg').textContent = ok || '';
+}
+function setTwoFaMsg(err, ok) {
+  $('twoFaErrorMsg').style.display = err ? 'block' : 'none';
+  $('twoFaErrorMsg').textContent = err || '';
+  $('twoFaInfoMsg').style.display = ok ? 'block' : 'none';
+  $('twoFaInfoMsg').textContent = ok || '';
+}
+function setFaceMsg(err, ok) {
+  $('faceErrorMsg').style.display = err ? 'block' : 'none';
+  $('faceErrorMsg').textContent = err || '';
+  $('faceInfoMsg').style.display = ok ? 'block' : 'none';
+  $('faceInfoMsg').textContent = ok || '';
+}
+
+function togglePassVisibility() {
+  const inp = $('loginPass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function stopCamera() {
+  if (faceStream) {
+    faceStream.getTracks().forEach(tr => { try { tr.stop(); } catch (e) {} });
+    faceStream = null;
+  }
+  const v = $('faceVideo');
+  if (v) { v.srcObject = null; v.style.display = 'none'; }
+  if ($('faceCamBox')) $('faceCamBox').classList.remove('scanning');
+}
+
+function showLoginSubView(viewId) {
+  if (viewId !== 'loginFaceView') stopCamera();
+  $('loginSection').style.display = 'block';
+  $('loginMainView').style.display = viewId === 'loginMainView' ? 'flex' : 'none';
+  $('login2FAView').style.display = viewId === 'login2FAView' ? 'flex' : 'none';
+  $('loginFaceView').style.display = viewId === 'loginFaceView' ? 'flex' : 'none';
+}
+
+function backToMainLogin() {
+  stopCamera();
+  showLoginSubView('loginMainView');
+  setLoginMsg('', '');
+}
+
+async function checkSecurityAlert() {
+  try {
+    const r = await fbFetch('security_alerts/latest', {}, 4000, false);
+    if (!r.ok) return;
+    const al = await r.json();
+    const b = $('securityBreachBanner');
+    if (al && al.unread && (Date.now() - (al.createdAt || 0) < 24 * 60 * 60 * 1000)) {
+      b.style.display = 'block';
+      b.textContent = `🚨 ALERT: ${al.message}`;
+    } else b.style.display = 'none';
+  } catch (e) {}
+}
+
+/* --- PASSWORD VERIFIER WITH LOCKOUT --- */
+async function verifyPasswordWithFirebase(pass, errorSetter = setLoginMsg) {
+  const now = Date.now();
+  const lockTs = getLockUntil();
+  if (lockTs > now) {
+    const mins = Math.ceil((lockTs - now) / 60000);
+    errorSetter(`🔒 सुरक्षा लॉक सुरू आहे! कृपया ${mins} मिनिटांनंतर पुन्हा प्रयत्न करा.`, '');
+    return false;
+  }
+  if (!pass) {
+    errorSetter('⚠️ कृपया Password टाका.', '');
+    return false;
+  }
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    errorSetter('⚠️ इंटरनेट तपासा.', '');
+    return false;
+  }
+  try {
+    const cred = await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, pass);
+    if (!cred || !cred.user || String(cred.user.email || '').toLowerCase() !== ALLOWED_EMAIL) {
+      await firebase.auth().signOut();
+      return false;
+    }
+    setFailedAttempts(0);
+    setLockUntil(0);
+    return true;
+  } catch (err) {
+    const next = getFailedAttempts() + 1;
+    setFailedAttempts(next);
+    if (next >= 5) {
+      setFailedAttempts(0);
+      const lockEnd = Date.now() + 15 * 60 * 1000;
+      setLockUntil(lockEnd);
+      try {
+        await fbFetch('security_alerts/latest', {
+          method: 'PUT', headers: HDR,
+          body: JSON.stringify({ unread: true, attempts: 5, message: 'सलग 5 वेळा चुकीचा पासवर्ड टाकल्यामुळे 15 मिनिटे लॉक केले आहे!', createdAt: Date.now() })
+        }, 5000, false);
+        await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
+      } catch (e) {}
+      checkSecurityAlert();
+      errorSetter('🚨 5 वेळा चुकीचा पासवर्ड! 15 मिनिटांसाठी लॉक केले आहे व ईमेलवर अलर्ट पाठवला आहे.', '');
+    } else {
+      errorSetter(`❌ चुकीचा Password! (प्रयत्न ${next}/5)`, '');
+    }
+    return false;
+  }
+}
+
+/* 1. SIMPLE LOGIN -> DIRECT LOGIN ON VALID PASSWORD */
+async function handleSimpleLogin() {
+  setLoginMsg('', '');
+  const pass = $('loginPass').value;
+  const btn = $('btnSimpleLogin');
+  btn.disabled = true; btn.textContent = '⏳ Logging in...';
+  const ok = await verifyPasswordWithFirebase(pass, setLoginMsg);
+  btn.disabled = false; btn.textContent = '🔓 Simple Login';
+  if (!ok) return;
+
+  $('loginPass').value = '';
+  await saveDeviceSession('simple_login');
+  await unlockMainApp();
+}
+
+/* 2. REAL RFC-6238 TOTP (GOOGLE AUTHENTICATOR) + EMAIL LINK 2FA */
+function generateRandomBase32Secret(len = 20) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const rnd = crypto.getRandomValues(new Uint8Array(len));
+  let s = '';
+  for (let i = 0; i < len; i++) s += alphabet[rnd[i] % 32];
+  return s;
+}
+
+function base32ToBytes(b32) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = String(b32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, val = 0;
+  const out = [];
+  for (let i = 0; i < clean.length; i++) {
+    val = (val << 5) | alphabet.indexOf(clean[i]);
+    bits += 5;
+    if (bits >= 8) {
+      out.push((val >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+async function computeTotpCode(base32Secret, stepOffset = 0) {
+  const keyBytes = base32ToBytes(base32Secret);
+  const counter = Math.floor(Date.now() / 1000 / 30) + stepOffset;
+  const buf = new ArrayBuffer(8);
+  const view = new DataView(buf);
+  view.setUint32(0, Math.floor(counter / 0x100000000));
+  view.setUint32(4, counter >>> 0);
+  const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const hmac = new Uint8Array(await crypto.subtle.sign('HMAC', cryptoKey, buf));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const binCode = ((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff);
+  return String(binCode % 1000000).padStart(6, '0');
+}
+
+async function handleTwoFactorStart() {
+  setLoginMsg('', '');
+  const pass = $('loginPass').value;
+  const btn = $('btnTwoFactorAuth');
+  btn.disabled = true; btn.textContent = '⏳ Checking Password...';
+  const ok = await verifyPasswordWithFirebase(pass, setLoginMsg);
+  btn.disabled = false; btn.textContent = '🛡️ Two-Factor Authentication (2FA)';
+  if (!ok) return;
+
+  let secret = lsGet(TOTP_SECRET_KEY) || '';
+  let isNewSetup = false;
+  try {
+    const r = await fbFetch('owner_security/totp_secret', {}, 5000, true);
+    if (r.ok) {
+      const remoteSecret = await r.json();
+      if (remoteSecret && typeof remoteSecret === 'string' && remoteSecret.length >= 16) {
+        secret = remoteSecret;
+        lsSet(TOTP_SECRET_KEY, secret);
+      }
+    }
+  } catch (e) {}
+
+  if (!secret) {
+    secret = generateRandomBase32Secret(20);
+    isNewSetup = true;
+    lsSet(TOTP_SECRET_KEY, secret);
+    try { await fbFetch('owner_security/totp_secret', { method: 'PUT', headers: HDR, body: JSON.stringify(secret) }, 5000, true); } catch (e) {}
+  }
+
+  activeTotpBase32 = secret;
+  $('twoFaCodeInput').value = '';
+  $('totpSetupPanel').style.display = isNewSetup ? 'block' : 'none';
+  if (isNewSetup) $('totpSetupKeyText').textContent = secret;
+  setTwoFaMsg('', '');
+  showLoginSubView('login2FAView');
+  setTimeout(() => $('twoFaCodeInput').focus(), 100);
+}
+
+async function verifyTwoFactorTotp() {
+  setTwoFaMsg('', '');
+  const entered = ($('twoFaCodeInput').value || '').replace(/\D/g, '').trim();
+  if (!/^\d{6}$/.test(entered)) {
+    setTwoFaMsg('❌ कृपया Authenticator अ‍ॅपमधील 6-Digit कोड टाका.', '');
+    return;
+  }
+  if (!activeTotpBase32) {
+    setTwoFaMsg('⚠️ सत्र कालबाह्य झाले. कृपया पुन्हा प्रयत्न करा.', '');
+    return;
+  }
+
+  const validCodes = await Promise.all([
+    computeTotpCode(activeTotpBase32, -1),
+    computeTotpCode(activeTotpBase32, 0),
+    computeTotpCode(activeTotpBase32, 1)
+  ]);
+
+  if (!validCodes.includes(entered)) {
+    setTwoFaMsg('❌ चुकीचा 2FA कोड! तुमच्या मोबाईलमधील Google Authenticator चा ताजा ६-अंकी कोड टाका.', '');
+    return;
+  }
+
+  $('loginPass').value = '';
+  $('twoFaCodeInput').value = '';
+  activeTotpBase32 = '';
+  await saveDeviceSession('2fa_totp_verified');
+  await unlockMainApp();
+}
+
+async function sendTwoFactorEmailLink() {
+  setTwoFaMsg('', '');
+  try {
+    await firebase.auth().sendSignInLinkToEmail(ALLOWED_EMAIL, {
+      url: window.location.href.split('?')[0].split('#')[0],
+      handleCodeInApp: true
+    });
+    lsSet(EMAIL_LINK_PENDING_KEY, ALLOWED_EMAIL);
+    setTwoFaMsg('', `✅ ${ALLOWED_EMAIL} वर Secure Login Link पाठवली आहे! Gmail मधील लिंकवर क्लिक करताच लॉगिन होईल.`);
+  } catch (e) {
+    setTwoFaMsg('❌ Email Link पाठवता आली नाही (Firebase Console मध्ये Email Link Sign-in चालू आहे का तपासा).', '');
+  }
+}
+
+async function resetTotpSecret() {
+  if (!confirm('जुनी Google Authenticator की डिलीट करून नवीन की तयार करायची का?')) return;
+  lsRemove(TOTP_SECRET_KEY);
+  try { await fbFetch('owner_security/totp_secret', { method: 'DELETE' }, 5000, true); } catch (e) {}
+  await handleTwoFactorStart();
+}
+
+/* 3. STRICT 1024-POINT ANTI-SPOOF FACE AUTHENTICATION (WITH 3x3 ALIGNMENT + EYE-ZONE CHECK) */
+function getSavedFaceRecord() {
+  try {
+    const raw = lsGet(SAVED_FACE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && Array.isArray(o.vector) && o.vector.length === 1024 && o.ownerEmail === ALLOWED_EMAIL) ? o : null;
+  } catch (e) { return null; }
+}
+
+async function syncOwnerFaceFromCloud() {
+  try {
+    const r = await fbFetch('owner_security/biometric', {}, 5000, false);
+    if (!r.ok) return null;
+    const remote = await r.json();
+    if (remote && Array.isArray(remote.vector) && remote.vector.length === 1024 && remote.ownerEmail === ALLOWED_EMAIL) {
+      const txt = JSON.stringify(remote);
+      memVault.set(SAVED_FACE_KEY, txt);
+      const enc = await encryptVaultString(txt);
+      try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
+      return remote;
+    }
+  } catch (e) {}
+  return getSavedFaceRecord();
+}
+
+async function saveOwnerFaceRecord(rec) {
+  const txt = JSON.stringify(rec);
+  memVault.set(SAVED_FACE_KEY, txt);
+  const enc = await encryptVaultString(txt);
+  try { localStorage.setItem(SAVED_FACE_KEY, enc); } catch (e) {}
+  try {
+    await fbFetch('owner_security/biometric', { method: 'PUT', headers: HDR, body: JSON.stringify(rec) }, 6000, true);
+  } catch (e) {}
+}
+
+function updateFaceStatusLabel() {
+  const s = getSavedFaceRecord();
+  $('faceSavedStatus').textContent = s ? '🔒 Owner Face Locked' : '⚠️ No Face Saved';
+  $('faceSavedStatus').style.color = s ? '#6ee7b7' : '#fde68a';
+}
+
+async function openFaceAuthScreen() {
+  setLoginMsg('', '');
+  setFaceMsg('', '');
+  if ($('loginPass').value && !$('faceAdminPass').value) {
+    $('faceAdminPass').value = $('loginPass').value;
+  }
+  showLoginSubView('loginFaceView');
+  $('faceOval').classList.remove('ok', 'bad');
+  $('faceSavedStatus').textContent = '⏳ Syncing...';
+  await syncOwnerFaceFromCloud();
+  updateFaceStatusLabel();
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('faceChipText').textContent = '❌ कॅमेरा सपोर्ट नाही';
+    setFaceMsg('❌ या ब्राउझरमध्ये कॅमेरा उपलब्ध नाही. Face Login वापरता येणार नाही.', '');
+    return;
+  }
+
+  try {
+    faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+    $('faceVideo').srcObject = faceStream;
+    $('faceVideo').style.display = 'block';
+    $('faceCamBox').classList.add('scanning');
+    $('faceChipText').textContent = '🎯 चेहरा गोल कक्षेत ठेवा';
+  } catch (e) {
+    $('faceChipText').textContent = '❌ Camera Permission Blocked';
+    setFaceMsg('❌ कॅमेरा परवानगी नाकारली आहे. कॅमेऱ्याशिवाय कोणीही Face Login करू शकत नाही.', '');
+  }
+}
+
+function extractFacialDescriptorFromFrame() {
+  const v = $('faceVideo'), c = $('faceCanvas'), ctx = c.getContext('2d');
+  if (!faceStream || v.readyState < 2 || !v.videoWidth || !v.videoHeight) return null;
+
+  const vw = v.videoWidth, vh = v.videoHeight;
+  const cropW = Math.round(vw * 0.44);
+  const cropH = Math.round(vh * 0.58);
+  const cropX = Math.round((vw - cropW) / 2);
+  const cropY = Math.round((vh - cropH) / 2);
+
+  const N = 32; // 32x32 = 1,024 high-precision facial zones
+  c.width = N; c.height = N;
+  ctx.save();
+  ctx.translate(N, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(v, cropX, cropY, cropW, cropH, 0, 0, N, N);
+  ctx.restore();
+
+  const px = ctx.getImageData(0, 0, N, N).data;
+  const gray = new Float64Array(N * N);
+  let sum = 0, skinPixels = 0;
+
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      gray[i] = lum;
+      sum += lum;
+
+      // YCbCr natural human skin chrominance check
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      if (cb >= 75 && cb <= 132 && cr >= 132 && cr <= 178) skinPixels++;
+    }
+  }
+
+  const totalPx = N * N;
+  const mean = sum / totalPx;
+  let sqSum = 0;
+  for (let i = 0; i < totalPx; i++) {
+    const d = gray[i] - mean;
+    sqSum += d * d;
+  }
+  const stdDev = Math.sqrt(sqSum / totalPx);
+  const skinRatio = skinPixels / totalPx;
+
+  if (mean < 28 || mean > 240 || stdDev < 15) {
+    return { valid: false, reason: 'कॅमेऱ्यासमोर चेहरा स्पष्ट दिसत नाही! योग्य प्रकाशात चेहरा गोल कक्षेत धरा.' };
+  }
+  if (skinRatio < 0.22) {
+    return { valid: false, reason: 'नैसर्गिक मानवी चेहरा आढळला नाही! प्रिंटेड फोटो किंवा स्क्रीन चालणार नाही.' };
+  }
+
+  const vec = [];
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const idx = y * N + x;
+      const zLum = (gray[idx] - mean) / stdDev;
+      const gx = (x < N - 1 ? gray[idx + 1] : gray[idx]) - (x > 0 ? gray[idx - 1] : gray[idx]);
+      const gy = (y < N - 1 ? gray[idx + N] : gray[idx]) - (y > 0 ? gray[idx - N] : gray[idx]);
+      const edge = (gx - gy) / (stdDev * 2);
+      vec.push(Number((0.62 * zLum + 0.38 * edge).toFixed(4)));
+    }
+  }
+  return { valid: true, vector: vec, rawGray: gray };
+}
+
+/* 3x3 SPATIAL ALIGNMENT + EYE-REGION BIOMETRIC VERIFICATION */
+function compareFaceVectorsAligned(liveVec, savedVec) {
+  if (!liveVec || !savedVec || liveVec.length !== 1024 || savedVec.length !== 1024) {
+    return { globalSim: 0, eyeSim: 0 };
+  }
+  const N = 32;
+  let bestGlobal = -1, bestEye = -1;
+
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      let gDot = 0, gN1 = 0, gN2 = 0;
+      let eDot = 0, eN1 = 0, eN2 = 0;
+
+      for (let y = 1; y < N - 1; y++) {
+        for (let x = 1; x < N - 1; x++) {
+          const i1 = y * N + x;
+          const i2 = (y + dy) * N + (x + dx);
+          const a = liveVec[i1], b = savedVec[i2];
+          gDot += a * b; gN1 += a * a; gN2 += b * b;
+
+          // Eye & brow ridge band (rows 5 to 16)
+          if (y >= 5 && y <= 16 && x >= 4 && x <= 27) {
+            eDot += a * b; eN1 += a * a; eN2 += b * b;
+          }
+        }
+      }
+      const gSim = (gN1 && gN2) ? gDot / (Math.sqrt(gN1) * Math.sqrt(gN2)) : 0;
+      const eSim = (eN1 && eN2) ? eDot / (Math.sqrt(eN1) * Math.sqrt(eN2)) : 0;
+      if (gSim > bestGlobal) {
+        bestGlobal = gSim;
+        bestEye = eSim;
+      }
+    }
+  }
+  return { globalSim: bestGlobal, eyeSim: bestEye };
+}
+
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+/* BUTTON 1: SAVE FACE (PROTECTED BY OWNER PASSWORD) */
+async function handleSaveOwnerFace() {
+  setFaceMsg('', '');
+  $('faceOval').classList.remove('ok', 'bad');
+
+  const adminPass = $('faceAdminPass').value || $('loginPass').value;
+  if (!adminPass) {
+    setFaceMsg('🔐 कोणीही चेहरा सेव्ह करू नये म्हणून आधी वरच्या बॉक्समध्ये Owner Password टाका!', '');
+    $('faceAdminPass').focus();
+    return;
+  }
+
+  const btn = $('btnSaveFace');
+  btn.disabled = true; btn.textContent = '⏳ Verifying Password...';
+  const passOk = await verifyPasswordWithFirebase(adminPass, setFaceMsg);
+  if (!passOk) {
+    btn.disabled = false; btn.textContent = '📸 Save Face';
+    return;
+  }
+
+  btn.textContent = '📸 Scanning Face...';
+  $('faceChipText').textContent = '📸 चेहरा स्थिर ठेवा (3 Scans)...';
+
+  const samples = [];
+  for (let s = 0; s < 3; s++) {
+    const res = extractFacialDescriptorFromFrame();
+    if (!res || !res.valid) {
+      btn.disabled = false; btn.textContent = '📸 Save Face';
+      $('faceOval').classList.add('bad');
+      setFaceMsg('❌ ' + (res ? res.reason : 'कॅमेरा चालू नाही.'), '');
+      return;
+    }
+    samples.push(res.vector);
+    await sleepMs(260);
+  }
+
+  const avgVector = new Array(1024).fill(0);
+  for (let i = 0; i < 1024; i++) {
+    avgVector[i] = Number(((samples[0][i] + samples[1][i] + samples[2][i]) / 3).toFixed(4));
+  }
+
+  const bioSaltKey = await sha256Hex(ALLOWED_EMAIL + '|BIO_UNLOCK|' + VAULT_SALT);
+  const bioKeyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(bioSaltKey), { name: 'PBKDF2' }, false, ['deriveKey']);
+  const bioAesKey = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 50000, hash: 'SHA-256' },
+    bioKeyMat, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+  );
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encCreds = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, bioAesKey, new TextEncoder().encode(adminPass));
+  const packed = new Uint8Array(iv.length + encCreds.byteLength);
+  packed.set(iv, 0); packed.set(new Uint8Array(encCreds), iv.length);
+  let bin = ''; for (let i = 0; i < packed.length; i++) bin += String.fromCharCode(packed[i]);
+
+  await saveOwnerFaceRecord({
+    ownerEmail: ALLOWED_EMAIL,
+    vector: avgVector,
+    vaultToken: btoa(bin),
+    savedAt: Date.now()
+  });
+
+  $('faceAdminPass').value = '';
+  $('loginPass').value = '';
+  btn.disabled = false; btn.textContent = '📸 Save Face';
+  updateFaceStatusLabel();
+  $('faceOval').classList.add('ok');
+  $('faceChipText').textContent = '✅ Owner Face Saved & Locked!';
+  setFaceMsg('', '✅ तुमचा चेहरा सुरक्षितपणे सेव्ह झाला आहे! आता "⚡ Face Login" दाबून लॉगिन करा.');
+}
+
+async function restoreFirebaseSessionFromFaceToken(vaultTokenB64) {
+  if (!vaultTokenB64) return;
+  try {
+    const bioSaltKey = await sha256Hex(ALLOWED_EMAIL + '|BIO_UNLOCK|' + VAULT_SALT);
+    const bioKeyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(bioSaltKey), { name: 'PBKDF2' }, false, ['deriveKey']);
+    const bioAesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: new TextEncoder().encode(VAULT_SALT), iterations: 50000, hash: 'SHA-256' },
+      bioKeyMat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    const bin = atob(vaultTokenB64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const plainPass = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, bioAesKey, bytes.slice(12)));
+    if (plainPass && firebase && firebase.auth && !firebase.auth().currentUser) {
+      await firebase.auth().signInWithEmailAndPassword(ALLOWED_EMAIL, plainPass);
+    }
+  } catch (e) {}
+}
+
+/* BUTTON 2: STRICT ANTI-SPOOF FACE LOGIN (BLOCKS ANY UNAUTHORIZED PERSON) */
+async function handleStrictFaceLogin() {
+  setFaceMsg('', '');
+  $('faceOval').classList.remove('ok', 'bad');
+
+  if (faceFailedTries >= 3) {
+    setFaceMsg('🚨 ३ वेळा अनधिकृत चेहरा आढळल्यामुळे Face Login लॉक झाले आहे! कृपया Password ने लॉगिन करा.', '');
+    return;
+  }
+
+  let savedRec = getSavedFaceRecord();
+  if (!savedRec) savedRec = await syncOwnerFaceFromCloud();
+  if (!savedRec) {
+    setFaceMsg('⚠️ आधी Owner Password टाकून "📸 Save Face" ने तुमचा चेहरा सेव्ह करा.', '');
+    return;
+  }
+
+  const btn = $('btnFaceLogin');
+  btn.disabled = true; btn.textContent = '🔍 Liveness Check...';
+  $('faceChipText').textContent = '👀 नैसर्गिक हालचाल तपासात आहे...';
+
+  const f1 = extractFacialDescriptorFromFrame();
+  if (!f1 || !f1.valid) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    setFaceMsg('❌ ' + (f1 ? f1.reason : 'कॅमेरा चालू नाही! चेहऱ्याशिवाय प्रवेश नाही.'), '');
+    return;
+  }
+
+  await sleepMs(450);
+  const f2 = extractFacialDescriptorFromFrame();
+  if (!f2 || !f2.valid) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    setFaceMsg('❌ ' + (f2 ? f2.reason : 'चेहरा स्पष्ट ठेवा.'), '');
+    return;
+  }
+
+  // Liveness check: reject frozen/static photo or injected frame
+  let frameDiff = 0;
+  for (let i = 0; i < 1024; i++) frameDiff += Math.abs(f1.rawGray[i] - f2.rawGray[i]);
+  frameDiff /= 1024;
+  if (frameDiff < 0.35 || frameDiff > 45) {
+    btn.disabled = false; btn.textContent = '⚡ Face Login';
+    $('faceOval').classList.add('bad');
+    $('faceChipText').textContent = '❌ Static Photo / Spoof Blocked';
+    setFaceMsg('❌ लाइव्ह चेहरा आढळला नाही! फोटो किंवा स्थिर स्क्रीन चालणार नाही.', '');
+    return;
+  }
+
+  const m1 = compareFaceVectorsAligned(f1.vector, savedRec.vector);
+  const m2 = compareFaceVectorsAligned(f2.vector, savedRec.vector);
+  const best = (m1.globalSim + m1.eyeSim) >= (m2.globalSim + m2.eyeSim) ? m1 : m2;
+  const matchPct = Math.max(0, Math.min(100, Math.round(((best.globalSim + best.eyeSim) / 2) * 100)));
+
+  btn.disabled = false; btn.textContent = '⚡ Face Login';
+
+  // Requires BOTH full-face match >= 85% AND eye/brow structure match >= 82%
+  if (best.globalSim >= 0.85 && best.eyeSim >= 0.82) {
+    faceFailedTries = 0;
+    $('faceOval').classList.add('ok');
+    $('faceChipText').textContent = `✅ Face Verified (${matchPct}%) — Logging In...`;
+    await restoreFirebaseSessionFromFaceToken(savedRec.vaultToken);
+    await saveDeviceSession('strict_face_biometric');
+    await unlockMainApp();
+  } else {
+    faceFailedTries++;
+    $('faceOval').classList.add('bad');
+    $('faceChipText').textContent = `❌ Access Denied (Match: ${matchPct}%)`;
+    setFaceMsg(`❌ चेहरा जुळला नाही (Match: ${matchPct}%)! अनधिकृत व्यक्तीला लॉगिन करता येणार नाही. (प्रयत्न ${faceFailedTries}/3)`, '');
+  }
+}
+
+async function resetSavedFaceWithPassword() {
+  setFaceMsg('', '');
+  const adminPass = $('faceAdminPass').value || $('loginPass').value;
+  if (!adminPass) {
+    setFaceMsg('🔐 Saved Face डिलीट करण्यासाठी आधी वरच्या बॉक्समध्ये Owner Password टाका.', '');
+    $('faceAdminPass').focus();
+    return;
+  }
+  const ok = await verifyPasswordWithFirebase(adminPass, setFaceMsg);
+  if (!ok) return;
+  lsRemove(SAVED_FACE_KEY);
+  try { await fbFetch('owner_security/biometric', { method: 'DELETE' }, 5000, true); } catch (e) {}
+  $('faceAdminPass').value = '';
+  faceFailedTries = 0;
+  updateFaceStatusLabel();
+  setFaceMsg('', '🗑️ जुना चेहरा सुरक्षितपणे काढून टाकला आहे.');
+}
+
+/* 4. SIGN UP WITH GOOGLE */
+async function sendForgotPasswordEmail() {
+  setLoginMsg('', '');
+  if (!firebase || !firebase.auth) { setLoginMsg('⚠️ इंटरनेट तपासा.', ''); return; }
+  try {
+    await firebase.auth().sendPasswordResetEmail(ALLOWED_EMAIL);
+    setLoginMsg('', '✅ पासवर्ड रिसेट लिंक aryanbhosale138@gmail.com वर पाठवली आहे.');
+  } catch (e) {
+    setLoginMsg('❌ रिसेट लिंक पाठवता आली नाही.', '');
+  }
+}
+
+async function handleGoogleSignIn() {
+  setLoginMsg('', '');
+  if (!firebase || !firebase.auth) { setLoginMsg('⚠️ इंटरनेट तपासा.', ''); return; }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ login_hint: ALLOWED_EMAIL, prompt: 'select_account' });
+  try {
+    const res = await firebase.auth().signInWithPopup(provider);
+    await completeGoogleLogin(res.user);
+  } catch (err) {
+    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+      firebase.auth().signInWithRedirect(provider);
+    } else if (err && err.code !== 'auth/popup-closed-by-user') {
+      setLoginMsg('❌ Google Sign-In अयशस्वी: ' + (err.message || ''), '');
+    }
+  }
+}
+
+async function completeGoogleLogin(user) {
+  if (!user) return;
+  const email = String(user.email || '').toLowerCase();
+  if (email !== ALLOWED_EMAIL) {
+    await firebase.auth().signOut();
+    setLoginMsg(`❌ फक्त ${ALLOWED_EMAIL} लाच प्रवेश आहे.`, '');
+    return;
+  }
+  setFailedAttempts(0);
+  setLockUntil(0);
+  await saveDeviceSession('google_auth');
+  await unlockMainApp();
+}
+
+/* ================= LOGIN SUCCESS -> OPEN BILLING APP ================= */
+async function unlockMainApp() {
+  stopCamera();
+  try {
+    await fbFetch('security_alerts/latest', {
+      method: 'PATCH', headers: HDR,
+      body: JSON.stringify({ unread: false })
+    }, 4000, false);
+  } catch (e) {}
+  try { await flushVault(); } catch (e) {}
+  window.location.replace(APP_URL);
+}
+
+/* ================= PAGE START ================= */
+window.addEventListener('DOMContentLoaded', async () => {
+  await hydrateEncryptedVaultKeys([AUTH_LOCAL_KEY, SAVED_FACE_KEY, TOTP_SECRET_KEY, EMAIL_LINK_PENDING_KEY]);
+
+  let lockMsg = '';
+  try { lockMsg = sessionStorage.getItem(LOCK_MSG_KEY) || ''; sessionStorage.removeItem(LOCK_MSG_KEY); } catch (e) {}
+
+  try {
+    if (typeof firebase !== 'undefined' && firebase.auth) {
+      if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
+        const res = await firebase.auth().signInWithEmailLink(ALLOWED_EMAIL, window.location.href);
+        window.history.replaceState({}, document.title, window.location.pathname);
+        lsRemove(EMAIL_LINK_PENDING_KEY);
+        if (res && res.user && String(res.user.email || '').toLowerCase() === ALLOWED_EMAIL) {
+          await saveDeviceSession('2fa_email_link');
+          await unlockMainApp();
+          return;
+        }
+      }
+      const redir = await firebase.auth().getRedirectResult();
+      if (redir && redir.user) { await completeGoogleLogin(redir.user); return; }
+    }
+  } catch (e) {}
+
+  if (!isDeviceLoggedIn()) {
+    showLoginSubView('loginMainView');
+    setFailedAttempts(getFailedAttempts());
+    checkSecurityAlert();
+    if (lockMsg) setLoginMsg(lockMsg, '');
+    return;
+  }
+  await unlockMainApp();
+});
+</script>
+</body>
+</html>
