@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Digital Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+<main class="card wide" id="home" hidden>
+  <div class="head">
+    <h1 id="centerTitle">Customer Bill / Statement</h1>
+    <p id="centerSub">Service &amp; Documentation Expense Details • Digital Seva Kendra</p>
+    <button type="button" class="sync" id="syncBadge" title="Tap to sync again">Checking connection...</button>
+  </div>
+  <div class="body">
+    <div class="stats">
+      <div class="stat"><span>Total Bills</span><b id="sCount">0</b></div>
+      <div class="stat"><span>Pending Bills</span><b id="sPendingCount">0</b></div>
+      <div class="stat"><span>Pending Amount</span><b id="sPending">₹0.00</b></div>
+      <div class="stat"><span>Paid on Today's Bills</span><b id="sToday">₹0.00</b></div>
+    </div>
+    <a class="btn" href="create-bill.html?new=1">➕ Create New Bill</a>
+    <a class="btn light" href="saved-bills.html">📂 Saved Bills</a>
+    <a class="btn violet" href="index.html?face=setup">🧬 Face Login Setup</a>
+    <button type="button" class="btn light" id="logoutBtn">🔒 Logout</button>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+function render(bills) {
+  const pending = bills.filter(b => billBal(b) > 0);
+  $('sCount').textContent = bills.length;
+  $('sPendingCount').textContent = pending.length;
+  $('sPending').textContent = formatINR(pending.reduce((s, b) => s + billBal(b), 0));
+  $('sToday').textContent = formatINR(bills.filter(b => b.billDate === todayStr()).reduce((s, b) => s + (+b.paidAmount || 0), 0));
+}
+function renderTitle(p) {
+  $('centerTitle').textContent = String((p && p.centerName) || DEFAULT_EN_TITLE);
+  $('centerSub').textContent = String((p && p.centerDetails) || DEFAULT_EN_SUBTITLE);
+}
+let syncing = false;
+async function refresh() {
+  if (syncing) return;
+  syncing = true;
+  $('syncBadge').textContent = '⏳ Syncing...';
+  const { bills, online, error } = await syncBills();
+  render(bills);
+  const n = Object.keys(getPending()).length + (Object.keys(getPendingProfile()).length ? 1 : 0);
+  $('syncBadge').textContent = (online ? (error || '☁️ Connected') : `📱 ${error} (showing saved copy)`) + (n ? ` • ${n} waiting to sync` : '');
+  if (online) {
+    try { const p = await (await fbOk(await fbFetch('profile'))).json(); if (p) renderTitle({ ...p, ...getPendingProfile() }); } catch (e) {}
+  }
+  syncing = false;
+}
+(async () => {
+  await requireOwner();
+  await hydrateVault();
+  $('home').hidden = false;
+  render(loadLocalBills());
+  renderTitle(readJson(PROFILE_LOCAL_KEY, null));
+  $('logoutBtn').onclick = logoutUser;
+  $('syncBadge').onclick = refresh;
+  window.addEventListener('online', refresh);
+  window.addEventListener('pageshow', e => { if (e.persisted) { readStored(BILLS_LOCAL_KEY).then(() => render(loadLocalBills())); refresh(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+})();
+</script>
+</body>
+</html>
