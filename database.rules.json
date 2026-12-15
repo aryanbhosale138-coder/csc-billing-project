@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bills": {
+      ".read": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'"
+    },
+    "profile": {
+      ".read": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'"
+    },
+    "owner_security": {
+      "totp_secret": {
+        ".read": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'",
+        ".write": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'"
+      }
+    },
+    "login_requests": {
+      ".read": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'aryanbhosale138@gmail.com'",
+      "$rid": {
+        ".write": "$rid.matches(/^[a-z0-9]{24,40}$/) && !data.exists() && newData.hasChildren(['code', 'createdAt', 'tries']) && !newData.hasChild('attempt') && !newData.hasChild('link') && newData.child('tries').val() === 0",
+        "code": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)" },
+        "createdAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "tries": {
+          ".read": true,
+          ".write": "data.exists() && newData.isNumber() && newData.val() === data.val() + 1 && now < data.parent().child('createdAt').val() + 900000",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "attempt": {
+          ".write": "data.parent().child('code').exists() && newData.parent().child('tries').val() === data.parent().child('tries').val() + 1 && now < data.parent().child('createdAt').val() + 900000",
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)"
+        },
+        "link": {
+          ".read": "now < data.parent().child('createdAt').val() + 960000",
+          ".write": "!data.exists() && data.parent().child('code').exists() && data.parent().child('attempt').val() === data.parent().child('code').val() && now < data.parent().child('createdAt').val() + 900000",
+          ".validate": "newData.isString() && newData.val().length < 2000 && newData.val().contains('oobCode=')"
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
